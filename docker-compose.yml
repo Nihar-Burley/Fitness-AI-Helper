@@ -1,0 +1,21 @@
+services:
+  postgres:
+    image: postgres:16-alpine
+    container_name: fgc-postgres
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: fgc
+      POSTGRES_PASSWORD: fgc_dev_password
+      POSTGRES_DB: fitness_gym_companion
+    ports:
+      - "5433:5432"
+    volumes:
+      - fgc-postgres-data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U fgc -d fitness_gym_companion"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
+volumes:
+  fgc-postgres-data:
