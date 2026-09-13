@@ -1,8 +1,9 @@
+import Link from "next/link";
 import { ClipboardList, Plus } from "lucide-react";
 import { prisma } from "@/lib/prisma";
 import { auth } from "@/lib/auth";
-import { LinkButton } from "@/components/ui/Button";
-import { EmptyState } from "@/components/ui/EmptyState";
+import { Button } from "@/components/ui/button";
+import { EmptyState } from "@/components/ui/empty-state";
 import { estimateWorkoutMinutes } from "@/lib/workouts/estimate";
 import { WorkoutListItem } from "@/components/workout/WorkoutListItem";
 
@@ -18,16 +19,17 @@ export default async function WorkoutsPage() {
 
   return (
     <div>
-      <div className="mb-4 flex items-center justify-between">
-        <h1 className="text-2xl font-bold text-slate-900 dark:text-white">My Workouts</h1>
+      <div className="mb-5 flex items-center justify-between">
+        <h1 className="text-2xl font-bold tracking-tight text-foreground sm:text-3xl">My Workouts</h1>
         <div className="flex gap-2">
-          <LinkButton href="/workouts/templates" variant="outline" size="sm">
-            Templates
-          </LinkButton>
-          <LinkButton href="/workouts/new" size="sm">
-            <Plus className="size-4" aria-hidden />
-            New
-          </LinkButton>
+          <Button asChild variant="outline" size="sm">
+            <Link href="/workouts/templates">Templates</Link>
+          </Button>
+          <Button asChild size="sm">
+            <Link href="/workouts/new">
+              <Plus /> New
+            </Link>
+          </Button>
         </div>
       </div>
 
@@ -37,24 +39,29 @@ export default async function WorkoutsPage() {
           title="No workouts yet"
           description="Create your first workout, or start from a template."
           action={
-            <LinkButton href="/workouts/new" variant="primary">
-              Create a workout
-            </LinkButton>
+            <Button asChild>
+              <Link href="/workouts/new">Create a workout</Link>
+            </Button>
           }
         />
       ) : (
         <ul className="flex flex-col gap-3">
-          {workouts.map((workout) => (
-            <WorkoutListItem
+          {workouts.map((workout, i) => (
+            <li
               key={workout.id}
-              workout={{
-                id: workout.id,
-                name: workout.name,
-                dayLabel: workout.dayLabel,
-                exerciseCount: workout.exercises.length,
-                estimatedMinutes: estimateWorkoutMinutes(workout.exercises),
-              }}
-            />
+              className="animate-in fade-in-0 slide-in-from-bottom-1 fill-mode-backwards"
+              style={{ animationDelay: `${Math.min(i, 10) * 40}ms`, animationDuration: "300ms" }}
+            >
+              <WorkoutListItem
+                workout={{
+                  id: workout.id,
+                  name: workout.name,
+                  dayLabel: workout.dayLabel,
+                  exerciseCount: workout.exercises.length,
+                  estimatedMinutes: estimateWorkoutMinutes(workout.exercises),
+                }}
+              />
+            </li>
           ))}
         </ul>
       )}

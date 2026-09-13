@@ -1,6 +1,6 @@
 import Link from "next/link";
 import { Dumbbell } from "lucide-react";
-import { Badge } from "@/components/ui/Badge";
+import { Badge } from "@/components/ui/badge";
 import {
   MUSCLE_LABELS,
   EQUIPMENT_LABELS,
@@ -20,29 +20,49 @@ export interface ExerciseCardData {
   quickCue: string;
 }
 
+const SPLIT_CHART_VAR: Record<SplitCategory, string> = {
+  PUSH: "var(--chart-1)",
+  PULL: "var(--chart-2)",
+  LEGS: "var(--chart-3)",
+  OTHER: "var(--chart-5)",
+};
+
 export function ExerciseCard({ exercise }: { exercise: ExerciseCardData }) {
+  const accent = SPLIT_CHART_VAR[exercise.splitCategory];
+
   return (
     <Link
       href={`/exercises/${exercise.slug}`}
-      className="group flex flex-col overflow-hidden rounded-xl border border-slate-200 bg-white transition-shadow hover:shadow-md dark:border-slate-800 dark:bg-slate-900 gym:border-neutral-800 gym:bg-neutral-950"
+      className="group flex flex-col overflow-hidden rounded-xl border border-border bg-card transition-all duration-200 hover:-translate-y-0.5 hover:border-primary/30 hover:shadow-lg hover:shadow-primary/5 focus-visible:-translate-y-0.5 focus-visible:shadow-lg"
     >
-      <div className="flex h-24 items-center justify-center bg-gradient-to-br from-orange-50 to-slate-100 dark:from-slate-800 dark:to-slate-900 gym:from-neutral-900 gym:to-black">
-        <Dumbbell aria-hidden className="size-8 text-orange-400/70 dark:text-orange-500/50" />
+      <div
+        className="relative flex h-24 items-center justify-center overflow-hidden"
+        style={{ background: `color-mix(in oklch, ${accent} 14%, var(--card))` }}
+      >
+        <div
+          className="absolute -right-4 -top-4 size-20 rounded-full opacity-20 blur-xl transition-opacity duration-300 group-hover:opacity-35"
+          style={{ background: accent }}
+        />
+        <Dumbbell
+          aria-hidden
+          className="relative size-8 transition-transform duration-300 group-hover:scale-110 group-hover:rotate-6"
+          style={{ color: accent }}
+        />
       </div>
-      <div className="flex flex-1 flex-col gap-2 p-3">
+      <div className="flex flex-1 flex-col gap-2 p-3.5">
         <div className="flex items-start justify-between gap-2">
-          <h3 className="font-semibold leading-tight text-slate-900 group-hover:text-orange-700 dark:text-white dark:group-hover:text-orange-300 gym:text-white">
+          <h3 className="font-semibold leading-tight text-foreground transition-colors group-hover:text-primary">
             {exercise.name}
           </h3>
-          <Badge className="shrink-0">{SPLIT_LABELS[exercise.splitCategory]}</Badge>
+          <Badge variant="outline" className="shrink-0 text-[10px]">
+            {SPLIT_LABELS[exercise.splitCategory]}
+          </Badge>
         </div>
-        <p className="line-clamp-1 text-xs text-slate-500 dark:text-slate-400 gym:text-neutral-400">
-          {exercise.quickCue}
-        </p>
+        <p className="line-clamp-1 text-xs text-muted-foreground">{exercise.quickCue}</p>
         <div className="mt-auto flex flex-wrap gap-1.5 pt-1">
           <Badge>{MUSCLE_LABELS[exercise.primaryMuscle]}</Badge>
-          <Badge>{EQUIPMENT_LABELS[exercise.equipment[0] ?? "OTHER"]}</Badge>
-          <Badge>{DIFFICULTY_LABELS[exercise.difficulty]}</Badge>
+          <Badge variant="secondary">{EQUIPMENT_LABELS[exercise.equipment[0] ?? "OTHER"]}</Badge>
+          <Badge variant="secondary">{DIFFICULTY_LABELS[exercise.difficulty]}</Badge>
         </div>
       </div>
     </Link>

@@ -1,4 +1,5 @@
 import { Suspense } from "react";
+import Link from "next/link";
 import { Search as SearchIcon } from "lucide-react";
 import { auth } from "@/lib/auth";
 import { prisma } from "@/lib/prisma";
@@ -6,8 +7,8 @@ import { parseExerciseFilters } from "@/lib/exercises/search";
 import { getExercises } from "@/lib/exercises/queries";
 import { ExerciseCard } from "@/components/exercise/ExerciseCard";
 import { ExerciseCatalogControls } from "@/components/exercise/ExerciseCatalogControls";
-import { EmptyState } from "@/components/ui/EmptyState";
-import { LinkButton } from "@/components/ui/Button";
+import { EmptyState } from "@/components/ui/empty-state";
+import { Button } from "@/components/ui/button";
 import type { Equipment } from "@prisma/client";
 
 function toSearchParams(sp: Record<string, string | string[] | undefined>): URLSearchParams {
@@ -52,25 +53,26 @@ async function CatalogResults({ searchParams }: { searchParams: Record<string, s
       ) : (
         <>
           <div className="grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-4">
-            {items.map((exercise) => (
-              <ExerciseCard key={exercise.id} exercise={exercise} />
+            {items.map((exercise, i) => (
+              <div
+                key={exercise.id}
+                className="animate-in fade-in-0 zoom-in-95 fill-mode-backwards"
+                style={{ animationDelay: `${Math.min(i, 12) * 30}ms`, animationDuration: "260ms" }}
+              >
+                <ExerciseCard exercise={exercise} />
+              </div>
             ))}
           </div>
 
           {totalPages > 1 && (
-            <nav aria-label="Pagination" className="mt-6 flex items-center justify-center gap-2">
+            <nav aria-label="Pagination" className="mt-8 flex items-center justify-center gap-2">
               {Array.from({ length: totalPages }, (_, i) => i + 1).map((p) => {
                 const sp = new URLSearchParams(parsed);
                 sp.set("page", String(p));
                 return (
-                  <LinkButton
-                    key={p}
-                    href={`/exercises?${sp.toString()}`}
-                    variant={p === page ? "primary" : "outline"}
-                    size="sm"
-                  >
-                    {p}
-                  </LinkButton>
+                  <Button key={p} asChild variant={p === page ? "default" : "outline"} size="icon-sm">
+                    <Link href={`/exercises?${sp.toString()}`}>{p}</Link>
+                  </Button>
                 );
               })}
             </nav>
@@ -90,11 +92,11 @@ export default async function ExercisesPage({
 
   return (
     <div>
-      <h1 className="mb-1 text-2xl font-bold text-slate-900 dark:text-white">Exercises</h1>
-      <p className="mb-4 text-sm text-slate-500 dark:text-slate-400">
+      <h1 className="mb-1 text-2xl font-bold tracking-tight text-foreground sm:text-3xl">Exercises</h1>
+      <p className="mb-5 text-sm text-muted-foreground">
         Search by name, muscle, or equipment - no need to know exact exercise names.
       </p>
-      <Suspense fallback={<div className="h-64 animate-pulse rounded-xl bg-slate-100 dark:bg-slate-900" />}>
+      <Suspense fallback={<div className="h-64 animate-pulse rounded-xl bg-muted" />}>
         <CatalogResults searchParams={resolvedParams} />
       </Suspense>
     </div>

@@ -12,10 +12,21 @@ import {
   type DragEndEvent,
 } from "@dnd-kit/core";
 import { SortableContext, verticalListSortingStrategy, arrayMove, sortableKeyboardCoordinates } from "@dnd-kit/sortable";
-import { Plus, Play, Undo2 } from "lucide-react";
-import { Button } from "@/components/ui/Button";
-import { EmptyState } from "@/components/ui/EmptyState";
-import { Dumbbell } from "lucide-react";
+import { Plus, Play, Loader2, Dumbbell } from "lucide-react";
+import { toast } from "sonner";
+
+import { Button } from "@/components/ui/button";
+import { EmptyState } from "@/components/ui/empty-state";
+import {
+  AlertDialog,
+  AlertDialogAction,
+  AlertDialogCancel,
+  AlertDialogContent,
+  AlertDialogDescription,
+  AlertDialogFooter,
+  AlertDialogHeader,
+  AlertDialogTitle,
+} from "@/components/ui/alert-dialog";
 import { WorkoutExerciseRow, type WorkoutExerciseRowData } from "./WorkoutExerciseRow";
 import { EditPrescriptionSheet, type Prescription } from "./EditPrescriptionSheet";
 import { ExercisePickerDialog } from "./ExercisePickerDialog";
@@ -35,9 +46,8 @@ export function WorkoutBuilder({ workoutId, initialName, initialDescription, ini
   const [editingId, setEditingId] = useState<string | null>(null);
   const [pickerOpen, setPickerOpen] = useState(false);
   const [saved, setSaved] = useState(true);
-  const [undoNotice, setUndoNotice] = useState<{ item: WorkoutExerciseRowData } | null>(null);
+  const [pendingRemoval, setPendingRemoval] = useState<WorkoutExerciseRowData | null>(null);
   const [starting, setStarting] = useState(false);
-  const [error, setError] = useState<string | null>(null);
 
   const sensors = useSensors(
     useSensor(PointerSensor, { activationConstraint: { distance: 5 } }),
@@ -92,9 +102,13 @@ export function WorkoutBuilder({ workoutId, initialName, initialDescription, ini
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify({ exerciseId }),
     });
-    if (!response.ok) return;
+    if (!response.ok) {
+      toast.error("Could not add this exercise");
+      return;
+    }
     const { workoutExercise } = await response.json();
     setExercises((current) => [...current, workoutExercise]);
+    toast.success(`${workoutExercise.exercise.name} added`);
   };
 
   const handleSavePrescription = async (id: string, value: Prescription) => {
@@ -107,23 +121,28 @@ export function WorkoutBuilder({ workoutId, initialName, initialDescription, ini
       const { workoutExercise } = await response.json();
       setExercises((current) => current.map((e) => (e.id === id ? workoutExercise : e)));
       setEditingId(null);
+      toast.success("Prescription updated");
+    } else {
+      toast.error("Could not save changes");
     }
   };
 
-  const handleRemove = async (item: WorkoutExerciseRowData) => {
-    if (!confirm(`Remove ${item.exercise.name} from this workout?`)) return;
+  const confirmRemove = async () => {
+    const item = pendingRemoval;
+    if (!item) return;
+    setPendingRemoval(null);
     setExercises((current) => current.filter((e) => e.id !== item.id));
     const response = await fetch(`/api/workouts/${workoutId}/exercises/${item.id}`, { method: "DELETE" });
     if (response.ok) {
-      setUndoNotice({ item });
-      setTimeout(() => setUndoNotice((n) => (n?.item.id === item.id ? null : n)), 6000);
+      toast(`Removed ${item.exercise.name}`, {
+        action: { label: "Undo", onClick: () => handleUndoRemove(item) },
+      });
+    } else {
+      toast.error("Could not remove exercise");
     }
   };
 
-  const handleUndoRemove = async () => {
-    if (!undoNotice) return;
-    const { item } = undoNotice;
-    setUndoNotice(null);
+  const handleUndoRemove = async (item: WorkoutExerciseRowData) => {
     const response = await fetch(`/api/workouts/${workoutId}/exercises`, {
       method: "POST",
       headers: { "Content-Type": "application/json" },
@@ -144,12 +163,11 @@ export function WorkoutBuilder({ workoutId, initialName, initialDescription, ini
 
   const handleStart = async () => {
     setStarting(true);
-    setError(null);
     const response = await fetch(`/api/workouts/${workoutId}/start`, { method: "POST" });
     setStarting(false);
     if (!response.ok) {
       const data = await response.json().catch(() => ({}));
-      setError(data.error ?? "Could not start workout");
+      toast.error(data.error ?? "Could not start workout");
       return;
     }
     const { session } = await response.json();
@@ -160,7 +178,7 @@ export function WorkoutBuilder({ workoutId, initialName, initialDescription, ini
 
   return (
     <div className="pb-24 md:pb-8">
-      <div className="mb-4 flex flex-col gap-2">
+      <div className="mb-5 flex flex-col gap-1.5">
         <input
           value={name}
           onChange={(e) => {
@@ -169,7 +187,7 @@ export function WorkoutBuilder({ workoutId, initialName, initialDescription, ini
           }}
           onBlur={handleRename}
           aria-label="Workout name"
-          className="rounded-lg border border-transparent bg-transparent px-1 text-2xl font-bold text-slate-900 hover:border-slate-200 focus:border-orange-500 focus:bg-white dark:text-white dark:focus:bg-slate-900"
+          className="rounded-lg border border-transparent bg-transparent px-1 text-2xl font-bold tracking-tight text-foreground transition-colors hover:border-border focus:border-primary focus:bg-card focus:outline-none sm:text-3xl"
         />
         <input
           value={description}
@@ -180,9 +198,9 @@ export function WorkoutBuilder({ workoutId, initialName, initialDescription, ini
           onBlur={handleRename}
           placeholder="Add a description..."
           aria-label="Workout description"
-          className="rounded-lg border border-transparent bg-transparent px-1 text-sm text-slate-500 hover:border-slate-200 focus:border-orange-500 focus:bg-white dark:text-slate-400 dark:focus:bg-slate-900"
+          className="rounded-lg border border-transparent bg-transparent px-1 text-sm text-muted-foreground transition-colors hover:border-border focus:border-primary focus:bg-card focus:outline-none"
         />
-        <p className="px-1 text-xs text-slate-400">{saved ? "All changes saved" : "Saving..."}</p>
+        <p className="px-1 text-xs text-muted-foreground/70">{saved ? "All changes saved" : "Saving..."}</p>
       </div>
 
       {exercises.length === 0 ? (
@@ -192,7 +210,7 @@ export function WorkoutBuilder({ workoutId, initialName, initialDescription, ini
           description="Add exercises from the library to build this workout."
           action={
             <Button onClick={() => setPickerOpen(true)}>
-              <Plus className="size-4" aria-hidden />
+              <Plus aria-hidden />
               Add Exercise
             </Button>
           }
@@ -209,7 +227,7 @@ export function WorkoutBuilder({ workoutId, initialName, initialDescription, ini
                   total={exercises.length}
                   workoutId={workoutId}
                   onEdit={() => setEditingId(item.id)}
-                  onRemove={() => handleRemove(item)}
+                  onRemove={() => setPendingRemoval(item)}
                   onMove={(dir) => handleMove(item.id, dir)}
                 />
               ))}
@@ -221,33 +239,39 @@ export function WorkoutBuilder({ workoutId, initialName, initialDescription, ini
       {exercises.length > 0 && (
         <button
           onClick={() => setPickerOpen(true)}
-          className="mt-3 flex w-full items-center justify-center gap-2 rounded-xl border-2 border-dashed border-slate-300 py-3 text-sm font-medium text-slate-600 hover:border-orange-400 hover:text-orange-700 dark:border-slate-700 dark:text-slate-300"
+          className="mt-3 flex w-full items-center justify-center gap-2 rounded-xl border-2 border-dashed border-border py-3 text-sm font-medium text-muted-foreground transition-colors hover:border-primary/50 hover:text-primary"
         >
           <Plus className="size-4" aria-hidden />
           Add Exercise
         </button>
       )}
 
-      {error && <p className="mt-3 text-sm text-red-600 dark:text-red-400">{error}</p>}
-
       {exercises.length > 0 && (
-        <div className="fixed inset-x-0 bottom-16 z-30 border-t border-slate-200 bg-white p-3 md:static md:mt-6 md:border-0 md:bg-transparent md:p-0 dark:border-slate-800 dark:bg-slate-950">
+        <div className="fixed inset-x-0 bottom-16 z-30 border-t border-border bg-background/95 p-3 backdrop-blur-lg md:static md:mt-6 md:border-0 md:bg-transparent md:p-0 md:backdrop-blur-none">
           <Button size="lg" className="mx-auto flex w-full max-w-2xl" onClick={handleStart} disabled={starting}>
-            <Play className="size-5" aria-hidden />
+            {starting ? <Loader2 className="animate-spin" /> : <Play />}
             {starting ? "Starting..." : "Start Workout"}
           </Button>
         </div>
       )}
 
-      {undoNotice && (
-        <div className="fixed inset-x-4 bottom-32 z-40 flex items-center justify-between rounded-lg bg-slate-900 px-4 py-3 text-sm text-white shadow-lg md:bottom-6 md:left-auto md:right-6 md:w-80">
-          <span>Removed {undoNotice.item.exercise.name}</span>
-          <button onClick={handleUndoRemove} className="flex items-center gap-1 font-medium text-orange-300">
-            <Undo2 className="size-4" aria-hidden />
-            Undo
-          </button>
-        </div>
-      )}
+      <AlertDialog open={!!pendingRemoval} onOpenChange={(open) => !open && setPendingRemoval(null)}>
+        <AlertDialogContent>
+          <AlertDialogHeader>
+            <AlertDialogTitle>Remove {pendingRemoval?.exercise.name}?</AlertDialogTitle>
+            <AlertDialogDescription>
+              This only removes it from this workout template. Your history and progress for this exercise are
+              never affected, and you can undo this right after.
+            </AlertDialogDescription>
+          </AlertDialogHeader>
+          <AlertDialogFooter>
+            <AlertDialogCancel>Cancel</AlertDialogCancel>
+            <AlertDialogAction onClick={confirmRemove} className="bg-destructive text-white hover:bg-destructive/90">
+              Remove
+            </AlertDialogAction>
+          </AlertDialogFooter>
+        </AlertDialogContent>
+      </AlertDialog>
 
       {editingItem && (
         <EditPrescriptionSheet

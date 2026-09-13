@@ -1,12 +1,13 @@
 import { notFound } from "next/navigation";
 import { format } from "date-fns";
+import { TrendingUp, Sparkles } from "lucide-react";
 import { auth } from "@/lib/auth";
 import { prisma } from "@/lib/prisma";
 import { getExerciseProgress } from "@/lib/progress/exerciseProgress";
 import { computeProgressionSuggestion } from "@/lib/progress/progressionSuggestion";
 import { StrengthChart } from "@/components/progress/StrengthChart";
-import { EmptyState } from "@/components/ui/EmptyState";
-import { TrendingUp } from "lucide-react";
+import { EmptyState } from "@/components/ui/empty-state";
+import { Card } from "@/components/ui/card";
 
 export default async function ExerciseProgressPage({ params }: { params: Promise<{ slug: string }> }) {
   const { slug } = await params;
@@ -20,8 +21,8 @@ export default async function ExerciseProgressPage({ params }: { params: Promise
 
   return (
     <div className="mx-auto max-w-2xl">
-      <h1 className="text-2xl font-bold text-slate-900 dark:text-white">{exercise.name}</h1>
-      <p className="text-sm text-slate-500 dark:text-slate-400">Progress</p>
+      <h1 className="text-2xl font-bold tracking-tight text-foreground sm:text-3xl">{exercise.name}</h1>
+      <p className="text-sm text-muted-foreground">Progress</p>
 
       {!progress ? (
         <div className="mt-6">
@@ -33,7 +34,7 @@ export default async function ExerciseProgressPage({ params }: { params: Promise
         </div>
       ) : (
         <>
-          <div className="mt-4 grid grid-cols-2 gap-3 sm:grid-cols-4">
+          <div className="mt-5 grid grid-cols-2 gap-3 sm:grid-cols-4">
             <Stat label="Best weight" value={`${progress.bestWeight} kg`} />
             <Stat label="Best reps" value={String(progress.bestReps)} />
             <Stat label="Est. 1RM" value={`${progress.bestEstimated1RM} kg`} />
@@ -41,7 +42,7 @@ export default async function ExerciseProgressPage({ params }: { params: Promise
           </div>
 
           <section className="mt-6">
-            <h2 className="mb-2 text-lg font-semibold text-slate-900 dark:text-white">Strength Trend</h2>
+            <h2 className="mb-3 text-lg font-semibold text-foreground">Strength Trend</h2>
             <StrengthChart data={progress.history} />
           </section>
 
@@ -53,25 +54,26 @@ export default async function ExerciseProgressPage({ params }: { params: Promise
             );
             if (!suggestion) return null;
             return (
-              <section className="mt-6 rounded-xl border border-orange-200 bg-orange-50 p-4 dark:border-orange-900 dark:bg-orange-950/30">
-                <p className="text-xs font-semibold uppercase tracking-wide text-orange-700 dark:text-orange-400">
+              <section className="mt-6 overflow-hidden rounded-2xl border border-primary/20 bg-gradient-to-br from-primary/10 via-accent/40 to-transparent p-4">
+                <p className="flex items-center gap-1.5 text-xs font-semibold uppercase tracking-wide text-primary">
+                  <Sparkles className="size-3.5" aria-hidden />
                   Suggested next target
                 </p>
-                <p className="mt-1 text-lg font-bold text-slate-900 dark:text-white">
-                  {suggestion.suggestedWeight} kg × {suggestion.suggestedReps}
+                <p className="mt-1 text-lg font-bold text-foreground">
+                  {suggestion.suggestedWeight} kg &times; {suggestion.suggestedReps}
                 </p>
-                <p className="mt-1 text-sm text-slate-600 dark:text-slate-300">{suggestion.rationale}</p>
-                <p className="mt-2 text-xs text-slate-400">
-                  Based on your last session: {suggestion.basis.weight} kg × {suggestion.basis.reps}. This is only a
-                  suggestion - adjust it freely when you log your next set.
+                <p className="mt-1 text-sm text-foreground/80">{suggestion.rationale}</p>
+                <p className="mt-2 text-xs text-muted-foreground">
+                  Based on your last session: {suggestion.basis.weight} kg &times; {suggestion.basis.reps}. This is
+                  only a suggestion - adjust it freely when you log your next set.
                 </p>
               </section>
             );
           })()}
 
           {progress.lastPerformed && (
-            <p className="mt-4 text-sm text-slate-500 dark:text-slate-400">
-              Last performed {format(progress.lastPerformed, "d MMMM yyyy")} · Total volume{" "}
+            <p className="mt-4 text-sm text-muted-foreground">
+              Last performed {format(progress.lastPerformed, "d MMMM yyyy")} &middot; Total volume{" "}
               {progress.totalVolume.toLocaleString()} kg
             </p>
           )}
@@ -83,9 +85,9 @@ export default async function ExerciseProgressPage({ params }: { params: Promise
 
 function Stat({ label, value }: { label: string; value: string }) {
   return (
-    <div className="rounded-xl border border-slate-200 p-3 text-center dark:border-slate-800">
-      <p className="text-lg font-bold text-slate-900 dark:text-white">{value}</p>
-      <p className="text-xs text-slate-500 dark:text-slate-400">{label}</p>
-    </div>
+    <Card className="items-center gap-1 py-4 text-center">
+      <p className="text-lg font-bold text-foreground">{value}</p>
+      <p className="text-xs text-muted-foreground">{label}</p>
+    </Card>
   );
 }

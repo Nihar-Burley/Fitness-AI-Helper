@@ -4,6 +4,17 @@ import { EquipmentProfileForm } from "@/components/profile/EquipmentProfileForm"
 import { PreferencesForm } from "@/components/profile/PreferencesForm";
 import { SignOutButton } from "@/components/profile/SignOutButton";
 import { SyncStatusBadge } from "@/components/offline/SyncStatusBadge";
+import { Avatar, AvatarFallback } from "@/components/ui/avatar";
+import { Card } from "@/components/ui/card";
+import { Separator } from "@/components/ui/separator";
+
+function initials(name?: string | null, email?: string | null) {
+  if (name) {
+    const parts = name.trim().split(/\s+/);
+    return (parts[0]?.[0] ?? "").concat(parts[1]?.[0] ?? "").toUpperCase() || "U";
+  }
+  return email?.[0]?.toUpperCase() ?? "U";
+}
 
 export default async function ProfilePage() {
   const session = await auth();
@@ -16,25 +27,34 @@ export default async function ProfilePage() {
 
   return (
     <div className="mx-auto max-w-md">
-      <h1 className="mb-4 text-2xl font-bold text-slate-900 dark:text-white">Profile</h1>
+      <h1 className="mb-5 text-2xl font-bold tracking-tight text-foreground sm:text-3xl">Profile</h1>
 
-      <div className="mb-6 rounded-xl border border-slate-200 p-4 dark:border-slate-800">
-        <p className="font-semibold text-slate-900 dark:text-white">{user.name}</p>
-        <p className="text-sm text-slate-500 dark:text-slate-400">{user.email}</p>
-      </div>
+      <Card className="mb-6 flex-row items-center gap-3 p-4">
+        <Avatar className="size-12 border border-border">
+          <AvatarFallback className="text-sm">{initials(user.name, user.email)}</AvatarFallback>
+        </Avatar>
+        <div className="min-w-0">
+          <p className="truncate font-semibold text-foreground">{user.name}</p>
+          <p className="truncate text-sm text-muted-foreground">{user.email}</p>
+        </div>
+      </Card>
 
       <section className="mb-6">
-        <h2 className="mb-2 text-lg font-semibold text-slate-900 dark:text-white">My Equipment</h2>
+        <h2 className="mb-2 text-lg font-semibold text-foreground">My Equipment</h2>
         <EquipmentProfileForm initial={user.availableEquipment} />
       </section>
 
+      <Separator className="mb-6" />
+
       <section className="mb-6">
-        <h2 className="mb-2 text-lg font-semibold text-slate-900 dark:text-white">Preferences</h2>
+        <h2 className="mb-2 text-lg font-semibold text-foreground">Preferences</h2>
         <PreferencesForm initialUnit={user.unitPreference} />
       </section>
 
+      <Separator className="mb-6" />
+
       <section className="mb-6">
-        <h2 className="mb-2 text-lg font-semibold text-slate-900 dark:text-white">Offline/Sync status</h2>
+        <h2 className="mb-2 text-lg font-semibold text-foreground">Offline/Sync status</h2>
         <SyncStatusBadge />
       </section>
 

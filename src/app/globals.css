@@ -1,11 +1,163 @@
 @import "tailwindcss";
+@import "tw-animate-css";
 
 @custom-variant dark (&:where(.dark, .dark *));
 @custom-variant gym (&:where(.gym, .gym *));
 
+:root {
+  --radius: 0.75rem;
+
+  --background: oklch(0.995 0.003 90);
+  --foreground: oklch(0.17 0.02 260);
+
+  --card: oklch(1 0 0);
+  --card-foreground: oklch(0.17 0.02 260);
+  --popover: oklch(1 0 0);
+  --popover-foreground: oklch(0.17 0.02 260);
+
+  --primary: oklch(0.64 0.19 41);
+  --primary-foreground: oklch(0.99 0.01 90);
+
+  --secondary: oklch(0.96 0.006 260);
+  --secondary-foreground: oklch(0.22 0.02 260);
+
+  --muted: oklch(0.96 0.006 260);
+  --muted-foreground: oklch(0.5 0.02 260);
+
+  --accent: oklch(0.95 0.035 45);
+  --accent-foreground: oklch(0.3 0.08 41);
+
+  --destructive: oklch(0.58 0.22 27);
+  --destructive-foreground: oklch(0.99 0.01 90);
+
+  --success: oklch(0.6 0.14 155);
+  --success-foreground: oklch(0.99 0.01 90);
+
+  --border: oklch(0.91 0.006 260);
+  --input: oklch(0.91 0.006 260);
+  --ring: oklch(0.64 0.19 41);
+
+  --chart-1: oklch(0.64 0.19 41);
+  --chart-2: oklch(0.6 0.14 200);
+  --chart-3: oklch(0.55 0.16 280);
+  --chart-4: oklch(0.7 0.16 90);
+  --chart-5: oklch(0.6 0.14 155);
+
+  --shadow-color: 260 30% 10%;
+}
+
+.dark {
+  --background: oklch(0.16 0.012 260);
+  --foreground: oklch(0.96 0.006 260);
+
+  --card: oklch(0.2 0.014 260);
+  --card-foreground: oklch(0.96 0.006 260);
+  --popover: oklch(0.2 0.014 260);
+  --popover-foreground: oklch(0.96 0.006 260);
+
+  --primary: oklch(0.74 0.17 45);
+  --primary-foreground: oklch(0.16 0.03 41);
+
+  --secondary: oklch(0.26 0.014 260);
+  --secondary-foreground: oklch(0.92 0.006 260);
+
+  --muted: oklch(0.26 0.014 260);
+  --muted-foreground: oklch(0.66 0.014 260);
+
+  --accent: oklch(0.3 0.05 45);
+  --accent-foreground: oklch(0.92 0.03 45);
+
+  --destructive: oklch(0.66 0.2 25);
+  --destructive-foreground: oklch(0.99 0.01 90);
+
+  --success: oklch(0.68 0.15 155);
+  --success-foreground: oklch(0.12 0.02 155);
+
+  --border: oklch(1 0 0 / 16%);
+  --input: oklch(1 0 0 / 22%);
+  --ring: oklch(0.74 0.17 45);
+
+  --chart-1: oklch(0.74 0.17 45);
+  --chart-2: oklch(0.7 0.14 200);
+  --chart-3: oklch(0.68 0.16 280);
+  --chart-4: oklch(0.78 0.16 90);
+  --chart-5: oklch(0.68 0.14 155);
+}
+
+/* Gym Mode: ultra-high-contrast, pure-black focus theme for the active workout screen. */
+.gym {
+  --background: oklch(0 0 0);
+  --foreground: oklch(1 0 0);
+
+  --card: oklch(0.09 0 0);
+  --card-foreground: oklch(1 0 0);
+  --popover: oklch(0.09 0 0);
+  --popover-foreground: oklch(1 0 0);
+
+  --primary: oklch(0.83 0.16 75);
+  --primary-foreground: oklch(0.1 0 0);
+
+  --secondary: oklch(0.15 0 0);
+  --secondary-foreground: oklch(1 0 0);
+
+  --muted: oklch(0.15 0 0);
+  --muted-foreground: oklch(0.75 0 0);
+
+  --accent: oklch(0.2 0.02 75);
+  --accent-foreground: oklch(1 0 0);
+
+  --destructive: oklch(0.7 0.2 25);
+  --destructive-foreground: oklch(0.1 0 0);
+
+  --success: oklch(0.72 0.15 155);
+  --success-foreground: oklch(0.1 0 0);
+
+  --border: oklch(1 0 0 / 22%);
+  --input: oklch(1 0 0 / 28%);
+  --ring: oklch(0.83 0.16 75);
+
+  font-size: 1.0625rem;
+}
+
 @theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --color-success: var(--success);
+  --color-success-foreground: var(--success-foreground);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --color-chart-1: var(--chart-1);
+  --color-chart-2: var(--chart-2);
+  --color-chart-3: var(--chart-3);
+  --color-chart-4: var(--chart-4);
+  --color-chart-5: var(--chart-5);
+
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+  --radius-2xl: calc(var(--radius) + 12px);
+
   --font-sans: var(--font-geist-sans);
   --font-mono: var(--font-geist-mono);
+
+  --animate-in: enter 0.2s ease-out;
+  --animate-out: exit 0.2s ease-in;
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -24,19 +176,58 @@ html.dark, html.gym {
   color-scheme: dark;
 }
 
+* {
+  border-color: var(--border);
+}
+
 body {
+  background: var(--background);
+  color: var(--foreground);
   font-family: var(--font-sans), Arial, Helvetica, sans-serif;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
 }
 
 *:focus-visible {
-  outline: 2px solid #ea580c;
+  outline: 2px solid var(--ring);
   outline-offset: 2px;
+  border-radius: 2px;
 }
 
-.dark *:focus-visible, .gym *:focus-visible {
-  outline-color: #fb923c;
+::selection {
+  background: var(--primary);
+  color: var(--primary-foreground);
 }
 
-.gym {
-  font-size: 1.0625rem;
+/* Thin, unobtrusive scrollbars that still respect the theme. */
+* {
+  scrollbar-width: thin;
+  scrollbar-color: var(--muted-foreground) transparent;
+}
+*::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+*::-webkit-scrollbar-thumb {
+  background-color: color-mix(in oklch, var(--muted-foreground) 40%, transparent);
+  border-radius: 999px;
+}
+
+.bg-grid-pattern {
+  background-image:
+    linear-gradient(to right, color-mix(in oklch, var(--foreground) 6%, transparent) 1px, transparent 1px),
+    linear-gradient(to bottom, color-mix(in oklch, var(--foreground) 6%, transparent) 1px, transparent 1px);
+  background-size: 32px 32px;
+}
+
+@keyframes float {
+  0%, 100% { transform: translateY(0px); }
+  50% { transform: translateY(-18px); }
+}
+
+.text-gradient-brand {
+  background: linear-gradient(135deg, var(--primary), color-mix(in oklch, var(--primary) 60%, var(--chart-2)));
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
 }

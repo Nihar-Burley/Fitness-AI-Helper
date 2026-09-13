@@ -1,4 +1,5 @@
 import { format } from "date-fns";
+import { History } from "lucide-react";
 
 export interface PreviousPerformanceData {
   performedAt: string;
@@ -8,21 +9,22 @@ export interface PreviousPerformanceData {
 export function PreviousPerformanceCard({ data }: { data: PreviousPerformanceData | null }) {
   if (!data || data.sets.length === 0) {
     return (
-      <div className="rounded-xl border border-dashed border-slate-300 p-3 text-sm text-slate-500 dark:border-slate-700 dark:text-slate-400 gym:border-neutral-700 gym:text-neutral-400">
+      <div className="rounded-xl border border-dashed border-border p-3 text-sm text-muted-foreground">
         No previous performance yet - this is your first time logging this exercise.
       </div>
     );
   }
 
   return (
-    <div className="rounded-xl border border-slate-200 p-3 dark:border-slate-800 gym:border-neutral-800">
-      <p className="text-xs font-semibold uppercase tracking-wide text-slate-500 dark:text-slate-400 gym:text-neutral-400">
+    <div className="rounded-xl border border-border bg-card p-3">
+      <p className="flex items-center gap-1.5 text-xs font-semibold uppercase tracking-wide text-muted-foreground">
+        <History className="size-3.5" aria-hidden />
         Last time - {format(new Date(data.performedAt), "d MMM yyyy")}
       </p>
-      <ul className="mt-1 flex flex-col gap-0.5 text-sm text-slate-900 dark:text-white gym:text-white">
+      <ul className="mt-1.5 flex flex-col gap-0.5 text-sm font-medium text-foreground">
         {data.sets.map((set) => (
           <li key={set.setNumber}>
-            {set.weight} kg × {set.reps}
+            {set.weight} kg &times; {set.reps}
           </li>
         ))}
       </ul>

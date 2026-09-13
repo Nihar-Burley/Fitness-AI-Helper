@@ -4,6 +4,7 @@ import { useState } from "react";
 import { Check } from "lucide-react";
 import { ALL_EQUIPMENT, EQUIPMENT_LABELS } from "@/lib/exercises/taxonomy";
 import type { Equipment } from "@prisma/client";
+import { cn } from "@/lib/utils";
 
 export function EquipmentProfileForm({ initial }: { initial: Equipment[] }) {
   const [selected, setSelected] = useState<Equipment[]>(initial);
@@ -25,7 +26,7 @@ export function EquipmentProfileForm({ initial }: { initial: Equipment[] }) {
 
   return (
     <div>
-      <p className="mb-2 text-sm text-slate-500 dark:text-slate-400">
+      <p className="mb-2 text-sm text-muted-foreground">
         Exercise search and substitutions can prioritize equipment you actually have.
       </p>
       <div className="flex flex-wrap gap-2">
@@ -37,11 +38,12 @@ export function EquipmentProfileForm({ initial }: { initial: Equipment[] }) {
               type="button"
               onClick={() => toggle(equipment)}
               aria-pressed={active}
-              className={`flex items-center gap-1.5 rounded-full border px-3 py-1.5 text-sm transition-colors ${
+              className={cn(
+                "flex items-center gap-1.5 rounded-full border px-3 py-1.5 text-sm transition-all active:scale-95",
                 active
-                  ? "border-emerald-600 bg-emerald-50 text-emerald-800 dark:border-emerald-500 dark:bg-emerald-950/40 dark:text-emerald-300"
-                  : "border-slate-300 text-slate-500 dark:border-slate-700 dark:text-slate-400"
-              }`}
+                  ? "border-success/40 bg-success/10 text-success"
+                  : "border-input text-muted-foreground hover:border-primary/40 hover:bg-accent hover:text-accent-foreground"
+              )}
             >
               {active && <Check className="size-3.5" aria-hidden />}
               {EQUIPMENT_LABELS[equipment]}
@@ -49,7 +51,7 @@ export function EquipmentProfileForm({ initial }: { initial: Equipment[] }) {
           );
         })}
       </div>
-      {saving && <p className="mt-2 text-xs text-slate-400">Saving...</p>}
+      {saving && <p className="mt-2 text-xs text-muted-foreground">Saving...</p>}
     </div>
   );
 }

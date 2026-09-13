@@ -3,13 +3,16 @@
 import { useEffect, useMemo, useRef, useState } from "react";
 import { useRouter } from "next/navigation";
 import Link from "next/link";
-import { ChevronLeft, ChevronRight, SkipForward, Pencil, ArrowLeftRight, CheckCheck, Trophy } from "lucide-react";
-import { useTheme } from "@/components/providers/ThemeProvider";
+import { motion, AnimatePresence } from "motion/react";
+import { ChevronLeft, ChevronRight, SkipForward, Pencil, ArrowLeftRight, CheckCheck, Trophy, Loader2 } from "lucide-react";
 import { MuscleMap } from "@/components/muscle-map/MuscleMap";
 import { PreviousPerformanceCard, type PreviousPerformanceData } from "./PreviousPerformanceCard";
 import { RestTimer } from "./RestTimer";
 import { EditPrescriptionSheet, type Prescription } from "./EditPrescriptionSheet";
-import { Button } from "@/components/ui/Button";
+import { PrCelebration } from "./PrCelebration";
+import { Button } from "@/components/ui/button";
+import { Input } from "@/components/ui/input";
+import { Label } from "@/components/ui/label";
 import { enqueueOp } from "@/lib/offline/queue";
 import { syncManager } from "@/lib/offline/syncManager";
 import { track } from "@/lib/analytics/track";
@@ -53,7 +56,6 @@ export function ActiveWorkout({
   initialExercises: ActiveSessionExercise[];
 }) {
   const router = useRouter();
-  const { gymMode, setGymMode } = useTheme();
 
   const [exercises, setExercises] = useState(initialExercises);
   const [currentIndex, setCurrentIndex] = useState(() => {
@@ -68,15 +70,13 @@ export function ActiveWorkout({
 
   const [timer, setTimer] = useState<{ total: number; remaining: number; paused: boolean } | null>(null);
   const timerRef = useRef<ReturnType<typeof setInterval> | null>(null);
+  const [gymRoot, setGymRoot] = useState<HTMLDivElement | null>(null);
 
   const current = exercises[currentIndex];
 
   useEffect(() => {
-    const previousGymMode = gymMode;
-    setGymMode(true);
     track("workout_started", { sessionId });
     if (!navigator.onLine) track("offline_session_started", { sessionId });
-    return () => setGymMode(previousGymMode);
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
@@ -150,7 +150,6 @@ export function ActiveWorkout({
       track("set_completed", { exerciseId: current.exercise.id });
       if (data.isNewPr) {
         setPrToast(`New PR! ${current.exercise.name}: ${weightNum}kg × ${repsNum}`);
-        setTimeout(() => setPrToast(null), 5000);
         track("pr_achieved", { exerciseId: current.exercise.id });
       }
     } catch {
@@ -208,102 +207,130 @@ export function ActiveWorkout({
   }, []);
 
   return (
+    // Scoped "gym" class (not the global theme toggle) - Gym Mode always applies here regardless
+    // of the user's site-wide light/dark/gym preference, and never leaks to other pages since it's
+    // not global state (a hard navigation away can't leave it "stuck" on).
+    <div ref={setGymRoot} className="gym min-h-dvh bg-background text-foreground">
     <div className="mx-auto flex min-h-dvh max-w-lg flex-col px-4 pb-8 pt-4">
       <div className="mb-2 flex justify-end">
         <SyncStatusBadge />
       </div>
       <div className="mb-3 flex items-center justify-between">
         <div>
-          <p className="text-xs text-neutral-400">{workoutName}</p>
-          <p className="text-xs text-neutral-400">
+          <p className="text-xs text-muted-foreground">{workoutName}</p>
+          <p className="text-xs text-muted-foreground">
             Exercise {currentIndex + 1} of {exercises.length}
           </p>
         </div>
-        <button
+        <Button
+          variant="outline"
+          size="icon-sm"
           onClick={() => setEditingPrescription(true)}
           aria-label="Edit this exercise's targets"
-          className="rounded-full border border-neutral-700 p-2 text-neutral-300 hover:bg-neutral-800"
+          className="rounded-full"
         >
           <Pencil className="size-4" aria-hidden />
-        </button>
+        </Button>
       </div>
 
-      <h1 className="text-2xl font-bold uppercase tracking-tight text-white">{current.exercise.name}</h1>
+      <AnimatePresence mode="wait">
+        <motion.div
+          key={current.id}
+          initial={{ opacity: 0, x: 16 }}
+          animate={{ opacity: 1, x: 0 }}
+          exit={{ opacity: 0, x: -16 }}
+          transition={{ duration: 0.22, ease: [0.22, 1, 0.36, 1] }}
+        >
+          <h1 className="text-2xl font-bold uppercase tracking-tight text-foreground">{current.exercise.name}</h1>
 
-      <div className="mt-3 flex justify-center">
-        <MuscleMap
-          primaryMuscle={current.exercise.primaryMuscle}
-          secondaryMuscles={current.exercise.secondaryMuscles}
-          compact
-        />
-      </div>
-
-      <p className="mt-3 rounded-lg bg-neutral-900 p-3 text-center text-sm font-medium text-amber-400">
-        {current.exercise.quickCue}
-      </p>
-
-      <div className="mt-4">
-        <PreviousPerformanceCard data={current.previousPerformance} />
-      </div>
-
-      <div className="mt-4">
-        <p className="mb-2 text-sm font-semibold text-neutral-300">
-          Target: {current.targetSets} × {current.targetRepMin}
-          {current.targetRepMax !== current.targetRepMin ? `-${current.targetRepMax}` : ""}
-          {current.targetWeight ? ` @ ${current.targetWeight}kg` : ""}
-        </p>
-        <ul className="flex flex-col gap-1">
-          {current.setLogs.map((set) => (
-            <li
-              key={set.id}
-              className="flex items-center justify-between rounded-lg bg-neutral-900 px-3 py-2 text-white"
-            >
-              <span>
-                Set {set.setNumber}: {set.weight} kg × {set.reps}
-              </span>
-              <span>{set.pending ? <span className="text-xs text-amber-400">Pending sync</span> : <CheckCheck className="size-4 text-emerald-400" aria-hidden />}</span>
-            </li>
-          ))}
-        </ul>
-      </div>
-
-      {current.setLogs.length < current.targetSets ? (
-        <div className="mt-4 rounded-xl bg-neutral-900 p-4">
-          <p className="mb-2 text-sm font-semibold text-neutral-300">Set {current.setLogs.length + 1}</p>
-          <div className="flex gap-3">
-            <label className="flex-1">
-              <span className="mb-1 block text-xs text-neutral-400">Weight (kg)</span>
-              <input
-                type="number"
-                inputMode="decimal"
-                step={0.5}
-                min={0}
-                value={weight}
-                onChange={(e) => setWeight(e.target.value)}
-                className="w-full rounded-lg border border-neutral-700 bg-black px-3 py-3 text-lg text-white"
-              />
-            </label>
-            <label className="flex-1">
-              <span className="mb-1 block text-xs text-neutral-400">Reps</span>
-              <input
-                type="number"
-                inputMode="numeric"
-                min={0}
-                value={reps}
-                onChange={(e) => setReps(e.target.value)}
-                className="w-full rounded-lg border border-neutral-700 bg-black px-3 py-3 text-lg text-white"
-              />
-            </label>
+          <div className="mt-3 flex justify-center">
+            <MuscleMap
+              primaryMuscle={current.exercise.primaryMuscle}
+              secondaryMuscles={current.exercise.secondaryMuscles}
+              compact
+            />
           </div>
-          <Button size="lg" className="mt-3 w-full" onClick={handleCompleteSet}>
-            Complete Set
-          </Button>
-        </div>
-      ) : (
-        <div className="mt-4 rounded-xl bg-emerald-950/40 p-3 text-center text-sm font-medium text-emerald-400">
-          All sets complete for this exercise
-        </div>
-      )}
+
+          <p className="mt-3 rounded-lg bg-card p-3 text-center text-sm font-medium text-primary">
+            {current.exercise.quickCue}
+          </p>
+
+          <div className="mt-4">
+            <PreviousPerformanceCard data={current.previousPerformance} />
+          </div>
+
+          <div className="mt-4">
+            <p className="mb-2 text-sm font-semibold text-foreground/90">
+              Target: {current.targetSets} &times; {current.targetRepMin}
+              {current.targetRepMax !== current.targetRepMin ? `-${current.targetRepMax}` : ""}
+              {current.targetWeight ? ` @ ${current.targetWeight}kg` : ""}
+            </p>
+            <ul className="flex flex-col gap-1">
+              {current.setLogs.map((set) => (
+                <li
+                  key={set.id}
+                  className="flex items-center justify-between rounded-lg bg-card px-3 py-2 text-foreground"
+                >
+                  <span>
+                    Set {set.setNumber}: {set.weight} kg &times; {set.reps}
+                  </span>
+                  <span>
+                    {set.pending ? (
+                      <span className="text-xs text-primary">Pending sync</span>
+                    ) : (
+                      <CheckCheck className="size-4 text-success" aria-hidden />
+                    )}
+                  </span>
+                </li>
+              ))}
+            </ul>
+          </div>
+
+          {current.setLogs.length < current.targetSets ? (
+            <div className="mt-4 rounded-xl bg-card p-4">
+              <p className="mb-2 text-sm font-semibold text-foreground/90">Set {current.setLogs.length + 1}</p>
+              <div className="flex gap-3">
+                <div className="flex-1">
+                  <Label htmlFor="active-weight" className="mb-1 text-xs text-muted-foreground">
+                    Weight (kg)
+                  </Label>
+                  <Input
+                    id="active-weight"
+                    type="number"
+                    inputMode="decimal"
+                    step={0.5}
+                    min={0}
+                    value={weight}
+                    onChange={(e) => setWeight(e.target.value)}
+                    className="h-12 text-lg"
+                  />
+                </div>
+                <div className="flex-1">
+                  <Label htmlFor="active-reps" className="mb-1 text-xs text-muted-foreground">
+                    Reps
+                  </Label>
+                  <Input
+                    id="active-reps"
+                    type="number"
+                    inputMode="numeric"
+                    min={0}
+                    value={reps}
+                    onChange={(e) => setReps(e.target.value)}
+                    className="h-12 text-lg"
+                  />
+                </div>
+              </div>
+              <Button size="lg" className="mt-3 w-full" onClick={handleCompleteSet}>
+                Complete Set
+              </Button>
+            </div>
+          ) : (
+            <div className="mt-4 rounded-xl bg-success/10 p-3 text-center text-sm font-medium text-success">
+              All sets complete for this exercise
+            </div>
+          )}
+        </motion.div>
+      </AnimatePresence>
 
       {timer && timer.remaining >= 0 && (
         <div className="mt-4">
@@ -319,43 +346,41 @@ export function ActiveWorkout({
       )}
 
       <div className="mt-4 flex gap-2">
-        <Link
-          href={`/exercises/${current.exercise.slug}`}
-          className="flex flex-1 items-center justify-center gap-1.5 rounded-lg border border-neutral-700 py-2.5 text-sm font-medium text-neutral-300"
-        >
-          <ArrowLeftRight className="size-4" aria-hidden />
-          Substitute
-        </Link>
-        <button
+        <Button asChild variant="outline" className="flex-1">
+          <Link href={`/exercises/${current.exercise.slug}`}>
+            <ArrowLeftRight />
+            Substitute
+          </Link>
+        </Button>
+        <Button
+          variant="outline"
+          className="flex-1"
           onClick={() => goToExercise(currentIndex + 1)}
           disabled={currentIndex === exercises.length - 1}
-          className="flex flex-1 items-center justify-center gap-1.5 rounded-lg border border-neutral-700 py-2.5 text-sm font-medium text-neutral-300 disabled:opacity-40"
         >
-          <SkipForward className="size-4" aria-hidden />
+          <SkipForward />
           Skip
-        </button>
+        </Button>
       </div>
 
       <div className="mt-3 flex items-center justify-between">
-        <button
+        <Button
+          variant="ghost"
+          className="text-muted-foreground"
           onClick={() => goToExercise(currentIndex - 1)}
           disabled={currentIndex === 0}
-          className="flex items-center gap-1 rounded-lg px-3 py-2 text-sm text-neutral-400 disabled:opacity-30"
         >
-          <ChevronLeft className="size-4" aria-hidden />
+          <ChevronLeft />
           Previous
-        </button>
+        </Button>
         {currentIndex < exercises.length - 1 ? (
-          <button
-            onClick={() => goToExercise(currentIndex + 1)}
-            className="flex items-center gap-1 rounded-lg bg-white px-4 py-2 text-sm font-semibold text-black"
-          >
+          <Button variant="secondary" onClick={() => goToExercise(currentIndex + 1)}>
             Next Exercise
-            <ChevronRight className="size-4" aria-hidden />
-          </button>
+            <ChevronRight />
+          </Button>
         ) : (
           <Button onClick={handleCompleteWorkout} disabled={completing}>
-            <Trophy className="size-4" aria-hidden />
+            {completing ? <Loader2 className="animate-spin" /> : <Trophy />}
             {completing ? "Finishing..." : "Finish Workout"}
           </Button>
         )}
@@ -365,17 +390,13 @@ export function ActiveWorkout({
         <button
           onClick={handleCompleteWorkout}
           disabled={completing}
-          className="mt-3 text-center text-sm font-medium text-amber-400 underline-offset-2 hover:underline"
+          className="mt-3 text-center text-sm font-medium text-primary underline-offset-2 hover:underline"
         >
           All exercises complete - finish workout now
         </button>
       )}
 
-      {prToast && (
-        <div className="fixed inset-x-4 top-4 z-50 rounded-lg bg-amber-400 px-4 py-3 text-center text-sm font-semibold text-black shadow-lg">
-          🏆 {prToast}
-        </div>
-      )}
+      {prToast && <PrCelebration message={prToast} onDone={() => setPrToast(null)} />}
 
       {editingPrescription && (
         <EditPrescriptionSheet
@@ -390,8 +411,10 @@ export function ActiveWorkout({
           }}
           onClose={() => setEditingPrescription(false)}
           onSave={handleSavePrescription}
+          container={gymRoot}
         />
       )}
+    </div>
     </div>
   );
 }

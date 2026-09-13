@@ -13,6 +13,10 @@ import {
   SPLIT_LABELS,
 } from "@/lib/exercises/taxonomy";
 import type { Difficulty, Equipment, MovementPattern, MuscleGroup, SplitCategory } from "@prisma/client";
+import { Switch } from "@/components/ui/switch";
+import { Label } from "@/components/ui/label";
+import { Separator } from "@/components/ui/separator";
+import { cn } from "@/lib/utils";
 
 export interface FilterState {
   muscle: MuscleGroup[];
@@ -33,6 +37,32 @@ function toggleValue<T>(list: T[], value: T): T[] {
   return list.includes(value) ? list.filter((v) => v !== value) : [...list, value];
 }
 
+function FilterPill({
+  active,
+  onClick,
+  children,
+}: {
+  active: boolean;
+  onClick: () => void;
+  children: React.ReactNode;
+}) {
+  return (
+    <button
+      type="button"
+      aria-pressed={active}
+      onClick={onClick}
+      className={cn(
+        "cursor-pointer rounded-full border px-3 py-1.5 text-sm font-medium transition-all active:scale-95",
+        active
+          ? "border-primary bg-primary text-primary-foreground shadow-sm shadow-primary/20"
+          : "border-input bg-background text-foreground/80 hover:border-primary/40 hover:bg-accent hover:text-accent-foreground"
+      )}
+    >
+      {children}
+    </button>
+  );
+}
+
 function CheckboxGroup<T extends string>({
   legend,
   options,
@@ -48,29 +78,13 @@ function CheckboxGroup<T extends string>({
 }) {
   return (
     <fieldset>
-      <legend className="mb-2 text-sm font-semibold text-slate-900 dark:text-white">{legend}</legend>
+      <legend className="mb-2 text-sm font-semibold text-foreground">{legend}</legend>
       <div className="flex flex-wrap gap-2">
-        {options.map((option) => {
-          const active = selected.includes(option);
-          return (
-            <label
-              key={option}
-              className={`cursor-pointer rounded-full border px-3 py-1.5 text-sm transition-colors ${
-                active
-                  ? "border-orange-600 bg-orange-600 text-white"
-                  : "border-slate-300 text-slate-700 hover:bg-slate-100 dark:border-slate-700 dark:text-slate-200 dark:hover:bg-slate-800"
-              }`}
-            >
-              <input
-                type="checkbox"
-                className="sr-only"
-                checked={active}
-                onChange={() => onToggle(option)}
-              />
-              {labels[option]}
-            </label>
-          );
-        })}
+        {options.map((option) => (
+          <FilterPill key={option} active={selected.includes(option)} onClick={() => onToggle(option)}>
+            {labels[option]}
+          </FilterPill>
+        ))}
       </div>
     </fieldset>
   );
@@ -80,28 +94,21 @@ export function FilterFields({ state, onChange, showEquipmentOwnedToggle }: Filt
   return (
     <div className="flex flex-col gap-5">
       <fieldset>
-        <legend className="mb-2 text-sm font-semibold text-slate-900 dark:text-white">Category</legend>
+        <legend className="mb-2 text-sm font-semibold text-foreground">Category</legend>
         <div className="flex flex-wrap gap-2">
-          {ALL_SPLITS.map((split) => {
-            const active = state.split === split;
-            return (
-              <button
-                key={split}
-                type="button"
-                aria-pressed={active}
-                onClick={() => onChange({ ...state, split: active ? undefined : split })}
-                className={`rounded-full border px-3 py-1.5 text-sm transition-colors ${
-                  active
-                    ? "border-orange-600 bg-orange-600 text-white"
-                    : "border-slate-300 text-slate-700 hover:bg-slate-100 dark:border-slate-700 dark:text-slate-200 dark:hover:bg-slate-800"
-                }`}
-              >
-                {SPLIT_LABELS[split]}
-              </button>
-            );
-          })}
+          {ALL_SPLITS.map((split) => (
+            <FilterPill
+              key={split}
+              active={state.split === split}
+              onClick={() => onChange({ ...state, split: state.split === split ? undefined : split })}
+            >
+              {SPLIT_LABELS[split]}
+            </FilterPill>
+          ))}
         </div>
       </fieldset>
+
+      <Separator />
 
       <CheckboxGroup
         legend="Muscle"
@@ -110,6 +117,8 @@ export function FilterFields({ state, onChange, showEquipmentOwnedToggle }: Filt
         selected={state.muscle}
         onToggle={(v) => onChange({ ...state, muscle: toggleValue(state.muscle, v) })}
       />
+
+      <Separator />
 
       <CheckboxGroup
         legend="Equipment"
@@ -120,16 +129,19 @@ export function FilterFields({ state, onChange, showEquipmentOwnedToggle }: Filt
       />
 
       {showEquipmentOwnedToggle && (
-        <label className="flex items-center gap-2 text-sm text-slate-700 dark:text-slate-200">
-          <input
-            type="checkbox"
+        <div className="flex items-center justify-between gap-3 rounded-lg border border-border bg-muted/40 px-3.5 py-3">
+          <Label htmlFor="owned-equipment-only" className="text-sm font-normal text-foreground">
+            Only show exercises I can do with my equipment
+          </Label>
+          <Switch
+            id="owned-equipment-only"
             checked={state.equipmentOwnedOnly}
-            onChange={(e) => onChange({ ...state, equipmentOwnedOnly: e.target.checked })}
-            className="size-4 rounded border-slate-300 text-orange-600 focus:ring-orange-500"
+            onCheckedChange={(checked) => onChange({ ...state, equipmentOwnedOnly: checked })}
           />
-          Only show exercises I can do with my equipment
-        </label>
+        </div>
       )}
+
+      <Separator />
 
       <CheckboxGroup
         legend="Movement pattern"
@@ -138,6 +150,8 @@ export function FilterFields({ state, onChange, showEquipmentOwnedToggle }: Filt
         selected={state.pattern}
         onToggle={(v) => onChange({ ...state, pattern: toggleValue(state.pattern, v) })}
       />
+
+      <Separator />
 
       <CheckboxGroup
         legend="Difficulty"

@@ -22,20 +22,15 @@ export function MuscleMap({ primaryMuscle, secondaryMuscles, compact = false }: 
       {!compact && (
         <dl className="mt-3 flex flex-col gap-1.5 text-sm">
           <div className="flex items-center gap-2">
-            <span aria-hidden className="inline-block size-3 rounded-sm bg-orange-500 dark:bg-orange-400 gym:bg-amber-400" />
-            <dt className="font-medium text-slate-700 dark:text-slate-200 gym:text-neutral-200">Primary:</dt>
-            <dd className="text-slate-900 dark:text-white gym:text-white">{MUSCLE_LABELS[primaryMuscle]}</dd>
+            <span aria-hidden className="inline-block size-3 rounded-sm bg-primary" />
+            <dt className="font-medium text-foreground/80">Primary:</dt>
+            <dd className="font-medium text-foreground">{MUSCLE_LABELS[primaryMuscle]}</dd>
           </div>
           {secondaryMuscles.length > 0 && (
             <div className="flex items-start gap-2">
-              <span
-                aria-hidden
-                className="mt-1 inline-block size-3 rounded-sm bg-orange-300/70 dark:bg-orange-500/50 gym:bg-amber-400/40"
-              />
-              <dt className="font-medium text-slate-700 dark:text-slate-200 gym:text-neutral-200">Secondary:</dt>
-              <dd className="text-slate-700 dark:text-slate-300 gym:text-neutral-300">
-                {secondaryMuscles.map((m) => MUSCLE_LABELS[m]).join(", ")}
-              </dd>
+              <span aria-hidden className="mt-1 inline-block size-3 rounded-sm bg-primary/40" />
+              <dt className="font-medium text-foreground/80">Secondary:</dt>
+              <dd className="text-foreground/80">{secondaryMuscles.map((m) => MUSCLE_LABELS[m]).join(", ")}</dd>
             </div>
           )}
         </dl>

@@ -16,7 +16,7 @@ test("a set logged while offline is queued, synced on reconnect, and never lost"
   await expect(page).toHaveURL(/\/workouts\/[a-z0-9]+$/);
 
   await page.getByRole("button", { name: "Add Exercise" }).click();
-  const dialog = page.getByRole("dialog", { name: "Add exercise to workout" });
+  const dialog = page.getByRole("dialog", { name: "Add Exercise" });
   await dialog.getByPlaceholder("Search exercises...").fill("Barbell Curl");
   await page.waitForTimeout(400);
   await dialog.getByRole("button", { name: "Add", exact: true }).first().click();

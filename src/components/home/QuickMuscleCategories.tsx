@@ -1,18 +1,28 @@
 import Link from "next/link";
+import { Dumbbell } from "lucide-react";
 import { QUICK_MUSCLE_CATEGORIES } from "@/lib/exercises/taxonomy";
+
+const ACCENTS = ["var(--chart-1)", "var(--chart-2)", "var(--chart-3)", "var(--chart-4)", "var(--chart-5)", "var(--chart-1)"];
 
 export function QuickMuscleCategories() {
   return (
-    <div className="grid grid-cols-3 gap-2">
-      {QUICK_MUSCLE_CATEGORIES.map((category) => {
+    <div className="grid grid-cols-3 gap-2.5">
+      {QUICK_MUSCLE_CATEGORIES.map((category, i) => {
         const sp = new URLSearchParams();
         category.muscles.forEach((m) => sp.append("muscle", m));
+        const accent = ACCENTS[i % ACCENTS.length];
         return (
           <Link
             key={category.label}
             href={`/exercises?${sp.toString()}`}
-            className="rounded-xl border border-slate-200 bg-white py-3 text-center text-sm font-medium text-slate-700 hover:border-orange-300 hover:text-orange-700 dark:border-slate-800 dark:bg-slate-900 dark:text-slate-200 dark:hover:border-orange-800 dark:hover:text-orange-300"
+            className="group flex flex-col items-center gap-2 rounded-xl border border-border bg-card py-4 text-center text-sm font-medium text-foreground transition-all hover:-translate-y-0.5 hover:border-primary/30 hover:shadow-md"
           >
+            <span
+              className="flex size-9 items-center justify-center rounded-full transition-transform group-hover:scale-110"
+              style={{ background: `color-mix(in oklch, ${accent} 18%, transparent)`, color: accent }}
+            >
+              <Dumbbell className="size-4.5" aria-hidden />
+            </span>
             {category.label}
           </Link>
         );

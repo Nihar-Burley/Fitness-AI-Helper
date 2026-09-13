@@ -2,7 +2,15 @@
 
 import { useState } from "react";
 import { useRouter } from "next/navigation";
-import { Button } from "@/components/ui/Button";
+import { Loader2 } from "lucide-react";
+import { toast } from "sonner";
+
+import { Button } from "@/components/ui/button";
+import { Input } from "@/components/ui/input";
+import { Textarea } from "@/components/ui/textarea";
+import { Label } from "@/components/ui/label";
+import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
+import { cn } from "@/lib/utils";
 import {
   ALL_MUSCLE_GROUPS,
   ALL_EQUIPMENT,
@@ -78,7 +86,7 @@ function MultiSelect<T extends string>({
 }) {
   return (
     <fieldset>
-      <legend className="mb-1 text-sm font-medium text-slate-700 dark:text-slate-200">{label}</legend>
+      <legend className="mb-1.5 text-sm font-medium text-foreground">{label}</legend>
       <div className="flex flex-wrap gap-2">
         {options.map((opt) => {
           const active = selected.includes(opt);
@@ -87,9 +95,12 @@ function MultiSelect<T extends string>({
               type="button"
               key={opt}
               onClick={() => onChange(active ? selected.filter((v) => v !== opt) : [...selected, opt])}
-              className={`rounded-full border px-2.5 py-1 text-xs ${
-                active ? "border-orange-600 bg-orange-600 text-white" : "border-slate-300 text-slate-600 dark:border-slate-700 dark:text-slate-300"
-              }`}
+              className={cn(
+                "rounded-full border px-2.5 py-1 text-xs transition-all active:scale-95",
+                active
+                  ? "border-primary bg-primary text-primary-foreground"
+                  : "border-input text-muted-foreground hover:border-primary/40 hover:bg-accent"
+              )}
             >
               {labels[opt]}
             </button>
@@ -97,6 +108,38 @@ function MultiSelect<T extends string>({
         })}
       </div>
     </fieldset>
+  );
+}
+
+function SelectField<T extends string>({
+  label,
+  value,
+  options,
+  labels,
+  onChange,
+}: {
+  label: string;
+  value: T;
+  options: T[];
+  labels: Record<T, string>;
+  onChange: (v: T) => void;
+}) {
+  return (
+    <div className="grid gap-1.5">
+      <Label>{label}</Label>
+      <Select value={value} onValueChange={(v) => onChange(v as T)}>
+        <SelectTrigger className="w-full">
+          <SelectValue />
+        </SelectTrigger>
+        <SelectContent>
+          {options.map((opt) => (
+            <SelectItem key={opt} value={opt}>
+              {labels[opt]}
+            </SelectItem>
+          ))}
+        </SelectContent>
+      </Select>
+    </div>
   );
 }
 
@@ -110,7 +153,6 @@ export function ExerciseForm({
   const router = useRouter();
   const [value, setValue] = useState(initial);
   const [saving, setSaving] = useState(false);
-  const [error, setError] = useState<string | null>(null);
 
   const set = <K extends keyof ExerciseFormValue>(key: K, v: ExerciseFormValue[K]) =>
     setValue((prev) => ({ ...prev, [key]: v }));
@@ -118,7 +160,6 @@ export function ExerciseForm({
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     setSaving(true);
-    setError(null);
 
     const url = exerciseId ? `/api/admin/exercises/${exerciseId}` : "/api/admin/exercises";
     const method = exerciseId ? "PATCH" : "POST";
@@ -135,93 +176,61 @@ export function ExerciseForm({
     setSaving(false);
     if (!response.ok) {
       const data = await response.json().catch(() => ({}));
-      setError(data.error ?? "Could not save exercise");
+      toast.error(data.error ?? "Could not save exercise");
       return;
     }
+    toast.success(exerciseId ? "Exercise updated" : "Exercise created");
     router.push("/admin/exercises");
     router.refresh();
   };
 
   return (
     <form onSubmit={handleSubmit} className="flex flex-col gap-5">
-      <div>
-        <label className="mb-1 block text-sm font-medium text-slate-700 dark:text-slate-200">Name</label>
-        <input
-          required
-          value={value.name}
-          onChange={(e) => set("name", e.target.value)}
-          className="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm dark:border-slate-700 dark:bg-slate-900 dark:text-white"
-        />
+      <div className="grid gap-1.5">
+        <Label htmlFor="ex-name">Name</Label>
+        <Input id="ex-name" required value={value.name} onChange={(e) => set("name", e.target.value)} />
       </div>
 
-      <div>
-        <label className="mb-1 block text-sm font-medium text-slate-700 dark:text-slate-200">Description</label>
-        <textarea
+      <div className="grid gap-1.5">
+        <Label htmlFor="ex-description">Description</Label>
+        <Textarea
+          id="ex-description"
           required
           rows={2}
           value={value.description}
           onChange={(e) => set("description", e.target.value)}
-          className="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm dark:border-slate-700 dark:bg-slate-900 dark:text-white"
         />
       </div>
 
       <div className="grid grid-cols-2 gap-4">
-        <label className="text-sm">
-          <span className="mb-1 block font-medium text-slate-700 dark:text-slate-200">Primary muscle</span>
-          <select
-            value={value.primaryMuscle}
-            onChange={(e) => set("primaryMuscle", e.target.value as MuscleGroup)}
-            className="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm dark:border-slate-700 dark:bg-slate-900 dark:text-white"
-          >
-            {ALL_MUSCLE_GROUPS.map((m) => (
-              <option key={m} value={m}>
-                {MUSCLE_LABELS[m]}
-              </option>
-            ))}
-          </select>
-        </label>
-        <label className="text-sm">
-          <span className="mb-1 block font-medium text-slate-700 dark:text-slate-200">Category</span>
-          <select
-            value={value.splitCategory}
-            onChange={(e) => set("splitCategory", e.target.value as SplitCategory)}
-            className="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm dark:border-slate-700 dark:bg-slate-900 dark:text-white"
-          >
-            {ALL_SPLITS.map((s) => (
-              <option key={s} value={s}>
-                {SPLIT_LABELS[s]}
-              </option>
-            ))}
-          </select>
-        </label>
-        <label className="text-sm">
-          <span className="mb-1 block font-medium text-slate-700 dark:text-slate-200">Movement pattern</span>
-          <select
-            value={value.movementPattern}
-            onChange={(e) => set("movementPattern", e.target.value as MovementPattern)}
-            className="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm dark:border-slate-700 dark:bg-slate-900 dark:text-white"
-          >
-            {ALL_MOVEMENT_PATTERNS.map((p) => (
-              <option key={p} value={p}>
-                {MOVEMENT_PATTERN_LABELS[p]}
-              </option>
-            ))}
-          </select>
-        </label>
-        <label className="text-sm">
-          <span className="mb-1 block font-medium text-slate-700 dark:text-slate-200">Difficulty</span>
-          <select
-            value={value.difficulty}
-            onChange={(e) => set("difficulty", e.target.value as Difficulty)}
-            className="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm dark:border-slate-700 dark:bg-slate-900 dark:text-white"
-          >
-            {ALL_DIFFICULTIES.map((d) => (
-              <option key={d} value={d}>
-                {DIFFICULTY_LABELS[d]}
-              </option>
-            ))}
-          </select>
-        </label>
+        <SelectField
+          label="Primary muscle"
+          value={value.primaryMuscle}
+          options={ALL_MUSCLE_GROUPS}
+          labels={MUSCLE_LABELS}
+          onChange={(v) => set("primaryMuscle", v)}
+        />
+        <SelectField
+          label="Category"
+          value={value.splitCategory}
+          options={ALL_SPLITS}
+          labels={SPLIT_LABELS}
+          onChange={(v) => set("splitCategory", v)}
+        />
+        <SelectField
+          label="Movement pattern"
+          value={value.movementPattern}
+          options={ALL_MOVEMENT_PATTERNS}
+          labels={MOVEMENT_PATTERN_LABELS}
+          onChange={(v) => set("movementPattern", v)}
+        />
+        <SelectField
+          label="Difficulty"
+          value={value.difficulty}
+          options={ALL_DIFFICULTIES}
+          labels={DIFFICULTY_LABELS}
+          onChange={(v) => set("difficulty", v)}
+        />
       </div>
 
       <MultiSelect
@@ -240,14 +249,9 @@ export function ExerciseForm({
         onChange={(v) => set("equipment", v)}
       />
 
-      <div>
-        <label className="mb-1 block text-sm font-medium text-slate-700 dark:text-slate-200">Quick cue</label>
-        <input
-          required
-          value={value.quickCue}
-          onChange={(e) => set("quickCue", e.target.value)}
-          className="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm dark:border-slate-700 dark:bg-slate-900 dark:text-white"
-        />
+      <div className="grid gap-1.5">
+        <Label htmlFor="ex-quickcue">Quick cue</Label>
+        <Input id="ex-quickcue" required value={value.quickCue} onChange={(e) => set("quickCue", e.target.value)} />
       </div>
 
       {(
@@ -259,62 +263,45 @@ export function ExerciseForm({
           ["whyUseIt", "Why use it (one per line)"],
         ] as const
       ).map(([key, label]) => (
-        <div key={key}>
-          <label className="mb-1 block text-sm font-medium text-slate-700 dark:text-slate-200">{label}</label>
-          <textarea
+        <div key={key} className="grid gap-1.5">
+          <Label htmlFor={`ex-${key}`}>{label}</Label>
+          <Textarea
+            id={`ex-${key}`}
             rows={3}
             value={value[key].join("\n")}
             onChange={(e) => set(key, linesToArray(e.target.value))}
-            className="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm dark:border-slate-700 dark:bg-slate-900 dark:text-white"
           />
         </div>
       ))}
 
-      <div>
-        <label className="mb-1 block text-sm font-medium text-slate-700 dark:text-slate-200">Breathing</label>
-        <input
-          required
-          value={value.breathing}
-          onChange={(e) => set("breathing", e.target.value)}
-          className="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm dark:border-slate-700 dark:bg-slate-900 dark:text-white"
-        />
+      <div className="grid gap-1.5">
+        <Label htmlFor="ex-breathing">Breathing</Label>
+        <Input id="ex-breathing" required value={value.breathing} onChange={(e) => set("breathing", e.target.value)} />
       </div>
 
       <div className="grid grid-cols-2 gap-4">
-        <label className="text-sm">
-          <span className="mb-1 block font-medium text-slate-700 dark:text-slate-200">Best for</span>
-          <input
-            value={value.bestFor}
-            onChange={(e) => set("bestFor", e.target.value)}
-            className="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm dark:border-slate-700 dark:bg-slate-900 dark:text-white"
-          />
-        </label>
-        <label className="text-sm">
-          <span className="mb-1 block font-medium text-slate-700 dark:text-slate-200">Programming context</span>
-          <input
-            value={value.programmingContext}
-            onChange={(e) => set("programmingContext", e.target.value)}
-            className="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm dark:border-slate-700 dark:bg-slate-900 dark:text-white"
-          />
-        </label>
+        <div className="grid gap-1.5">
+          <Label htmlFor="ex-bestfor">Best for</Label>
+          <Input id="ex-bestfor" value={value.bestFor} onChange={(e) => set("bestFor", e.target.value)} />
+        </div>
+        <div className="grid gap-1.5">
+          <Label htmlFor="ex-context">Programming context</Label>
+          <Input id="ex-context" value={value.programmingContext} onChange={(e) => set("programmingContext", e.target.value)} />
+        </div>
       </div>
 
-      <label className="text-sm">
-        <span className="mb-1 block font-medium text-slate-700 dark:text-slate-200">Status</span>
-        <select
+      <div className="max-w-xs">
+        <SelectField
+          label="Status"
           value={value.status}
-          onChange={(e) => set("status", e.target.value as ExerciseStatus)}
-          className="w-full max-w-xs rounded-lg border border-slate-300 px-3 py-2 text-sm dark:border-slate-700 dark:bg-slate-900 dark:text-white"
-        >
-          <option value="DRAFT">Draft</option>
-          <option value="PUBLISHED">Published</option>
-          <option value="ARCHIVED">Archived</option>
-        </select>
-      </label>
-
-      {error && <p className="text-sm text-red-600 dark:text-red-400">{error}</p>}
+          options={["DRAFT", "PUBLISHED", "ARCHIVED"] as ExerciseStatus[]}
+          labels={{ DRAFT: "Draft", PUBLISHED: "Published", ARCHIVED: "Archived" }}
+          onChange={(v) => set("status", v)}
+        />
+      </div>
 
       <Button type="submit" disabled={saving} className="w-full sm:w-auto">
+        {saving && <Loader2 className="animate-spin" />}
         {saving ? "Saving..." : "Save exercise"}
       </Button>
     </form>

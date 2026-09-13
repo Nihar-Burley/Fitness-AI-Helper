@@ -11,14 +11,14 @@ function highlightFor(muscle: MuscleGroup, primary: MuscleGroup, secondary: Musc
 }
 
 const FILL: Record<Highlight, string> = {
-  primary: "fill-orange-500 dark:fill-orange-400 gym:fill-amber-400",
-  secondary: "fill-orange-300/70 dark:fill-orange-500/50 gym:fill-amber-400/40",
-  none: "fill-slate-200 dark:fill-slate-700 gym:fill-neutral-800",
+  primary: "fill-primary transition-colors duration-300",
+  secondary: "fill-primary/45 transition-colors duration-300",
+  none: "fill-muted transition-colors duration-300",
 };
 
 const STROKE: Record<Highlight, string> = {
-  primary: "stroke-orange-700 dark:stroke-orange-200 gym:stroke-amber-200",
-  secondary: "stroke-orange-500 dark:stroke-orange-300 gym:stroke-amber-300",
+  primary: "stroke-primary/80",
+  secondary: "stroke-primary/60",
   none: "stroke-transparent",
 };
 
@@ -38,7 +38,7 @@ export function BodyDiagram({ view, primaryMuscle, secondaryMuscles }: BodyDiagr
       role="img"
       aria-label={`${view === "front" ? "Front" : "Back"} view of body highlighting targeted muscles`}
     >
-      <g className="fill-slate-100 dark:fill-slate-800 gym:fill-neutral-900">
+      <g className="fill-muted/60">
         {SILHOUETTE_PATHS.map((d, i) => (
           <path key={i} d={d} />
         ))}

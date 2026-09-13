@@ -16,7 +16,7 @@ test.describe("Core retention loop", () => {
     await page.getByRole("button", { name: "Create workout" }).click();
     await expect(page).toHaveURL(/\/workouts\/[a-z0-9]+$/);
 
-    const dialog = page.getByRole("dialog", { name: "Add exercise to workout" });
+    const dialog = page.getByRole("dialog", { name: "Add Exercise" });
 
     await page.getByRole("button", { name: "Add Exercise" }).click();
     const search = dialog.getByPlaceholder("Search exercises...");
@@ -30,8 +30,8 @@ test.describe("Core retention loop", () => {
     await dialog.getByRole("button", { name: "Add", exact: true }).first().click();
 
     await dialog.getByRole("button", { name: "Close" }).last().click();
-    await expect(page.getByText("Barbell Bench Press")).toBeVisible();
-    await expect(page.getByText("Overhead Barbell Press")).toBeVisible();
+    await expect(page.getByText("Barbell Bench Press").first()).toBeVisible();
+    await expect(page.getByText("Overhead Barbell Press").first()).toBeVisible();
 
     // Start the workout.
     await page.getByRole("button", { name: "Start Workout" }).click();

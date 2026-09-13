@@ -12,6 +12,11 @@ import {
   SPLIT_LABELS,
 } from "@/lib/exercises/taxonomy";
 import type { Difficulty, Equipment, MovementPattern, MuscleGroup, SplitCategory } from "@prisma/client";
+import { Input } from "@/components/ui/input";
+import { Button } from "@/components/ui/button";
+import { Badge } from "@/components/ui/badge";
+import { Sheet, SheetContent, SheetHeader, SheetTitle, SheetFooter } from "@/components/ui/sheet";
+import { ScrollArea } from "@/components/ui/scroll-area";
 
 function stateFromParams(sp: URLSearchParams): FilterState {
   return {
@@ -130,58 +135,56 @@ export function ExerciseCatalogControls({
   const activeCount = chips.length;
 
   return (
-    <div className="mb-4 flex flex-col gap-3">
+    <div className="mb-5 flex flex-col gap-3">
       <div className="flex gap-2">
         <div className="relative flex-1">
           <Search
             aria-hidden
-            className="pointer-events-none absolute left-3 top-1/2 size-4 -translate-y-1/2 text-slate-400"
+            className="pointer-events-none absolute left-3 top-1/2 size-4 -translate-y-1/2 text-muted-foreground"
           />
-          <input
+          <Input
             type="search"
             role="searchbox"
             aria-label="Search exercises"
             placeholder="Search exercises... (e.g. upper chest, dumbbell shoulder)"
             value={query}
             onChange={(e) => handleSearchChange(e.target.value)}
-            className="w-full rounded-lg border border-slate-300 bg-white py-2.5 pl-9 pr-3 text-sm text-slate-900 placeholder:text-slate-400 focus:border-orange-500 dark:border-slate-700 dark:bg-slate-900 dark:text-white gym:border-neutral-700 gym:bg-neutral-950 gym:text-white"
+            className="pl-9"
           />
         </div>
-        <button
-          type="button"
-          onClick={() => setDrawerOpen(true)}
-          className="relative flex items-center gap-2 rounded-lg border border-slate-300 px-3 py-2.5 text-sm font-medium text-slate-700 md:hidden dark:border-slate-700 dark:text-slate-200"
-        >
+        <Button variant="outline" className="relative md:hidden" onClick={() => setDrawerOpen(true)}>
           <SlidersHorizontal className="size-4" aria-hidden />
           Filters
           {activeCount > 0 && (
-            <span className="absolute -top-1.5 -right-1.5 flex size-5 items-center justify-center rounded-full bg-orange-600 text-[11px] font-semibold text-white">
+            <span className="absolute -top-1.5 -right-1.5 flex size-5 items-center justify-center rounded-full bg-primary text-[11px] font-semibold text-primary-foreground">
               {activeCount}
             </span>
           )}
-        </button>
+        </Button>
       </div>
 
       <div className="flex flex-wrap items-center gap-2">
-        <p className="text-sm text-slate-500 dark:text-slate-400" aria-live="polite">
+        <p className="text-sm text-muted-foreground" aria-live="polite">
           {resultCount} {resultCount === 1 ? "exercise" : "exercises"}
         </p>
         {chips.map((chip) => (
-          <button
+          <Badge
             key={chip.key}
-            type="button"
-            onClick={chip.onRemove}
-            className="flex items-center gap-1 rounded-full bg-slate-100 px-2.5 py-1 text-xs font-medium text-slate-700 hover:bg-slate-200 dark:bg-slate-800 dark:text-slate-200 dark:hover:bg-slate-700"
+            variant="secondary"
+            asChild
+            className="cursor-pointer transition-colors hover:bg-destructive/10 hover:text-destructive"
           >
-            {chip.label}
-            <X className="size-3" aria-hidden />
-          </button>
+            <button type="button" onClick={chip.onRemove}>
+              {chip.label}
+              <X className="size-3" aria-hidden />
+            </button>
+          </Badge>
         ))}
         {activeCount > 0 && (
           <button
             type="button"
             onClick={clearAll}
-            className="text-xs font-medium text-orange-700 underline-offset-2 hover:underline dark:text-orange-400"
+            className="text-xs font-medium text-primary underline-offset-2 hover:underline"
           >
             Clear all
           </button>
@@ -190,7 +193,7 @@ export function ExerciseCatalogControls({
 
       {/* Desktop sidebar */}
       <div className="hidden md:block">
-        <div className="rounded-xl border border-slate-200 p-4 dark:border-slate-800">
+        <div className="rounded-xl border border-border bg-card p-4">
           <FilterFields
             state={filters}
             onChange={handleFilterChange}
@@ -200,38 +203,25 @@ export function ExerciseCatalogControls({
       </div>
 
       {/* Mobile drawer */}
-      {drawerOpen && (
-        <div className="fixed inset-0 z-50 md:hidden" role="dialog" aria-modal="true" aria-label="Filter exercises">
-          <button
-            aria-label="Close filters"
-            className="absolute inset-0 bg-black/40"
-            onClick={() => setDrawerOpen(false)}
-          />
-          <div className="absolute inset-x-0 bottom-0 max-h-[85vh] overflow-y-auto rounded-t-2xl bg-white p-4 pb-[calc(env(safe-area-inset-bottom)+16px)] dark:bg-slate-900">
-            <div className="mb-3 flex items-center justify-between">
-              <h2 className="text-base font-semibold text-slate-900 dark:text-white">Filters</h2>
-              <button
-                onClick={() => setDrawerOpen(false)}
-                aria-label="Close"
-                className="rounded-full p-2 text-slate-500 hover:bg-slate-100 dark:hover:bg-slate-800"
-              >
-                <X className="size-5" aria-hidden />
-              </button>
-            </div>
+      <Sheet open={drawerOpen} onOpenChange={setDrawerOpen}>
+        <SheetContent side="bottom" className="md:hidden">
+          <SheetHeader>
+            <SheetTitle>Filters</SheetTitle>
+          </SheetHeader>
+          <ScrollArea className="max-h-[60vh] px-5">
             <FilterFields
               state={filters}
               onChange={handleFilterChange}
               showEquipmentOwnedToggle={showEquipmentOwnedToggle}
             />
-            <button
-              onClick={() => setDrawerOpen(false)}
-              className="mt-5 w-full rounded-lg bg-orange-600 py-3 font-medium text-white"
-            >
+          </ScrollArea>
+          <SheetFooter>
+            <Button size="lg" className="w-full" onClick={() => setDrawerOpen(false)}>
               Show {resultCount} results
-            </button>
-          </div>
-        </div>
-      )}
+            </Button>
+          </SheetFooter>
+        </SheetContent>
+      </Sheet>
     </div>
   );
 }

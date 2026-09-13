@@ -3,6 +3,26 @@
 import { useState } from "react";
 import { useTheme } from "@/components/providers/ThemeProvider";
 import type { WeightUnit } from "@prisma/client";
+import { Switch } from "@/components/ui/switch";
+import { Label } from "@/components/ui/label";
+import { cn } from "@/lib/utils";
+
+function Pill({ active, onClick, children }: { active: boolean; onClick: () => void; children: React.ReactNode }) {
+  return (
+    <button
+      onClick={onClick}
+      aria-pressed={active}
+      className={cn(
+        "rounded-lg border px-3 py-1.5 text-sm capitalize transition-all active:scale-95",
+        active
+          ? "border-primary bg-primary text-primary-foreground shadow-sm shadow-primary/20"
+          : "border-input text-foreground/80 hover:border-primary/40 hover:bg-accent hover:text-accent-foreground"
+      )}
+    >
+      {children}
+    </button>
+  );
+}
 
 export function PreferencesForm({ initialUnit }: { initialUnit: WeightUnit }) {
   const { theme, setTheme, gymMode, setGymMode } = useTheme();
@@ -21,57 +41,36 @@ export function PreferencesForm({ initialUnit }: { initialUnit: WeightUnit }) {
   };
 
   return (
-    <div className="flex flex-col gap-4">
+    <div className="flex flex-col gap-5">
       <div>
-        <p className="mb-1.5 text-sm font-medium text-slate-700 dark:text-slate-200">Theme</p>
+        <p className="mb-1.5 text-sm font-medium text-foreground">Theme</p>
         <div className="flex gap-2">
           {(["system", "light", "dark"] as const).map((option) => (
-            <button
-              key={option}
-              onClick={() => setTheme(option)}
-              aria-pressed={theme === option}
-              className={`rounded-lg border px-3 py-1.5 text-sm capitalize ${
-                theme === option
-                  ? "border-orange-600 bg-orange-600 text-white"
-                  : "border-slate-300 text-slate-700 dark:border-slate-700 dark:text-slate-200"
-              }`}
-            >
+            <Pill key={option} active={theme === option} onClick={() => setTheme(option)}>
               {option}
-            </button>
+            </Pill>
           ))}
         </div>
       </div>
 
       <div>
-        <p className="mb-1.5 text-sm font-medium text-slate-700 dark:text-slate-200">Weight unit</p>
+        <p className="mb-1.5 text-sm font-medium text-foreground">Weight unit</p>
         <div className="flex gap-2">
           {(["KG", "LB"] as const).map((option) => (
-            <button
-              key={option}
-              onClick={() => updateUnit(option)}
-              aria-pressed={unit === option}
-              className={`rounded-lg border px-3 py-1.5 text-sm ${
-                unit === option
-                  ? "border-orange-600 bg-orange-600 text-white"
-                  : "border-slate-300 text-slate-700 dark:border-slate-700 dark:text-slate-200"
-              }`}
-            >
+            <Pill key={option} active={unit === option} onClick={() => updateUnit(option)}>
               {option}
-            </button>
+            </Pill>
           ))}
         </div>
-        {saving && <p className="mt-1 text-xs text-slate-400">Saving...</p>}
+        {saving && <p className="mt-1 text-xs text-muted-foreground">Saving...</p>}
       </div>
 
-      <label className="flex items-center gap-2 text-sm text-slate-700 dark:text-slate-200">
-        <input
-          type="checkbox"
-          checked={gymMode}
-          onChange={(e) => setGymMode(e.target.checked)}
-          className="size-4 rounded border-slate-300 text-orange-600"
-        />
-        Gym Mode (high-contrast, large controls)
-      </label>
+      <div className="flex items-center justify-between gap-3 rounded-lg border border-border bg-muted/40 px-3.5 py-3">
+        <Label htmlFor="gym-mode-toggle" className="text-sm font-normal text-foreground">
+          Gym Mode (high-contrast, large controls)
+        </Label>
+        <Switch id="gym-mode-toggle" checked={gymMode} onCheckedChange={setGymMode} />
+      </div>
     </div>
   );
 }

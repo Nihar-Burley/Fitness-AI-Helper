@@ -1,8 +1,13 @@
 "use client";
 
 import { useState } from "react";
-import { X } from "lucide-react";
-import { Button } from "@/components/ui/Button";
+import { Loader2 } from "lucide-react";
+
+import { Button } from "@/components/ui/button";
+import { Input } from "@/components/ui/input";
+import { Label } from "@/components/ui/label";
+import { Textarea } from "@/components/ui/textarea";
+import { Sheet, SheetContent, SheetHeader, SheetTitle, SheetFooter } from "@/components/ui/sheet";
 
 export interface Prescription {
   targetSets: number;
@@ -18,11 +23,14 @@ export function EditPrescriptionSheet({
   initial,
   onClose,
   onSave,
+  container,
 }: {
   exerciseName: string;
   initial: Prescription;
   onClose: () => void;
   onSave: (value: Prescription) => Promise<void>;
+  /** Render into a specific DOM node (e.g. the Gym Mode container) instead of document.body. */
+  container?: HTMLElement | null;
 }) {
   const [value, setValue] = useState(initial);
   const [saving, setSaving] = useState(false);
@@ -34,89 +42,88 @@ export function EditPrescriptionSheet({
   };
 
   return (
-    <div className="fixed inset-0 z-50" role="dialog" aria-modal="true" aria-label={`Edit ${exerciseName}`}>
-      <button aria-label="Close" className="absolute inset-0 bg-black/40" onClick={onClose} />
-      <div className="absolute inset-x-0 bottom-0 rounded-t-2xl bg-white p-4 pb-[calc(env(safe-area-inset-bottom)+16px)] dark:bg-slate-900 sm:inset-x-auto sm:bottom-auto sm:left-1/2 sm:top-1/2 sm:w-full sm:max-w-sm sm:-translate-x-1/2 sm:-translate-y-1/2 sm:rounded-2xl">
-        <div className="mb-4 flex items-center justify-between">
-          <h2 className="text-base font-semibold text-slate-900 dark:text-white">{exerciseName}</h2>
-          <button onClick={onClose} aria-label="Close" className="rounded-full p-2 hover:bg-slate-100 dark:hover:bg-slate-800">
-            <X className="size-5" aria-hidden />
-          </button>
-        </div>
+    <Sheet open onOpenChange={(open) => !open && onClose()}>
+      <SheetContent container={container} side="bottom" className="sm:mx-auto sm:max-w-sm sm:rounded-2xl">
+        <SheetHeader>
+          <SheetTitle>{exerciseName}</SheetTitle>
+        </SheetHeader>
 
-        <div className="grid grid-cols-2 gap-3">
-          <label className="text-sm">
-            <span className="mb-1 block font-medium text-slate-700 dark:text-slate-200">Sets</span>
-            <input
+        <div className="grid grid-cols-2 gap-3 px-5">
+          <div className="grid gap-1.5">
+            <Label htmlFor="rx-sets">Sets</Label>
+            <Input
+              id="rx-sets"
               type="number"
               min={1}
               max={20}
               value={value.targetSets}
               onChange={(e) => setValue({ ...value, targetSets: Number(e.target.value) })}
-              className="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm dark:border-slate-700 dark:bg-slate-950 dark:text-white"
             />
-          </label>
-          <label className="text-sm">
-            <span className="mb-1 block font-medium text-slate-700 dark:text-slate-200">Rest (sec)</span>
-            <input
+          </div>
+          <div className="grid gap-1.5">
+            <Label htmlFor="rx-rest">Rest (sec)</Label>
+            <Input
+              id="rx-rest"
               type="number"
               min={0}
               max={900}
               step={15}
               value={value.restSeconds}
               onChange={(e) => setValue({ ...value, restSeconds: Number(e.target.value) })}
-              className="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm dark:border-slate-700 dark:bg-slate-950 dark:text-white"
             />
-          </label>
-          <label className="text-sm">
-            <span className="mb-1 block font-medium text-slate-700 dark:text-slate-200">Rep min</span>
-            <input
+          </div>
+          <div className="grid gap-1.5">
+            <Label htmlFor="rx-rep-min">Rep min</Label>
+            <Input
+              id="rx-rep-min"
               type="number"
               min={1}
               max={100}
               value={value.targetRepMin}
               onChange={(e) => setValue({ ...value, targetRepMin: Number(e.target.value) })}
-              className="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm dark:border-slate-700 dark:bg-slate-950 dark:text-white"
             />
-          </label>
-          <label className="text-sm">
-            <span className="mb-1 block font-medium text-slate-700 dark:text-slate-200">Rep max</span>
-            <input
+          </div>
+          <div className="grid gap-1.5">
+            <Label htmlFor="rx-rep-max">Rep max</Label>
+            <Input
+              id="rx-rep-max"
               type="number"
               min={1}
               max={100}
               value={value.targetRepMax}
               onChange={(e) => setValue({ ...value, targetRepMax: Number(e.target.value) })}
-              className="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm dark:border-slate-700 dark:bg-slate-950 dark:text-white"
             />
-          </label>
-          <label className="col-span-2 text-sm">
-            <span className="mb-1 block font-medium text-slate-700 dark:text-slate-200">Target weight (kg, optional)</span>
-            <input
+          </div>
+          <div className="col-span-2 grid gap-1.5">
+            <Label htmlFor="rx-weight">Target weight (kg, optional)</Label>
+            <Input
+              id="rx-weight"
               type="number"
               min={0}
               max={2000}
               step={0.5}
               value={value.targetWeight ?? ""}
               onChange={(e) => setValue({ ...value, targetWeight: e.target.value ? Number(e.target.value) : null })}
-              className="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm dark:border-slate-700 dark:bg-slate-950 dark:text-white"
             />
-          </label>
-          <label className="col-span-2 text-sm">
-            <span className="mb-1 block font-medium text-slate-700 dark:text-slate-200">Notes (optional)</span>
-            <textarea
+          </div>
+          <div className="col-span-2 grid gap-1.5">
+            <Label htmlFor="rx-notes">Notes (optional)</Label>
+            <Textarea
+              id="rx-notes"
               rows={2}
               value={value.notes ?? ""}
               onChange={(e) => setValue({ ...value, notes: e.target.value || null })}
-              className="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm dark:border-slate-700 dark:bg-slate-950 dark:text-white"
             />
-          </label>
+          </div>
         </div>
 
-        <Button className="mt-4 w-full" onClick={handleSave} disabled={saving}>
-          {saving ? "Saving..." : "Save changes"}
-        </Button>
-      </div>
-    </div>
+        <SheetFooter>
+          <Button onClick={handleSave} disabled={saving}>
+            {saving && <Loader2 className="animate-spin" />}
+            {saving ? "Saving..." : "Save changes"}
+          </Button>
+        </SheetFooter>
+      </SheetContent>
+    </Sheet>
   );
 }

@@ -1,9 +1,10 @@
-import { Trophy } from "lucide-react";
+import { Trophy, Dumbbell, CalendarCheck, Flame } from "lucide-react";
 import { format } from "date-fns";
 import { auth } from "@/lib/auth";
 import { getProgressOverview } from "@/lib/progress/overview";
 import { VolumeChart } from "@/components/progress/VolumeChart";
-import { EmptyState } from "@/components/ui/EmptyState";
+import { EmptyState } from "@/components/ui/empty-state";
+import { Card } from "@/components/ui/card";
 
 export default async function ProgressPage() {
   const session = await auth();
@@ -12,32 +13,33 @@ export default async function ProgressPage() {
 
   return (
     <div>
-      <h1 className="mb-4 text-2xl font-bold text-slate-900 dark:text-white">Progress</h1>
+      <h1 className="mb-5 text-2xl font-bold tracking-tight text-foreground sm:text-3xl">Progress</h1>
 
       <div className="grid grid-cols-3 gap-3">
-        <div className="rounded-xl border border-slate-200 p-3 text-center dark:border-slate-800">
-          <p className="text-xl font-bold text-slate-900 dark:text-white">{overview.completedWorkouts}</p>
-          <p className="text-xs text-slate-500 dark:text-slate-400">workouts</p>
-        </div>
-        <div className="rounded-xl border border-slate-200 p-3 text-center dark:border-slate-800">
-          <p className="text-xl font-bold text-slate-900 dark:text-white">{overview.workoutsLast30Days}</p>
-          <p className="text-xs text-slate-500 dark:text-slate-400">last 30 days</p>
-        </div>
-        <div className="rounded-xl border border-slate-200 p-3 text-center dark:border-slate-800">
-          <p className="text-xl font-bold text-slate-900 dark:text-white">
-            {overview.totalVolumeAllTime.toLocaleString()}
-          </p>
-          <p className="text-xs text-slate-500 dark:text-slate-400">kg lifted</p>
-        </div>
+        <Card className="items-center gap-1 py-4 text-center">
+          <CalendarCheck className="size-4.5 text-primary" aria-hidden />
+          <p className="text-xl font-bold text-foreground">{overview.completedWorkouts}</p>
+          <p className="text-xs text-muted-foreground">workouts</p>
+        </Card>
+        <Card className="items-center gap-1 py-4 text-center">
+          <Flame className="size-4.5 text-primary" aria-hidden />
+          <p className="text-xl font-bold text-foreground">{overview.workoutsLast30Days}</p>
+          <p className="text-xs text-muted-foreground">last 30 days</p>
+        </Card>
+        <Card className="items-center gap-1 py-4 text-center">
+          <Dumbbell className="size-4.5 text-primary" aria-hidden />
+          <p className="text-xl font-bold text-foreground">{overview.totalVolumeAllTime.toLocaleString()}</p>
+          <p className="text-xs text-muted-foreground">kg lifted</p>
+        </Card>
       </div>
 
       <section className="mt-6">
-        <h2 className="mb-2 text-lg font-semibold text-slate-900 dark:text-white">Weekly Volume</h2>
+        <h2 className="mb-3 text-lg font-semibold text-foreground">Weekly Volume</h2>
         <VolumeChart data={overview.weeklyPoints} />
       </section>
 
       <section className="mt-6">
-        <h2 className="mb-2 text-lg font-semibold text-slate-900 dark:text-white">Recent PRs</h2>
+        <h2 className="mb-3 text-lg font-semibold text-foreground">Recent PRs</h2>
         {overview.recentPrs.length === 0 ? (
           <EmptyState
             icon={Trophy}
@@ -49,15 +51,20 @@ export default async function ProgressPage() {
             {overview.recentPrs.map((pr) => (
               <li
                 key={pr.id}
-                className="flex items-center justify-between rounded-xl border border-amber-200 bg-amber-50 p-3 dark:border-amber-900 dark:bg-amber-950/30"
+                className="flex items-center justify-between gap-3 rounded-xl border border-amber-500/30 bg-amber-500/10 p-3.5"
               >
-                <div>
-                  <p className="font-semibold text-slate-900 dark:text-white">🏆 {pr.exerciseName}</p>
-                  <p className="text-sm text-slate-600 dark:text-slate-300">
-                    {pr.weight} kg × {pr.reps} · Est. 1RM {pr.estimated1RM} kg
-                  </p>
+                <div className="flex items-center gap-3">
+                  <span className="flex size-9 shrink-0 items-center justify-center rounded-full bg-amber-500/20 text-amber-600 dark:text-amber-400 gym:text-amber-400">
+                    <Trophy className="size-4.5" aria-hidden />
+                  </span>
+                  <div>
+                    <p className="font-semibold text-foreground">{pr.exerciseName}</p>
+                    <p className="text-sm text-muted-foreground">
+                      {pr.weight} kg &times; {pr.reps} &middot; Est. 1RM {pr.estimated1RM} kg
+                    </p>
+                  </div>
                 </div>
-                <p className="text-xs text-slate-500 dark:text-slate-400">{format(pr.achievedAt, "d MMM")}</p>
+                <p className="shrink-0 text-xs text-muted-foreground">{format(pr.achievedAt, "d MMM")}</p>
               </li>
             ))}
           </ul>

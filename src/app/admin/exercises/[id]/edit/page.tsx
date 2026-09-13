@@ -9,7 +9,7 @@ export default async function EditExercisePage({ params }: { params: Promise<{ i
 
   return (
     <div className="mx-auto max-w-2xl">
-      <h1 className="mb-4 text-2xl font-bold text-slate-900 dark:text-white">Edit Exercise</h1>
+      <h1 className="mb-4 text-2xl font-bold tracking-tight text-foreground sm:text-3xl">Edit Exercise</h1>
       <ExerciseForm
         exerciseId={exercise.id}
         initial={{

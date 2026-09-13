@@ -3,6 +3,7 @@
 import { usePathname } from "next/navigation";
 import { TopNav } from "./TopNav";
 import { BottomNav } from "./BottomNav";
+import { PageTransition } from "./PageTransition";
 
 const CHROME_LESS_PREFIXES = ["/workout/session/"];
 
@@ -11,13 +12,15 @@ export function AppShell({ children }: { children: React.ReactNode }) {
   const chromeLess = CHROME_LESS_PREFIXES.some((prefix) => pathname.startsWith(prefix));
 
   if (chromeLess) {
-    return <main className="min-h-dvh bg-white dark:bg-slate-950 gym:bg-black">{children}</main>;
+    return <main className="min-h-dvh bg-background">{children}</main>;
   }
 
   return (
-    <div className="min-h-dvh bg-slate-50 text-slate-900 dark:bg-slate-950 dark:text-slate-100 gym:bg-black gym:text-white">
+    <div className="min-h-dvh bg-background text-foreground">
       <TopNav />
-      <main className="mx-auto w-full max-w-5xl px-4 pb-24 pt-4 md:pb-10">{children}</main>
+      <main className="mx-auto w-full max-w-5xl px-4 pb-24 pt-5 md:pb-12 md:pt-8">
+        <PageTransition>{children}</PageTransition>
+      </main>
       <BottomNav />
     </div>
   );

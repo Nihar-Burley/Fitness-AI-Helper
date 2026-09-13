@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { Play } from "lucide-react";
+import { Play, Trophy, TrendingUp, Flame } from "lucide-react";
 import { auth } from "@/lib/auth";
 import { prisma } from "@/lib/prisma";
 import { getProgressOverview } from "@/lib/progress/overview";
@@ -7,7 +7,9 @@ import { estimateWorkoutMinutes } from "@/lib/workouts/estimate";
 import { HomeSearchBar } from "@/components/home/HomeSearchBar";
 import { QuickMuscleCategories } from "@/components/home/QuickMuscleCategories";
 import { RecentExercisesList } from "@/components/home/RecentExercisesList";
-import { LinkButton } from "@/components/ui/Button";
+import { HeroBackground } from "@/components/home/HeroBackground";
+import { Button } from "@/components/ui/button";
+import { Card } from "@/components/ui/card";
 
 function greeting() {
   const hour = new Date().getHours();
@@ -21,25 +23,32 @@ export default async function Home() {
 
   if (!session?.user) {
     return (
-      <div className="mx-auto max-w-xl py-6 text-center">
-        <p className="text-sm font-semibold uppercase tracking-widest text-orange-600 dark:text-orange-400">
+      <div className="relative mx-auto max-w-xl py-6 text-center sm:py-12">
+        <HeroBackground />
+
+        <p className="text-sm font-semibold uppercase tracking-[0.2em] text-primary">
           See it. Learn it. Lift it. Track it.
         </p>
-        <h1 className="mt-2 text-3xl font-bold text-slate-900 dark:text-white">
-          The fastest visual exercise companion for the gym
+        <h1 className="mt-3 text-4xl font-bold tracking-tight text-foreground sm:text-5xl">
+          The fastest <span className="text-gradient-brand">visual</span> exercise companion for the gym
         </h1>
-        <div className="mt-6 text-left">
+        <p className="mt-3 text-balance text-muted-foreground">
+          Find any exercise, see exactly what it targets, and log your lift in seconds - built for
+          standing between sets, not scrolling on the couch.
+        </p>
+
+        <div className="mt-8 text-left">
           <HomeSearchBar />
         </div>
-        <div className="mt-6 text-left">
-          <h2 className="mb-2 text-lg font-semibold text-slate-900 dark:text-white">What are you training today?</h2>
+        <div className="mt-8 text-left">
+          <h2 className="mb-3 text-lg font-semibold text-foreground">What are you training today?</h2>
           <QuickMuscleCategories />
         </div>
-        <div className="mt-8 flex flex-col items-center gap-3">
-          <LinkButton href="/register" size="lg" className="w-full max-w-xs">
-            Create a free account
-          </LinkButton>
-          <Link href="/exercises" className="text-sm text-slate-500 hover:underline dark:text-slate-400">
+        <div className="mt-10 flex flex-col items-center gap-3">
+          <Button asChild size="lg" className="w-full max-w-xs">
+            <Link href="/register">Create a free account</Link>
+          </Button>
+          <Link href="/exercises" className="text-sm text-muted-foreground hover:text-foreground hover:underline">
             Continue browsing as a guest
           </Link>
         </div>
@@ -66,7 +75,7 @@ export default async function Home() {
 
   return (
     <div>
-      <h1 className="text-2xl font-bold text-slate-900 dark:text-white">
+      <h1 className="text-2xl font-bold tracking-tight text-foreground sm:text-3xl">
         {greeting()}, {session.user.name?.split(" ")[0] ?? "there"}
       </h1>
 
@@ -75,21 +84,26 @@ export default async function Home() {
       </div>
 
       {nextWorkout && nextWorkout.exercises.length > 0 && (
-        <section className="mt-6 rounded-xl bg-slate-900 p-4 text-white dark:bg-slate-800">
-          <p className="text-xs font-semibold uppercase tracking-wide text-orange-400">Next up</p>
-          <p className="mt-1 text-xl font-bold">{nextWorkout.name}</p>
-          <p className="text-sm text-slate-300">
-            {nextWorkout.exercises.length} exercises · ~{estimateWorkoutMinutes(nextWorkout.exercises)} min
-          </p>
-          <LinkButton href={`/workouts/${nextWorkout.id}`} variant="secondary" className="mt-3">
-            <Play className="size-4" aria-hidden />
-            View Workout
-          </LinkButton>
-        </section>
+        <Card className="relative mt-6 overflow-hidden border-0 bg-gradient-to-br from-neutral-900 via-neutral-900 to-neutral-800 py-6 text-white shadow-lg shadow-black/10">
+          <div className="absolute -right-10 -top-10 size-40 rounded-full bg-primary/25 blur-3xl" aria-hidden />
+          <div className="relative px-5">
+            <p className="text-xs font-semibold uppercase tracking-wide text-primary">Next up</p>
+            <p className="mt-1 text-xl font-bold">{nextWorkout.name}</p>
+            <p className="text-sm text-neutral-300">
+              {nextWorkout.exercises.length} exercises &middot; ~{estimateWorkoutMinutes(nextWorkout.exercises)} min
+            </p>
+            <Button asChild variant="secondary" className="mt-4">
+              <Link href={`/workouts/${nextWorkout.id}`}>
+                <Play className="size-4" aria-hidden />
+                View Workout
+              </Link>
+            </Button>
+          </div>
+        </Card>
       )}
 
       <section className="mt-6">
-        <h2 className="mb-2 text-lg font-semibold text-slate-900 dark:text-white">Quick Exercises</h2>
+        <h2 className="mb-3 text-lg font-semibold text-foreground">Quick Exercises</h2>
         <QuickMuscleCategories />
       </section>
 
@@ -97,22 +111,25 @@ export default async function Home() {
 
       {overview.completedWorkouts > 0 && (
         <section className="mt-6">
-          <h2 className="mb-2 text-lg font-semibold text-slate-900 dark:text-white">Progress</h2>
+          <h2 className="mb-3 text-lg font-semibold text-foreground">Progress</h2>
           <div className="grid grid-cols-3 gap-3">
-            <div className="rounded-xl border border-slate-200 p-3 text-center dark:border-slate-800">
-              <p className="text-lg font-bold text-slate-900 dark:text-white">{overview.workoutsLast30Days}</p>
-              <p className="text-xs text-slate-500 dark:text-slate-400">workouts (30d)</p>
-            </div>
-            <div className="rounded-xl border border-slate-200 p-3 text-center dark:border-slate-800">
-              <p className="text-lg font-bold text-slate-900 dark:text-white">{overview.recentPrs.length}</p>
-              <p className="text-xs text-slate-500 dark:text-slate-400">recent PRs</p>
-            </div>
-            <div className="rounded-xl border border-slate-200 p-3 text-center dark:border-slate-800">
-              <p className="text-lg font-bold text-slate-900 dark:text-white">
+            <Card className="items-center gap-1 py-4 text-center">
+              <Flame className="size-4.5 text-primary" aria-hidden />
+              <p className="text-lg font-bold text-foreground">{overview.workoutsLast30Days}</p>
+              <p className="text-xs text-muted-foreground">workouts (30d)</p>
+            </Card>
+            <Card className="items-center gap-1 py-4 text-center">
+              <Trophy className="size-4.5 text-primary" aria-hidden />
+              <p className="text-lg font-bold text-foreground">{overview.recentPrs.length}</p>
+              <p className="text-xs text-muted-foreground">recent PRs</p>
+            </Card>
+            <Card className="items-center gap-1 py-4 text-center">
+              <TrendingUp className="size-4.5 text-primary" aria-hidden />
+              <p className="text-lg font-bold text-foreground">
                 {volumeChangePct === null ? "-" : `${volumeChangePct > 0 ? "+" : ""}${volumeChangePct}%`}
               </p>
-              <p className="text-xs text-slate-500 dark:text-slate-400">volume vs last wk</p>
-            </div>
+              <p className="text-xs text-muted-foreground">volume vs last wk</p>
+            </Card>
           </div>
         </section>
       )}

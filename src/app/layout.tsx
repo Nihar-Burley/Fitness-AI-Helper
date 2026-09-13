@@ -6,6 +6,10 @@ import { ThemeProvider } from "@/components/providers/ThemeProvider";
 import { AuthSessionProvider } from "@/components/providers/AuthSessionProvider";
 import { AppShell } from "@/components/layout/AppShell";
 import { ServiceWorkerRegistration } from "@/components/providers/ServiceWorkerRegistration";
+import { Toaster } from "@/components/ui/sonner";
+import { TooltipProvider } from "@/components/ui/tooltip";
+import { CommandPalette } from "@/components/command/CommandPalette";
+import { MotionProvider } from "@/components/providers/MotionProvider";
 
 const geistSans = Geist({
   variable: "--font-geist-sans",
@@ -37,8 +41,8 @@ export const viewport: Viewport = {
   initialScale: 1,
   maximumScale: 5,
   themeColor: [
-    { media: "(prefers-color-scheme: light)", color: "#f8fafc" },
-    { media: "(prefers-color-scheme: dark)", color: "#0b0f17" },
+    { media: "(prefers-color-scheme: light)", color: "#fdfcfa" },
+    { media: "(prefers-color-scheme: dark)", color: "#1b1e26" },
   ],
 };
 
@@ -55,8 +59,14 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
       <body className="min-h-full flex flex-col">
         <AuthSessionProvider>
           <ThemeProvider>
-            <AppShell>{children}</AppShell>
-            <ServiceWorkerRegistration />
+            <MotionProvider>
+              <TooltipProvider>
+                <AppShell>{children}</AppShell>
+                <CommandPalette />
+                <Toaster />
+                <ServiceWorkerRegistration />
+              </TooltipProvider>
+            </MotionProvider>
           </ThemeProvider>
         </AuthSessionProvider>
       </body>

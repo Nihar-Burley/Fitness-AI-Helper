@@ -1,8 +1,9 @@
 import Link from "next/link";
 import { Plus } from "lucide-react";
 import { prisma } from "@/lib/prisma";
-import { LinkButton } from "@/components/ui/Button";
-import { Badge } from "@/components/ui/Badge";
+import { Button } from "@/components/ui/button";
+import { Badge } from "@/components/ui/badge";
+import { Input } from "@/components/ui/input";
 import { MUSCLE_LABELS } from "@/lib/exercises/taxonomy";
 
 export default async function AdminExercisesPage({
@@ -22,21 +23,16 @@ export default async function AdminExercisesPage({
   return (
     <div>
       <div className="mb-4 flex items-center justify-between">
-        <h1 className="text-2xl font-bold text-slate-900 dark:text-white">Exercises</h1>
-        <LinkButton href="/admin/exercises/new" size="sm">
-          <Plus className="size-4" aria-hidden />
-          New
-        </LinkButton>
+        <h1 className="text-2xl font-bold tracking-tight text-foreground sm:text-3xl">Exercises</h1>
+        <Button asChild size="sm">
+          <Link href="/admin/exercises/new">
+            <Plus /> New
+          </Link>
+        </Button>
       </div>
 
       <form method="GET" className="mb-4">
-        <input
-          type="search"
-          name="q"
-          defaultValue={q}
-          placeholder="Search exercises..."
-          className="w-full max-w-sm rounded-lg border border-slate-300 px-3 py-2 text-sm dark:border-slate-700 dark:bg-slate-900 dark:text-white"
-        />
+        <Input type="search" name="q" defaultValue={q} placeholder="Search exercises..." className="max-w-sm" />
       </form>
 
       <ul className="flex flex-col gap-2">
@@ -44,21 +40,13 @@ export default async function AdminExercisesPage({
           <li key={ex.id}>
             <Link
               href={`/admin/exercises/${ex.id}/edit`}
-              className="flex items-center justify-between rounded-lg border border-slate-200 p-3 hover:bg-slate-50 dark:border-slate-800 dark:hover:bg-slate-900"
+              className="flex items-center justify-between rounded-lg border border-border p-3 transition-colors hover:bg-accent/40"
             >
               <div>
-                <p className="font-medium text-slate-900 dark:text-white">{ex.name}</p>
-                <p className="text-xs text-slate-500 dark:text-slate-400">{MUSCLE_LABELS[ex.primaryMuscle]}</p>
+                <p className="font-medium text-foreground">{ex.name}</p>
+                <p className="text-xs text-muted-foreground">{MUSCLE_LABELS[ex.primaryMuscle]}</p>
               </div>
-              <Badge
-                className={
-                  ex.status === "PUBLISHED"
-                    ? "bg-emerald-100 text-emerald-800 dark:bg-emerald-950 dark:text-emerald-300"
-                    : ex.status === "ARCHIVED"
-                      ? "bg-slate-200 text-slate-600 dark:bg-slate-800 dark:text-slate-400"
-                      : ""
-                }
-              >
+              <Badge variant={ex.status === "PUBLISHED" ? "success" : ex.status === "ARCHIVED" ? "secondary" : "outline"}>
                 {ex.status}
               </Badge>
             </Link>
