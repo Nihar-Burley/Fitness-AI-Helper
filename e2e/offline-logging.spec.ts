@@ -1,0 +1,46 @@
+import { test, expect } from "@playwright/test";
+
+test("a set logged while offline is queued, synced on reconnect, and never lost", async ({ page, context }) => {
+  const email = `e2e-offline-${Date.now()}@example.com`;
+
+  await page.goto("/register");
+  await page.getByLabel("Name").fill("Offline Test User");
+  await page.getByLabel("Email").fill(email);
+  await page.getByLabel("Password").fill("TestPassword123!");
+  await page.getByRole("button", { name: "Create account" }).click();
+  await expect(page).toHaveURL("/");
+
+  await page.goto("/workouts/new");
+  await page.getByLabel("Workout name").fill("Offline Test Workout");
+  await page.getByRole("button", { name: "Create workout" }).click();
+  await expect(page).toHaveURL(/\/workouts\/[a-z0-9]+$/);
+
+  await page.getByRole("button", { name: "Add Exercise" }).click();
+  const dialog = page.getByRole("dialog", { name: "Add exercise to workout" });
+  await dialog.getByPlaceholder("Search exercises...").fill("Barbell Curl");
+  await page.waitForTimeout(400);
+  await dialog.getByRole("button", { name: "Add", exact: true }).first().click();
+  await dialog.getByRole("button", { name: "Close" }).last().click();
+
+  await page.getByRole("button", { name: "Start Workout" }).click();
+  await expect(page).toHaveURL(/\/workout\/session\//);
+
+  // Go offline and log a set - it must be accepted locally, not lost.
+  await context.setOffline(true);
+
+  await page.getByLabel("Weight (kg)").fill("30");
+  await page.getByLabel("Reps").fill("10");
+  await page.getByRole("button", { name: "Complete Set" }).click();
+
+  await expect(page.getByText("Pending sync")).toBeVisible();
+  await expect(page.getByText(/offline/i).first()).toBeVisible();
+
+  // Reconnect - the queued set should sync automatically.
+  await context.setOffline(false);
+  await expect(page.getByText("Pending sync")).toBeHidden({ timeout: 20000 });
+
+  // Finish the workout and confirm the set survived the offline round-trip.
+  await page.getByRole("button", { name: "Finish Workout" }).click();
+  await expect(page).toHaveURL(/\/history\//);
+  await expect(page.getByText("30 kg × 10")).toBeVisible();
+});

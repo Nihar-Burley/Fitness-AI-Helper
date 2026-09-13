@@ -13,6 +13,7 @@ import { Button } from "@/components/ui/Button";
 import { enqueueOp } from "@/lib/offline/queue";
 import { syncManager } from "@/lib/offline/syncManager";
 import { track } from "@/lib/analytics/track";
+import { SyncStatusBadge } from "@/components/offline/SyncStatusBadge";
 import type { MuscleGroup } from "@prisma/client";
 
 export interface ActiveSetLog {
@@ -173,16 +174,32 @@ export function ActiveWorkout({
 
   const handleCompleteWorkout = async () => {
     setCompleting(true);
+    let completedLive = false;
     try {
       if (!navigator.onLine) throw new Error("offline");
       const response = await fetch(`/api/sessions/${sessionId}/complete`, { method: "POST" });
       if (!response.ok) throw new Error("request-failed");
+      completedLive = true;
     } catch {
       await enqueueOp("complete-session", { sessionId }, `complete-${sessionId}`);
     }
     track("workout_completed", { sessionId });
-    router.push(`/history/${sessionId}`);
+    // If completion is only queued (offline), the session record isn't COMPLETED yet -
+    // send the user to the list rather than a detail page that would show stale status.
+    router.push(completedLive ? `/history/${sessionId}` : "/history");
   };
+
+  useEffect(() => {
+    if (!syncManager) return;
+    return syncManager.onOpSynced((opId) => {
+      setExercises((prev) =>
+        prev.map((e) => ({
+          ...e,
+          setLogs: e.setLogs.map((s) => (s.id === opId ? { ...s, pending: false } : s)),
+        }))
+      );
+    });
+  }, []);
 
   useEffect(() => {
     return () => {
@@ -192,6 +209,9 @@ export function ActiveWorkout({
 
   return (
     <div className="mx-auto flex min-h-dvh max-w-lg flex-col px-4 pb-8 pt-4">
+      <div className="mb-2 flex justify-end">
+        <SyncStatusBadge />
+      </div>
       <div className="mb-3 flex items-center justify-between">
         <div>
           <p className="text-xs text-neutral-400">{workoutName}</p>

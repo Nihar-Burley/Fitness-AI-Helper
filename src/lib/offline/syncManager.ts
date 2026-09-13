@@ -41,8 +41,11 @@ async function applyOp(op: PendingOp): Promise<void> {
   }
 }
 
+type OpSyncedListener = (opId: string) => void;
+
 class SyncManager {
   private listeners = new Set<Listener>();
+  private opSyncedListeners = new Set<OpSyncedListener>();
   private status: SyncStatus = "online";
   private syncing = false;
   private intervalId: ReturnType<typeof setInterval> | null = null;
@@ -52,15 +55,25 @@ class SyncManager {
     this.status = navigator.onLine ? "online" : "offline";
     window.addEventListener("online", () => this.handleOnline());
     window.addEventListener("offline", () => this.setStatus("offline"));
+    document.addEventListener("visibilitychange", () => {
+      if (document.visibilityState === "visible" && navigator.onLine) void this.processQueue();
+    });
     this.intervalId = setInterval(() => {
       if (navigator.onLine) void this.processQueue();
-    }, 20000);
+    }, 10000);
   }
 
   subscribe(listener: Listener): () => void {
     this.listeners.add(listener);
     void this.emit();
     return () => this.listeners.delete(listener);
+  }
+
+  /** Notifies when a queued operation (identified by its clientId) is confirmed synced,
+   * so UI that optimistically rendered it as "pending" can reconcile to "synced". */
+  onOpSynced(listener: OpSyncedListener): () => void {
+    this.opSyncedListeners.add(listener);
+    return () => this.opSyncedListeners.delete(listener);
   }
 
   private async emit() {
@@ -91,6 +104,7 @@ class SyncManager {
       try {
         await applyOp(op);
         await removeOp(op.id);
+        this.opSyncedListeners.forEach((l) => l(op.id));
       } catch (error) {
         hadFailure = true;
         await updateOp({ ...op, status: "failed", attempts: op.attempts + 1, lastError: String(error) });
