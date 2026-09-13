@@ -1,0 +1,70 @@
+import { NextResponse } from "next/server";
+import { prisma } from "@/lib/prisma";
+import { requireUserId, handleApiError, ApiError } from "@/lib/api/guard";
+import { getOwnedSessionOrThrow, getOwnedSessionExerciseOrThrow } from "@/lib/workouts/sessionOwnership";
+import { logSetSchema } from "@/lib/validation/sessions";
+import { checkPersonalRecord } from "@/lib/progress/calculations";
+import { getAllTimeBestSet } from "@/lib/progress/bestPerformance";
+
+export async function POST(request: Request, { params }: { params: Promise<{ id: string }> }) {
+  try {
+    const userId = await requireUserId();
+    const { id } = await params;
+    const session = await getOwnedSessionOrThrow(userId, id);
+
+    if (session.status !== "IN_PROGRESS") {
+      throw new ApiError(409, "Cannot log sets on a session that is not in progress");
+    }
+
+    const body = await request.json().catch(() => null);
+    const parsed = logSetSchema.safeParse(body);
+    if (!parsed.success) {
+      return NextResponse.json({ error: "Invalid input", issues: parsed.error.flatten().fieldErrors }, { status: 400 });
+    }
+
+    const { sessionExerciseId, clientId, ...data } = parsed.data;
+
+    if (clientId) {
+      const existing = await prisma.setLog.findUnique({ where: { clientId } });
+      if (existing) {
+        return NextResponse.json({ set: existing, isNewPr: false }, { status: 200 });
+      }
+    }
+
+    const sessionExercise = await getOwnedSessionExerciseOrThrow(userId, id, sessionExerciseId);
+
+    const previousBest = await getAllTimeBestSet(userId, sessionExercise.exerciseId);
+    const prCheck = checkPersonalRecord({ weight: data.weight, reps: data.reps }, previousBest);
+
+    const set = await prisma.setLog.create({
+      data: {
+        sessionExerciseId,
+        setNumber: data.setNumber,
+        weight: data.weight,
+        reps: data.reps,
+        rpe: data.rpe ?? undefined,
+        notes: data.notes ?? undefined,
+        completedAt: data.completedAt ? new Date(data.completedAt) : new Date(),
+        clientId,
+      },
+    });
+
+    if (prCheck.isNewPr) {
+      await prisma.personalRecord.create({
+        data: {
+          userId,
+          exerciseId: sessionExercise.exerciseId,
+          setLogId: set.id,
+          weight: set.weight,
+          reps: set.reps,
+          estimated1RM: prCheck.estimated1RM,
+          achievedAt: set.completedAt,
+        },
+      });
+    }
+
+    return NextResponse.json({ set, isNewPr: prCheck.isNewPr }, { status: 201 });
+  } catch (error) {
+    return handleApiError(error);
+  }
+}

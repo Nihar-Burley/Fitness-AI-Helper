@@ -88,6 +88,7 @@ async function seedDevDemoData() {
       email,
       passwordHash,
       availableEquipment: ["BARBELL", "DUMBBELL", "CABLE", "MACHINE", "BENCH", "BODYWEIGHT"],
+      isAdmin: true,
     },
   });
 

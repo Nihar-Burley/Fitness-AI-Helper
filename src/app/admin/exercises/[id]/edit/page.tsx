@@ -1,0 +1,38 @@
+import { notFound } from "next/navigation";
+import { prisma } from "@/lib/prisma";
+import { ExerciseForm } from "@/components/admin/ExerciseForm";
+
+export default async function EditExercisePage({ params }: { params: Promise<{ id: string }> }) {
+  const { id } = await params;
+  const exercise = await prisma.exercise.findUnique({ where: { id } });
+  if (!exercise) notFound();
+
+  return (
+    <div className="mx-auto max-w-2xl">
+      <h1 className="mb-4 text-2xl font-bold text-slate-900 dark:text-white">Edit Exercise</h1>
+      <ExerciseForm
+        exerciseId={exercise.id}
+        initial={{
+          name: exercise.name,
+          description: exercise.description,
+          primaryMuscle: exercise.primaryMuscle,
+          secondaryMuscles: exercise.secondaryMuscles,
+          splitCategory: exercise.splitCategory,
+          movementPattern: exercise.movementPattern,
+          equipment: exercise.equipment,
+          difficulty: exercise.difficulty,
+          quickCue: exercise.quickCue,
+          setupSteps: exercise.setupSteps,
+          executionSteps: exercise.executionSteps,
+          breathing: exercise.breathing,
+          commonMistakes: exercise.commonMistakes,
+          safetyNotes: exercise.safetyNotes,
+          bestFor: exercise.bestFor ?? "",
+          whyUseIt: exercise.whyUseIt,
+          programmingContext: exercise.programmingContext ?? "",
+          status: exercise.status,
+        }}
+      />
+    </div>
+  );
+}
