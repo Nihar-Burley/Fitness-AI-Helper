@@ -51,10 +51,10 @@ export default async function ProgressPage() {
             {overview.recentPrs.map((pr) => (
               <li
                 key={pr.id}
-                className="flex items-center justify-between gap-3 rounded-xl border border-amber-500/30 bg-amber-500/10 p-3.5"
+                className="flex items-center justify-between gap-3 rounded-xl border border-highlight/30 bg-highlight/10 p-3.5"
               >
                 <div className="flex items-center gap-3">
-                  <span className="flex size-9 shrink-0 items-center justify-center rounded-full bg-amber-500/20 text-amber-600 dark:text-amber-400 gym:text-amber-400">
+                  <span className="flex size-9 shrink-0 items-center justify-center rounded-full bg-highlight/20 text-highlight">
                     <Trophy className="size-4.5" aria-hidden />
                   </span>
                   <div>

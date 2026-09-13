@@ -3,13 +3,20 @@ import { Play, Trophy, TrendingUp, Flame } from "lucide-react";
 import { auth } from "@/lib/auth";
 import { prisma } from "@/lib/prisma";
 import { getProgressOverview } from "@/lib/progress/overview";
+import { getLandingStats } from "@/lib/exercises/queries";
 import { estimateWorkoutMinutes } from "@/lib/workouts/estimate";
 import { HomeSearchBar } from "@/components/home/HomeSearchBar";
 import { QuickMuscleCategories } from "@/components/home/QuickMuscleCategories";
 import { RecentExercisesList } from "@/components/home/RecentExercisesList";
 import { HeroBackground } from "@/components/home/HeroBackground";
+import { HeroVisual } from "@/components/home/HeroVisual";
+import { FeatureHighlights } from "@/components/home/FeatureHighlights";
+import { HowItWorks } from "@/components/home/HowItWorks";
+import { StatsBand } from "@/components/home/StatsBand";
+import { LandingFooter } from "@/components/home/LandingFooter";
 import { Button } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
+import { Reveal } from "@/components/ui/reveal";
 
 function greeting() {
   const hour = new Date().getHours();
@@ -22,36 +29,74 @@ export default async function Home() {
   const session = await auth();
 
   if (!session?.user) {
+    const stats = await getLandingStats();
+
     return (
-      <div className="relative mx-auto max-w-xl py-6 text-center sm:py-12">
+      <div className="relative">
         <HeroBackground />
 
-        <p className="text-sm font-semibold uppercase tracking-[0.2em] text-primary">
-          See it. Learn it. Lift it. Track it.
-        </p>
-        <h1 className="mt-3 text-4xl font-bold tracking-tight text-foreground sm:text-5xl">
-          The fastest <span className="text-gradient-brand">visual</span> exercise companion for the gym
-        </h1>
-        <p className="mt-3 text-balance text-muted-foreground">
-          Find any exercise, see exactly what it targets, and log your lift in seconds - built for
-          standing between sets, not scrolling on the couch.
-        </p>
+        <div className="grid grid-cols-1 items-center gap-10 py-6 sm:py-12 lg:grid-cols-2 lg:gap-8">
+          <div className="text-center lg:text-left">
+            <p className="text-sm font-semibold uppercase tracking-[0.2em] text-primary">
+              See it. Learn it. Lift it. Track it.
+            </p>
+            <h1 className="mt-3 text-4xl font-bold tracking-tight text-foreground sm:text-5xl">
+              The fastest <span className="text-gradient-brand">visual</span> exercise companion
+              for the gym
+            </h1>
+            <p className="mx-auto mt-3 max-w-md text-balance text-muted-foreground lg:mx-0">
+              Find any exercise, see exactly what it targets, and log your lift in seconds -
+              built for standing between sets, not scrolling on the couch.
+            </p>
 
-        <div className="mt-8 text-left">
-          <HomeSearchBar />
+            <div className="mx-auto mt-8 max-w-md text-left lg:mx-0">
+              <HomeSearchBar />
+            </div>
+
+            <div className="mt-10 flex flex-col items-center gap-3 lg:items-start">
+              <Button asChild size="lg" className="w-full max-w-xs">
+                <Link href="/register">Create a free account</Link>
+              </Button>
+              <Link href="/exercises" className="text-sm text-muted-foreground hover:text-foreground hover:underline">
+                Continue browsing as a guest
+              </Link>
+            </div>
+          </div>
+
+          <div className="hidden lg:block">
+            <HeroVisual />
+          </div>
         </div>
-        <div className="mt-8 text-left">
-          <h2 className="mb-3 text-lg font-semibold text-foreground">What are you training today?</h2>
+
+        <Reveal className="mt-4" distance={16}>
+          <h2 className="mb-3 text-center text-lg font-semibold text-foreground lg:text-left">
+            What are you training today?
+          </h2>
           <QuickMuscleCategories />
-        </div>
-        <div className="mt-10 flex flex-col items-center gap-3">
-          <Button asChild size="lg" className="w-full max-w-xs">
-            <Link href="/register">Create a free account</Link>
-          </Button>
-          <Link href="/exercises" className="text-sm text-muted-foreground hover:text-foreground hover:underline">
-            Continue browsing as a guest
-          </Link>
-        </div>
+        </Reveal>
+
+        <FeatureHighlights />
+        <HowItWorks />
+        <StatsBand stats={stats} />
+
+        <Reveal className="mt-20 text-center">
+          <h2 className="text-2xl font-bold tracking-tight text-foreground sm:text-3xl">
+            Ready to lift smarter?
+          </h2>
+          <p className="mx-auto mt-2 max-w-md text-muted-foreground">
+            Free to start. No credit card, no forced sign-up just to browse the library.
+          </p>
+          <div className="mt-6 flex flex-col items-center justify-center gap-3 sm:flex-row">
+            <Button asChild size="lg" className="w-full max-w-xs sm:w-auto">
+              <Link href="/register">Create a free account</Link>
+            </Button>
+            <Button asChild variant="outline" size="lg" className="w-full max-w-xs sm:w-auto">
+              <Link href="/exercises">Browse exercises</Link>
+            </Button>
+          </div>
+        </Reveal>
+
+        <LandingFooter />
       </div>
     );
   }

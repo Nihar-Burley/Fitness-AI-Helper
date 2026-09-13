@@ -1,6 +1,7 @@
 import type { Equipment } from "@prisma/client";
 import { prisma } from "@/lib/prisma";
 import { buildExerciseWhere, type ExerciseFilters } from "./search";
+import { ALL_MUSCLE_GROUPS, ALL_EQUIPMENT, ALL_SPLITS } from "./taxonomy";
 
 const CARD_SELECT = {
   id: true,
@@ -42,6 +43,24 @@ export async function getExerciseBySlug(slug: string) {
       },
     },
   });
+}
+
+export interface LandingStats {
+  exerciseCount: number;
+  muscleGroupCount: number;
+  equipmentTypeCount: number;
+  splitCategoryCount: number;
+}
+
+/** Real, live catalog numbers for the marketing landing page - never hardcoded. */
+export async function getLandingStats(): Promise<LandingStats> {
+  const exerciseCount = await prisma.exercise.count({ where: { status: "PUBLISHED" } });
+  return {
+    exerciseCount,
+    muscleGroupCount: ALL_MUSCLE_GROUPS.length,
+    equipmentTypeCount: ALL_EQUIPMENT.length,
+    splitCategoryCount: ALL_SPLITS.length,
+  };
 }
 
 export async function getAlgorithmicSubstitutes(exerciseId: string, limit = 3) {
