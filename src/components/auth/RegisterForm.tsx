@@ -11,6 +11,8 @@ import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Card, CardContent, CardHeader, CardTitle, CardDescription } from "@/components/ui/card";
+import { PasswordStrengthMeter } from "@/components/auth/PasswordStrengthMeter";
+import { Magnetic } from "@/components/ui/magnetic";
 
 export function RegisterForm() {
   const router = useRouter();
@@ -100,7 +102,11 @@ export function RegisterForm() {
                   value={password}
                   onChange={(e) => setPassword(e.target.value)}
                 />
-                <p className="text-xs text-muted-foreground">At least 8 characters.</p>
+                {password ? (
+                  <PasswordStrengthMeter password={password} />
+                ) : (
+                  <p className="text-xs text-muted-foreground">At least 8 characters.</p>
+                )}
               </div>
 
               {error && (
@@ -109,10 +115,12 @@ export function RegisterForm() {
                 </p>
               )}
 
-              <Button type="submit" disabled={loading} className="mt-1 w-full">
-                {loading && <Loader2 className="animate-spin" />}
-                {loading ? "Creating account..." : "Create account"}
-              </Button>
+              <Magnetic className="mt-1 w-full">
+                <Button type="submit" disabled={loading} className="w-full">
+                  {loading && <Loader2 className="animate-spin" />}
+                  {loading ? "Creating account..." : "Create account"}
+                </Button>
+              </Magnetic>
             </form>
           </CardContent>
         </Card>

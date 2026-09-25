@@ -1,5 +1,6 @@
 import type { Metadata, Viewport } from "next";
-import { Geist, Geist_Mono } from "next/font/google";
+import { headers } from "next/headers";
+import { Archivo } from "next/font/google";
 import "./globals.css";
 import { ThemeScript } from "@/components/providers/ThemeScript";
 import { ThemeProvider } from "@/components/providers/ThemeProvider";
@@ -11,18 +12,22 @@ import { TooltipProvider } from "@/components/ui/tooltip";
 import { CommandPalette } from "@/components/command/CommandPalette";
 import { MotionProvider } from "@/components/providers/MotionProvider";
 
-const geistSans = Geist({
-  variable: "--font-geist-sans",
+// Deliberately not Geist/Inter/Plus Jakarta Sans - Archivo's condensed-adjacent, slightly
+// industrial grotesk character (closer to gym signage and plate stenciling than a friendly
+// "SaaS" geometric sans) carries the product's identity through its black/bold weights on
+// numbers and headlines, while its regular/medium weights stay clean for body text. One
+// family, per "Iron & Chalk" - see globals.css for the palette half of that direction.
+const fontSans = Archivo({
+  variable: "--font-app-sans",
   subsets: ["latin"],
-});
-
-const geistMono = Geist_Mono({
-  variable: "--font-geist-mono",
-  subsets: ["latin"],
+  weight: ["400", "500", "600", "700", "800", "900"],
 });
 
 export const metadata: Metadata = {
-  title: "Fitness Gym Companion",
+  title: {
+    default: "Fitness Gym Companion",
+    template: "%s | Fitness Gym Companion",
+  },
   description: "See it. Learn it. Lift it. Track it. The fastest visual exercise companion for the gym.",
   manifest: "/manifest.webmanifest",
   icons: {
@@ -46,15 +51,17 @@ export const viewport: Viewport = {
   ],
 };
 
-export default function RootLayout({ children }: { children: React.ReactNode }) {
+export default async function RootLayout({ children }: { children: React.ReactNode }) {
+  const nonce = (await headers()).get("x-nonce") ?? undefined;
+
   return (
     <html
       lang="en"
-      className={`${geistSans.variable} ${geistMono.variable} h-full antialiased`}
+      className={`${fontSans.variable} h-full antialiased`}
       suppressHydrationWarning
     >
       <head>
-        <ThemeScript />
+        <ThemeScript nonce={nonce} />
       </head>
       <body className="min-h-full flex flex-col">
         <AuthSessionProvider>

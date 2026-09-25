@@ -1,6 +1,7 @@
 import Link from "next/link";
+import Image from "next/image";
+import { Bricolage_Grotesque } from "next/font/google";
 import { Dumbbell } from "lucide-react";
-import { Badge } from "@/components/ui/badge";
 import {
   MUSCLE_LABELS,
   EQUIPMENT_LABELS,
@@ -8,6 +9,11 @@ import {
   SPLIT_LABELS,
 } from "@/lib/exercises/taxonomy";
 import type { Difficulty, Equipment, MuscleGroup, SplitCategory } from "@prisma/client";
+import { cn } from "@/lib/utils";
+
+// Self-hosted via next/font (no runtime request, no layout shift). Called once at module
+// scope, so it's a single font instance even though ExerciseCard renders many times per grid.
+const display = Bricolage_Grotesque({ subsets: ["latin"], weight: ["600", "700", "800"] });
 
 export interface ExerciseCardData {
   id: string;
@@ -18,6 +24,7 @@ export interface ExerciseCardData {
   difficulty: Difficulty;
   splitCategory: SplitCategory;
   quickCue: string;
+  media?: { url: string }[];
 }
 
 const SPLIT_CHART_VAR: Record<SplitCategory, string> = {
@@ -27,43 +34,135 @@ const SPLIT_CHART_VAR: Record<SplitCategory, string> = {
   OTHER: "var(--chart-5)",
 };
 
-export function ExerciseCard({ exercise }: { exercise: ExerciseCardData }) {
+const DIFFICULTY_DOT_CLASS: Record<Difficulty, string> = {
+  BEGINNER: "bg-success",
+  INTERMEDIATE: "bg-warning",
+  ADVANCED: "bg-destructive",
+};
+
+/** Colored dot + small-caps label, using the --chart-N split accent. Used in list view, where
+ * there's no room for the filled badge the grid card uses over its thumbnail. */
+function CategoryTag({ split }: { split: SplitCategory }) {
+  const accent = SPLIT_CHART_VAR[split];
+  return (
+    <span className="inline-flex items-center gap-1.5 text-[11px] font-semibold uppercase tracking-wide" style={{ color: accent }}>
+      <span className="size-1.5 shrink-0 rounded-full" style={{ background: accent }} aria-hidden />
+      {SPLIT_LABELS[split]}
+    </span>
+  );
+}
+
+/** Filled version of the same category tag, for the badge row under the grid card's thumbnail. */
+function CategoryBadge({ split }: { split: SplitCategory }) {
+  const accent = SPLIT_CHART_VAR[split];
+  return (
+    <span
+      className="inline-flex items-center rounded-md px-2 py-1 text-[11px] font-semibold"
+      style={{ color: accent, background: `color-mix(in oklch, ${accent} 16%, transparent)` }}
+    >
+      {SPLIT_LABELS[split]}
+    </span>
+  );
+}
+
+/** Small "traffic-light" dot + label, matching the difficulty coloring used elsewhere
+ * (DIFFICULTY_BADGE_VARIANT) without the weight of a full pill badge. */
+function DifficultyTag({ difficulty }: { difficulty: Difficulty }) {
+  return (
+    <span className="inline-flex items-center gap-1.5 text-[11px] text-muted-foreground">
+      <span className={cn("size-1.5 shrink-0 rounded-full", DIFFICULTY_DOT_CLASS[difficulty])} aria-hidden />
+      {DIFFICULTY_LABELS[difficulty]}
+    </span>
+  );
+}
+
+/** A hairline divider standing in for a punctuation separator between two short facts
+ * (e.g. "Chest" / "Barbell") - reads cleaner than a middle dot or pipe character at 11px. */
+function Divider() {
+  return <span className="h-3 w-px shrink-0 bg-border" aria-hidden />;
+}
+
+export function ExerciseCard({
+  exercise,
+  view = "grid",
+}: {
+  exercise: ExerciseCardData;
+  view?: "grid" | "list";
+}) {
   const accent = SPLIT_CHART_VAR[exercise.splitCategory];
+  const imageUrl = exercise.media?.[0]?.url;
+
+  if (view === "list") {
+    return (
+      <Link
+        href={`/exercises/${exercise.slug}`}
+        className="card-interactive group flex items-center gap-4 rounded-xl bg-card px-4 py-3.5 transition-colors hover:bg-accent"
+      >
+        <div className="flex min-w-0 flex-1 flex-col gap-1">
+          <CategoryTag split={exercise.splitCategory} />
+          <h3 className={cn(display.className, "truncate text-foreground transition-colors group-hover:text-primary")}>
+            {exercise.name}
+          </h3>
+          <p className="line-clamp-1 text-xs text-muted-foreground">{exercise.quickCue}</p>
+        </div>
+        <div className="hidden shrink-0 items-center gap-3 sm:flex">
+          <span className="text-xs text-muted-foreground">{MUSCLE_LABELS[exercise.primaryMuscle]}</span>
+          <Divider />
+          <span className="text-xs text-muted-foreground">{EQUIPMENT_LABELS[exercise.equipment[0] ?? "OTHER"]}</span>
+          <Divider />
+          <DifficultyTag difficulty={exercise.difficulty} />
+        </div>
+      </Link>
+    );
+  }
 
   return (
     <Link
       href={`/exercises/${exercise.slug}`}
-      className="group flex flex-col overflow-hidden rounded-xl border border-border bg-card transition-all duration-200 hover:-translate-y-0.5 hover:border-primary/30 hover:shadow-lg hover:shadow-primary/5 focus-visible:-translate-y-0.5 focus-visible:shadow-lg"
+      className="card-interactive group flex h-full flex-col overflow-hidden rounded-xl bg-card"
     >
       <div
-        className="relative flex h-24 items-center justify-center overflow-hidden"
-        style={{ background: `color-mix(in oklch, ${accent} 14%, var(--card))` }}
+        className="relative flex h-36 items-center justify-center overflow-hidden"
+        style={{
+          background: `radial-gradient(120% 140% at 30% 0%, color-mix(in oklch, ${accent} 30%, transparent) 0%, transparent 68%), var(--card)`,
+        }}
       >
+        {imageUrl ? (
+          <Image
+            src={imageUrl}
+            alt={`${exercise.name} — exercise demonstration`}
+            fill
+            sizes="(min-width: 1536px) 20vw, (min-width: 1024px) 25vw, (min-width: 640px) 33vw, 50vw"
+            // RepDB stills are square; `contain` keeps the full figure (head to feet) inside the
+            // landscape card instead of `cover` cropping it - the split-accent gradient behind
+            // shows through the pillarboxed sides instead of a plain letterbox bar.
+            className="object-contain transition-transform duration-300 group-hover:scale-105"
+          />
+        ) : (
+          <Dumbbell
+            aria-hidden
+            className="relative size-14 opacity-80 transition-transform duration-300 group-hover:scale-110 group-hover:rotate-6"
+            style={{ color: accent }}
+          />
+        )}
         <div
-          className="absolute -right-4 -top-4 size-20 rounded-full opacity-20 blur-xl transition-opacity duration-300 group-hover:opacity-35"
-          style={{ background: accent }}
-        />
-        <Dumbbell
           aria-hidden
-          className="relative size-8 transition-transform duration-300 group-hover:scale-110 group-hover:rotate-6"
-          style={{ color: accent }}
+          className="absolute inset-0"
+          style={{ background: "linear-gradient(to top, rgba(0,0,0,0.7) 0%, transparent 62%)" }}
         />
+        <div className="absolute inset-x-3 bottom-2.5">
+          <h3 className={cn(display.className, "text-lg leading-tight text-white drop-shadow-sm")}>{exercise.name}</h3>
+        </div>
       </div>
       <div className="flex flex-1 flex-col gap-2 p-3.5">
-        <div className="flex items-start justify-between gap-2">
-          <h3 className="font-semibold leading-tight text-foreground transition-colors group-hover:text-primary">
-            {exercise.name}
-          </h3>
-          <Badge variant="outline" className="shrink-0 text-[10px]">
-            {SPLIT_LABELS[exercise.splitCategory]}
-          </Badge>
+        <div className="flex flex-wrap items-center gap-1.5">
+          <CategoryBadge split={exercise.splitCategory} />
+          <span className="rounded-md bg-secondary px-2 py-1 text-[11px] font-medium text-secondary-foreground">
+            {EQUIPMENT_LABELS[exercise.equipment[0] ?? "OTHER"]}
+          </span>
         </div>
-        <p className="line-clamp-1 text-xs text-muted-foreground">{exercise.quickCue}</p>
-        <div className="mt-auto flex flex-wrap gap-1.5 pt-1">
-          <Badge>{MUSCLE_LABELS[exercise.primaryMuscle]}</Badge>
-          <Badge variant="secondary">{EQUIPMENT_LABELS[exercise.equipment[0] ?? "OTHER"]}</Badge>
-          <Badge variant="secondary">{DIFFICULTY_LABELS[exercise.difficulty]}</Badge>
-        </div>
+        <p className="line-clamp-2 flex-1 text-xs leading-relaxed text-muted-foreground">{exercise.quickCue}</p>
+        <DifficultyTag difficulty={exercise.difficulty} />
       </div>
     </Link>
   );

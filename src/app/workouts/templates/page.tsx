@@ -1,9 +1,15 @@
+import type { Metadata } from "next";
 import { WORKOUT_TEMPLATES } from "@/lib/workouts/templates";
 import { TemplateCard } from "@/components/workout/TemplateCard";
 
+export const metadata: Metadata = {
+  title: "Workout Templates",
+  robots: { index: false, follow: false },
+};
+
 export default function WorkoutTemplatesPage() {
   return (
-    <div>
+    <div className="mx-auto max-w-3xl">
       <h1 className="mb-1 text-2xl font-bold tracking-tight text-foreground sm:text-3xl">Workout Templates</h1>
       <p className="mb-5 text-sm text-muted-foreground">
         Start from a proven structure, then add, remove, or reorder exercises freely.

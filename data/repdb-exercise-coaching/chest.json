@@ -1,0 +1,518 @@
+{
+  "archer-push-ups": {
+    "quickCue": "Wide hands → Shift to one side → Push back to center",
+    "breathing": "Inhale as you shift and lower toward the working hand, exhale as you press back to the middle.",
+    "commonMistakes": [
+      "Bending the assisting arm so it takes over the work.",
+      "Letting the hips sag or twist as you shift sideways.",
+      "Cutting the depth short on the working side."
+    ],
+    "safetyNotes": [
+      "Build up with regular and wide push-ups first - the working shoulder carries most of your bodyweight."
+    ],
+    "bestFor": "One-arm push-up progression and unilateral chest strength",
+    "whyUseIt": [
+      "Loads one side of the chest far more than a standard push-up",
+      "Bridges the gap between push-ups and one-arm push-ups",
+      "Exposes and fixes left-right pressing imbalances"
+    ],
+    "programmingContext": "Push Day → Chest (bodyweight strength)"
+  },
+  "assisted-dips": {
+    "quickCue": "Knees on pad → Lower to 90° → Press up to lockout",
+    "breathing": "Inhale as you lower, exhale as you press back up to straight arms.",
+    "commonMistakes": [
+      "Using so much assistance that the set never becomes challenging.",
+      "Shrugging the shoulders toward the ears at the bottom.",
+      "Dropping fast into the bottom instead of controlling the descent."
+    ],
+    "safetyNotes": [
+      "Stop at about 90 degrees of elbow bend if going deeper aggravates the front of your shoulders."
+    ],
+    "bestFor": "Learning dips and building toward unassisted reps",
+    "whyUseIt": [
+      "Adjustable assistance lets beginners train the full dip pattern",
+      "Trains chest and triceps together",
+      "Easy to progress by reducing the counterweight each week"
+    ],
+    "programmingContext": "Push Day → Chest/Triceps",
+    "setupStepCount": 2
+  },
+  "cable-chest-press": {
+    "quickCue": "Stagger stance → Press handles together → Control back",
+    "breathing": "Exhale as you press the handles forward, inhale as they return.",
+    "commonMistakes": [
+      "Leaning forward so bodyweight does the pressing.",
+      "Letting the cables pull the hands too far back and the shoulders round forward.",
+      "Pressing with flared elbows at shoulder height."
+    ],
+    "safetyNotes": [
+      "Use a staggered stance so the stack can't pull you off balance on the return."
+    ],
+    "bestFor": "Constant-tension chest pressing",
+    "whyUseIt": [
+      "Cables keep tension on the chest through the whole press",
+      "Standing position also trains core stability",
+      "Easy on the shoulders because the hands can move freely"
+    ],
+    "programmingContext": "Push Day → Chest (accessory)"
+  },
+  "clap-push-ups": {
+    "quickCue": "Lower fast → Explode up → Clap → Land soft",
+    "breathing": "Inhale on the way down, exhale sharply as you explode off the floor.",
+    "commonMistakes": [
+      "Landing with locked elbows instead of absorbing the impact.",
+      "Letting the hips pike or sag to get airborne.",
+      "Doing reps when tired and landing sloppily."
+    ],
+    "safetyNotes": [
+      "Land with soft, slightly bent elbows to protect the wrists and elbows.",
+      "Stop the set as soon as you can't get clean height - fatigued landings cause wrist injuries."
+    ],
+    "bestFor": "Upper-body explosive power",
+    "whyUseIt": [
+      "Trains fast force production in the chest and triceps",
+      "Needs no equipment",
+      "Good primer before heavy pressing"
+    ],
+    "programmingContext": "Push Day → Chest (power, before main lifts)"
+  },
+  "decline-bench-press": {
+    "quickCue": "Hook feet → Lower to lower chest → Press up",
+    "breathing": "Inhale as the dumbbells lower, exhale as you press them back up.",
+    "commonMistakes": [
+      "Not securing the feet, so you slide down the bench.",
+      "Lowering the dumbbells too high toward the neck.",
+      "Letting the dumbbells drift apart at the top."
+    ],
+    "safetyNotes": [
+      "Sitting up on a decline with heavy dumbbells is awkward - keep them close to your chest and get help if needed."
+    ],
+    "bestFor": "Lower chest emphasis",
+    "whyUseIt": [
+      "The decline angle shifts emphasis to the lower chest",
+      "Dumbbells allow a deeper stretch than a barbell",
+      "Usually easier on the shoulders than flat pressing"
+    ],
+    "programmingContext": "Push Day → Chest (lower chest)"
+  },
+  "decline-bench-press-ez-bar": {
+    "quickCue": "Hook feet → Lower to lower chest → Press up",
+    "breathing": "Inhale as the bar lowers, exhale as you press it back up.",
+    "commonMistakes": [
+      "Bouncing the bar off the chest.",
+      "Letting the elbows flare straight out to the sides.",
+      "Lowering to the upper chest instead of the lower chest."
+    ],
+    "safetyNotes": [
+      "Use a spotter - there's no easy way to bail a stuck bar on a decline bench."
+    ],
+    "bestFor": "Lower chest pressing with a wrist-friendly grip",
+    "whyUseIt": [
+      "The EZ-bar's angled grip is easier on the wrists",
+      "Decline angle emphasizes the lower chest",
+      "Shorter range reduces shoulder stress"
+    ],
+    "programmingContext": "Push Day → Chest (lower chest)"
+  },
+  "decline-db-fly": {
+    "quickCue": "Soft elbows → Open wide → Hug back up",
+    "breathing": "Inhale as the arms open, exhale as you bring the dumbbells together.",
+    "commonMistakes": [
+      "Bending the elbows more as you lower, turning it into a press.",
+      "Lowering too deep and overstretching the shoulders.",
+      "Clanging the dumbbells together at the top."
+    ],
+    "safetyNotes": [
+      "Use lighter weights than you would for presses - the long lever puts a lot of stress on the shoulders."
+    ],
+    "bestFor": "Lower chest isolation",
+    "whyUseIt": [
+      "Isolates the lower chest without triceps fatigue",
+      "Puts the chest under load in a stretched position",
+      "Useful finisher after heavy decline or flat pressing"
+    ],
+    "programmingContext": "Push Day → Chest (isolation finisher)"
+  },
+  "decline-push-up": {
+    "quickCue": "Feet up → Straight body → Chest to floor → Push",
+    "breathing": "Inhale as you lower, exhale as you push away from the floor.",
+    "commonMistakes": [
+      "Letting the hips sag toward the floor.",
+      "Flaring the elbows straight out to the sides.",
+      "Setting the feet so high that the lift becomes a shoulder press."
+    ],
+    "safetyNotes": [
+      "Start with a low box - the higher the feet, the more load moves onto the shoulders."
+    ],
+    "bestFor": "Upper chest bodyweight training",
+    "whyUseIt": [
+      "Harder progression from the standard push-up",
+      "Raised feet shift emphasis toward the upper chest",
+      "Needs only a bench or box"
+    ],
+    "programmingContext": "Push Day → Chest (bodyweight)"
+  },
+  "deficit-push-ups": {
+    "quickCue": "Hands on blocks → Sink below hands → Press up",
+    "breathing": "Inhale as you sink into the deficit, exhale as you press up.",
+    "commonMistakes": [
+      "Losing the straight body line to reach extra depth.",
+      "Going deeper than your shoulders can comfortably handle.",
+      "Using unstable blocks or plates that can slip."
+    ],
+    "safetyNotes": [
+      "Increase the depth gradually - the extra stretch loads the front of the shoulder heavily."
+    ],
+    "bestFor": "Chest stretch and full-range bodyweight pressing",
+    "whyUseIt": [
+      "Increases range of motion beyond a floor push-up",
+      "Puts more load on the chest in the stretched position",
+      "Progresses push-ups without adding weight"
+    ],
+    "programmingContext": "Push Day → Chest (bodyweight)"
+  },
+  "dumbbell-floor-press": {
+    "quickCue": "Lie on floor → Lower until elbows touch → Press up",
+    "breathing": "Inhale as you lower, exhale as you press from the floor.",
+    "commonMistakes": [
+      "Bouncing the elbows off the floor.",
+      "Flaring the elbows out to 90 degrees.",
+      "Letting the dumbbells drift toward the face."
+    ],
+    "safetyNotes": [
+      "Pause the elbows gently on the floor rather than dropping them onto it."
+    ],
+    "bestFor": "Lockout strength and shoulder-friendly pressing",
+    "whyUseIt": [
+      "The floor limits range, sparing sore shoulders",
+      "Builds triceps lockout strength",
+      "Needs no bench - just dumbbells and floor space"
+    ],
+    "programmingContext": "Push Day → Chest/Triceps"
+  },
+  "floor-ez-bar-press": {
+    "quickCue": "Lie on floor → Elbows touch down → Press to lockout",
+    "breathing": "Inhale as the bar lowers, exhale as you press it up.",
+    "commonMistakes": [
+      "Bouncing the elbows off the floor.",
+      "Pressing the bar toward the face instead of straight up.",
+      "Lifting the hips to cheat the lockout."
+    ],
+    "safetyNotes": [
+      "Have someone hand you the bar or use safety pins - getting a loaded bar onto your chest from the floor is awkward."
+    ],
+    "bestFor": "Triceps lockout and joint-friendly pressing",
+    "whyUseIt": [
+      "The shorter range is easy on the shoulders",
+      "Angled grip is comfortable on the wrists",
+      "Builds lockout strength for the bench press"
+    ],
+    "programmingContext": "Push Day → Chest/Triceps"
+  },
+  "incline-bench-ez-bar-press": {
+    "quickCue": "30-45° incline → Lower to upper chest → Press up",
+    "breathing": "Inhale as the bar lowers to your upper chest, exhale as you press.",
+    "commonMistakes": [
+      "Setting the bench so steep that it becomes a shoulder press.",
+      "Lowering the bar to the mid-chest instead of the upper chest.",
+      "Lifting the hips off the bench."
+    ],
+    "safetyNotes": [
+      "Use a spotter or safety bars when pressing close to failure."
+    ],
+    "bestFor": "Upper chest with a wrist-friendly grip",
+    "whyUseIt": [
+      "The incline shifts emphasis to the upper chest",
+      "EZ-bar grip reduces wrist and elbow strain",
+      "Good alternative when the straight bar bothers your wrists"
+    ],
+    "programmingContext": "Push Day → Chest (upper chest)"
+  },
+  "incline-dumbbell-fly": {
+    "quickCue": "Incline bench → Arc arms wide → Squeeze up",
+    "breathing": "Inhale as your arms open, exhale as you bring the dumbbells back together.",
+    "commonMistakes": [
+      "Bending the elbows more and more until it becomes a press.",
+      "Dropping the arms below the shoulders.",
+      "Using weights too heavy to control at the bottom."
+    ],
+    "safetyNotes": [
+      "Keep a soft bend in the elbows and stop the stretch short of any shoulder pinch."
+    ],
+    "bestFor": "Upper chest isolation",
+    "whyUseIt": [
+      "Isolates the upper chest without triceps involvement",
+      "Loads the chest under a deep stretch",
+      "Pairs well after incline presses"
+    ],
+    "programmingContext": "Push Day → Chest (upper chest isolation)"
+  },
+  "incline-push-ups": {
+    "quickCue": "Hands on bench → Straight body → Chest to edge → Push",
+    "breathing": "Inhale as your chest lowers to the bench, exhale as you push away.",
+    "commonMistakes": [
+      "Letting the hips sag or pike.",
+      "Only going halfway down.",
+      "Placing the hands too far forward of the shoulders."
+    ],
+    "safetyNotes": [
+      "Make sure the bench or box is stable and won't slide."
+    ],
+    "bestFor": "Beginner push-up progression",
+    "whyUseIt": [
+      "Easier than a floor push-up, so beginners can do full reps",
+      "Adjust difficulty by changing the height of the surface",
+      "Teaches the plank position used in all push-ups"
+    ],
+    "programmingContext": "Push Day → Chest (beginner)"
+  },
+  "kettlebell-floor-press": {
+    "quickCue": "Bells on forearms → Press up → Elbows to floor",
+    "breathing": "Inhale as you lower, exhale as you press the kettlebells up.",
+    "commonMistakes": [
+      "Letting the wrists bend back under the weight of the bells.",
+      "Slamming the elbows into the floor.",
+      "Pressing the bells apart instead of straight up."
+    ],
+    "safetyNotes": [
+      "Keep the wrists straight and stacked over the elbows so the bells don't lever them backward."
+    ],
+    "bestFor": "Stable, shoulder-friendly chest pressing",
+    "whyUseIt": [
+      "The offset kettlebell load challenges wrist and shoulder stability",
+      "The floor limits range, sparing the shoulders",
+      "Needs no bench - just kettlebells and floor space"
+    ],
+    "programmingContext": "Push Day → Chest"
+  },
+  "knee-push-ups": {
+    "quickCue": "Knees down → Straight line knees-to-head → Chest to floor",
+    "breathing": "Inhale as you lower, exhale as you push back up.",
+    "commonMistakes": [
+      "Bending at the hips instead of keeping a straight line from knees to head.",
+      "Only lowering partway.",
+      "Flaring the elbows out wide."
+    ],
+    "safetyNotes": [
+      "Kneel on a mat or folded towel to protect your knees."
+    ],
+    "bestFor": "Building up to full push-ups",
+    "whyUseIt": [
+      "Reduces the load so beginners can train the full range",
+      "Builds the chest, shoulders, and triceps without equipment",
+      "Works well as a burnout after full push-ups"
+    ],
+    "programmingContext": "Push Day → Chest (beginner)"
+  },
+  "one-arm-kettlebell-floor-press": {
+    "quickCue": "Bell at shoulder → Press up → Control down",
+    "breathing": "Inhale as the bell lowers, exhale as you press.",
+    "commonMistakes": [
+      "Rolling toward the working side instead of staying flat.",
+      "Bending the wrist back under the bell.",
+      "Letting the elbow flare out to 90 degrees."
+    ],
+    "safetyNotes": [
+      "Take the bell to your chest with both hands first rather than swinging it into position."
+    ],
+    "bestFor": "Unilateral chest strength and core anti-rotation",
+    "whyUseIt": [
+      "Working one side at a time exposes strength imbalances",
+      "The core has to resist rotation",
+      "Shoulder-friendly floor range"
+    ],
+    "programmingContext": "Push Day → Chest (unilateral)"
+  },
+  "paused-bench-press": {
+    "quickCue": "Lower to chest → Pause 1-2s → Drive up",
+    "breathing": "Inhale and brace before lowering, hold through the pause, exhale as you press.",
+    "commonMistakes": [
+      "Sinking the bar into the chest or relaxing during the pause.",
+      "Heaving the bar off the chest with the hips.",
+      "Rushing the pause so it becomes a touch-and-go rep."
+    ],
+    "safetyNotes": [
+      "Use a spotter or safety arms - paused reps fail faster than touch-and-go reps at the same weight."
+    ],
+    "bestFor": "Strength off the chest",
+    "whyUseIt": [
+      "Removes the stretch reflex, building strength from a dead stop",
+      "Reinforces tightness and bar control at the bottom",
+      "Matches powerlifting competition standards"
+    ],
+    "programmingContext": "Push Day → Chest (primary compound lift)"
+  },
+  "paused-incline-bench-press": {
+    "quickCue": "Lower to upper chest → Pause → Press up",
+    "breathing": "Inhale and brace before lowering, hold through the pause, exhale as you press.",
+    "commonMistakes": [
+      "Relaxing the upper back during the pause.",
+      "Lowering to the mid-chest instead of the upper chest.",
+      "Lifting the hips off the bench to finish the rep."
+    ],
+    "safetyNotes": [
+      "Pausing makes each rep harder than it looks - lower the weight and use safeties."
+    ],
+    "bestFor": "Upper chest strength from a dead stop",
+    "whyUseIt": [
+      "Builds upper chest strength without the stretch reflex",
+      "Improves control at the bottom of the incline press",
+      "Makes lighter loads challenging"
+    ],
+    "programmingContext": "Push Day → Chest (upper chest)"
+  },
+  "pseudo-planche-push-ups": {
+    "quickCue": "Fingers back → Lean past wrists → Lower → Press",
+    "breathing": "Inhale as you lower with the forward lean, exhale as you press up.",
+    "commonMistakes": [
+      "Losing the forward lean as you press up.",
+      "Letting the hips sag.",
+      "Leaning so far that the wrists are strained."
+    ],
+    "safetyNotes": [
+      "Warm up the wrists thoroughly and add lean gradually - this puts heavy strain on the wrists and front delts."
+    ],
+    "bestFor": "Front delt and chest strength for calisthenics skills",
+    "whyUseIt": [
+      "Builds straight-arm and bent-arm strength toward the planche",
+      "Heavily loads the front delts without weights",
+      "Easy to make harder by leaning further"
+    ],
+    "programmingContext": "Push Day → Chest/Shoulders (calisthenics)"
+  },
+  "ring-dips": {
+    "quickCue": "Rings turned out → Lower to 90° → Press to lockout",
+    "breathing": "Inhale as you lower, exhale as you press back up to support.",
+    "commonMistakes": [
+      "Letting the rings drift away from the body.",
+      "Going too deep before you have enough control.",
+      "Losing the locked-out support at the top."
+    ],
+    "safetyNotes": [
+      "Master bar dips and a steady ring support hold before attempting ring dips.",
+      "Set the rings low enough to step down safely."
+    ],
+    "bestFor": "Advanced chest and triceps strength",
+    "whyUseIt": [
+      "The unstable rings demand far more stabilizer work than bar dips",
+      "Builds strength for muscle-ups",
+      "Heavy load on the chest and triceps with no weights"
+    ],
+    "programmingContext": "Push Day → Chest/Triceps (advanced)"
+  },
+  "smith-machine-incline-bench-press": {
+    "quickCue": "Incline under bar → Lower to upper chest → Press",
+    "breathing": "Inhale as the bar lowers, exhale as you press it back up.",
+    "commonMistakes": [
+      "Positioning the bench so the bar lands on the neck or mid-chest.",
+      "Bouncing the bar off the chest.",
+      "Forgetting to set the safety stops."
+    ],
+    "safetyNotes": [
+      "Set the Smith machine safety stops just below your chest before you start."
+    ],
+    "bestFor": "Stable upper chest pressing",
+    "whyUseIt": [
+      "The fixed path lets you train close to failure without a spotter",
+      "Emphasizes the upper chest",
+      "Easy to learn for beginners"
+    ],
+    "programmingContext": "Push Day → Chest (upper chest)"
+  },
+  "spoto-press": {
+    "quickCue": "Lower → Stop 1-2 inches above chest → Press",
+    "breathing": "Inhale and brace before lowering, hold during the hover, exhale as you press.",
+    "commonMistakes": [
+      "Letting the bar touch the chest.",
+      "Losing upper back tightness during the hover.",
+      "Stopping at a different height each rep."
+    ],
+    "safetyNotes": [
+      "Use a spotter or safety arms - holding a heavy bar just above the chest is demanding."
+    ],
+    "bestFor": "Bench press control and mid-range strength",
+    "whyUseIt": [
+      "Builds control and tightness at the bottom of the bench press",
+      "Strengthens the sticking point just off the chest",
+      "Keeps the chest under tension without resting on it"
+    ],
+    "programmingContext": "Push Day → Chest (strength variation)"
+  },
+  "stability-ball-push-up": {
+    "quickCue": "Hands on ball → Brace hard → Lower → Press",
+    "breathing": "Inhale as you lower, exhale as you press away from the ball.",
+    "commonMistakes": [
+      "Letting the ball roll side to side.",
+      "Sagging the hips as the core tires.",
+      "Placing the hands too far apart on the ball."
+    ],
+    "safetyNotes": [
+      "Use a properly inflated, burst-resistant ball and clear the space around you."
+    ],
+    "bestFor": "Chest pressing with extra core and shoulder stability",
+    "whyUseIt": [
+      "The unstable surface forces the shoulders and core to stabilize",
+      "Adds variety to bodyweight chest training",
+      "Builds control for more advanced push-ups"
+    ],
+    "programmingContext": "Push Day → Chest (stability)"
+  },
+  "trx-chest-press": {
+    "quickCue": "Lean forward → Lower between handles → Press back",
+    "breathing": "Inhale as you lower toward the handles, exhale as you press back up.",
+    "commonMistakes": [
+      "Letting the hips sag as you lower.",
+      "Allowing the straps to rub against the arms.",
+      "Letting the handles drift wide at the bottom."
+    ],
+    "safetyNotes": [
+      "Check the anchor is secure before leaning your weight into the straps."
+    ],
+    "bestFor": "Scalable bodyweight chest pressing",
+    "whyUseIt": [
+      "Change difficulty just by moving your feet",
+      "Unstable straps train shoulder stability",
+      "Portable - works anywhere you can anchor the straps"
+    ],
+    "programmingContext": "Push Day → Chest"
+  },
+  "wall-push-ups": {
+    "quickCue": "Hands on wall → Straight body → Chest to wall → Push",
+    "breathing": "Inhale as your chest moves toward the wall, exhale as you push away.",
+    "commonMistakes": [
+      "Standing too close, which removes most of the challenge.",
+      "Letting the hips bend.",
+      "Only moving through a small range."
+    ],
+    "safetyNotes": [
+      "Wear shoes with good grip so your feet don't slide back."
+    ],
+    "bestFor": "Absolute beginners and rehab",
+    "whyUseIt": [
+      "The easiest push-up variation",
+      "Teaches pressing mechanics with very little load",
+      "Good warm-up for the shoulders"
+    ],
+    "programmingContext": "Push Day → Chest (beginner/warm-up)"
+  },
+  "wide-grip-bench-press": {
+    "quickCue": "Wide grip → Lower to mid-chest → Press up",
+    "breathing": "Inhale and brace before lowering, exhale as you press.",
+    "commonMistakes": [
+      "Gripping so wide that the shoulders hurt.",
+      "Flaring the elbows to 90 degrees.",
+      "Bouncing the bar off the chest."
+    ],
+    "safetyNotes": [
+      "Keep your grip within about 1.5x shoulder width - wider grips put a lot of strain on the shoulders."
+    ],
+    "bestFor": "Chest emphasis over triceps",
+    "whyUseIt": [
+      "A wider grip shifts work from the triceps to the chest",
+      "Shortens the bar path",
+      "Useful variation for overall chest development"
+    ],
+    "programmingContext": "Push Day → Chest"
+  }
+}

@@ -1,4 +1,5 @@
 import { notFound } from "next/navigation";
+import type { Metadata } from "next";
 import Link from "next/link";
 import { format } from "date-fns";
 import { Clock, ListChecks, Weight } from "lucide-react";
@@ -8,6 +9,22 @@ import { calculateVolume } from "@/lib/progress/calculations";
 import { MUSCLE_LABELS } from "@/lib/exercises/taxonomy";
 import { Badge } from "@/components/ui/badge";
 import { Card } from "@/components/ui/card";
+
+export async function generateMetadata({
+  params,
+}: {
+  params: Promise<{ id: string }>;
+}): Promise<Metadata> {
+  const { id } = await params;
+  const workoutSession = await prisma.workoutSession.findUnique({
+    where: { id },
+    select: { workoutName: true },
+  });
+  return {
+    title: workoutSession ? `${workoutSession.workoutName} - History` : "Workout history",
+    robots: { index: false, follow: false },
+  };
+}
 
 export default async function HistoryDetailPage({ params }: { params: Promise<{ id: string }> }) {
   const { id } = await params;

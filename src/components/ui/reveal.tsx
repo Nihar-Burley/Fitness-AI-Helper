@@ -8,6 +8,8 @@ interface RevealProps {
   className?: string;
   /** Use for a smaller upward shift, e.g. inline text vs. a full card. */
   distance?: number;
+  /** Element tag to render, e.g. "section" for a page landmark. Defaults to "div". */
+  as?: "div" | "section";
 }
 
 /**
@@ -15,9 +17,10 @@ interface RevealProps {
  * MotionConfig(reducedMotion="user"), so it's automatically a no-op
  * for users with reduced motion enabled at the OS level.
  */
-export function Reveal({ children, delay = 0, className, distance = 24 }: RevealProps) {
+export function Reveal({ children, delay = 0, className, distance = 24, as = "div" }: RevealProps) {
+  const MotionTag = as === "section" ? motion.section : motion.div;
   return (
-    <motion.div
+    <MotionTag
       className={className}
       initial={{ opacity: 0, y: distance }}
       whileInView={{ opacity: 1, y: 0 }}
@@ -25,6 +28,6 @@ export function Reveal({ children, delay = 0, className, distance = 24 }: Reveal
       transition={{ duration: 0.5, delay, ease: [0.22, 1, 0.36, 1] }}
     >
       {children}
-    </motion.div>
+    </MotionTag>
   );
 }

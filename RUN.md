@@ -33,7 +33,7 @@ The rest of `.env.example`'s defaults work out of the box for local development:
 
 - `DATABASE_URL` already points at the Docker Postgres container started in step 3
   (`localhost:5433`, not the default 5432, to avoid clashing with any other local Postgres).
-- `NEXTAUTH_URL` should stay `http://localhost:3000` unless you run the app on a different
+- `NEXTAUTH_URL` should stay `http://localhost:4200` unless you run the app on a different
   port (see the note at the bottom if you do).
 - Google OAuth, Apple OAuth, media CDN, and analytics keys are all optional - leave them
   blank to run with email/password auth only and no external services.
@@ -65,7 +65,18 @@ This applies everything in `prisma/migrations/` and generates the Prisma client.
 npm run db:seed
 ```
 
-This populates the exercise catalog (~144 exercises). In non-production environments it
+This populates the 144 hand-authored exercises. To grow the catalog to ~400 exercises with
+demonstration images, also run:
+
+```bash
+npm run db:import-repdb-exercises
+npm run db:seed-repdb
+```
+
+Both download the pinned RepDB dataset on first run (checksum-verified, cached in `.cache/repdb/`)
+and are safe to re-run.
+
+In non-production environments the seed
 also creates a demo account so you can log in immediately without registering:
 
 ```
@@ -81,7 +92,7 @@ This demo account is also an admin, so `/admin` is reachable right away.
 npm run dev
 ```
 
-Open **http://localhost:3000**.
+Open **http://localhost:4200**.
 
 - Browse `/exercises` as a guest - no login required.
 - Sign in with the demo account above (or register a new one) to build workouts, log sets,
@@ -109,7 +120,7 @@ Open **http://localhost:3000**.
 - **Port 5433 already in use** - another project is using it. Either stop that container, or
   change the host port in `docker-compose.yml` (the `"5433:5432"` line) and update
   `DATABASE_URL` in `.env` to match.
-- **Port 3000 already in use** - run on a different port with `npm run dev -- -p 3100`. If
+- **Port 4200 already in use** - run on a different port with `npm run dev -- -p 3100`. If
   you do, also update `NEXTAUTH_URL` in `.env` to match (e.g. `http://localhost:3100`),
   otherwise sign-in will fail with an auth error.
 - **Google sign-in button doesn't appear** - it only renders when both `AUTH_GOOGLE_ID` and

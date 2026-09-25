@@ -21,7 +21,7 @@ export function StatsBand({ stats }: { stats: LandingStats }) {
   return (
     <section className="mt-20">
       <Reveal>
-        <div className="rounded-3xl border border-border bg-card px-6 py-10">
+        <div className="rounded-3xl border border-primary/20 bg-gradient-to-br from-card via-card to-primary/5 px-6 py-10 shadow-xl shadow-primary/5">
           <div className="grid grid-cols-2 gap-8 sm:grid-cols-4">
             <Stat value={stats.exerciseCount} suffix="+" label="Exercises in the library" />
             <Stat value={stats.muscleGroupCount} label="Muscle groups tracked" />

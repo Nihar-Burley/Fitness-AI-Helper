@@ -1,0 +1,593 @@
+{
+  "ball-pike": {
+    "quickCue": "Plank on ball → Pike hips up → Roll back to plank",
+    "breathing": "Exhale as you pike the hips up, inhale as you roll back to the plank.",
+    "commonMistakes": [
+      "Bending the knees to shorten the lever.",
+      "Letting the hips sag at the start of each rep.",
+      "Letting the shoulders drift behind the wrists."
+    ],
+    "safetyNotes": [
+      "Master the stability ball knee tuck before attempting the pike."
+    ],
+    "bestFor": "Advanced lower-ab strength and control",
+    "whyUseIt": [
+      "Trains the abs through a large range with the whole body engaged",
+      "Builds shoulder stability in a plank",
+      "A hard progression from knee tucks"
+    ],
+    "programmingContext": "Any day → Core"
+  },
+  "barbell-ab-rollout": {
+    "quickCue": "Kneel → Brace → Roll bar out → Pull back with abs",
+    "breathing": "Inhale as you roll out, exhale as you pull the bar back in.",
+    "commonMistakes": [
+      "Letting the lower back arch as you roll out.",
+      "Rolling out farther than you can control.",
+      "Pulling back with the hips instead of the abs."
+    ],
+    "safetyNotes": [
+      "Only roll out as far as you can keep a braced, neutral spine."
+    ],
+    "bestFor": "Anti-extension core strength",
+    "whyUseIt": [
+      "One of the hardest ab exercises, no ab wheel needed",
+      "Trains the core to resist extension",
+      "Also works the lats"
+    ],
+    "programmingContext": "Any day → Core"
+  },
+  "bench-leg-pull-in": {
+    "quickCue": "Grip bench → Legs out → Knees to chest → Extend",
+    "breathing": "Exhale as you pull your knees in, inhale as you extend your legs.",
+    "commonMistakes": [
+      "Swinging the legs with momentum.",
+      "Arching the lower back as the legs extend.",
+      "Letting the feet drop onto the bench between reps."
+    ],
+    "safetyNotes": [
+      "Keep your lower back pressed to the bench - shorten the leg extension if it starts to arch."
+    ],
+    "bestFor": "Beginner lower-ab work",
+    "whyUseIt": [
+      "Beginner-friendly lower-ab exercise",
+      "The bench grip adds stability",
+      "Easy to do between sets on a bench"
+    ],
+    "programmingContext": "Any day → Core"
+  },
+  "bird-dog-hold": {
+    "quickCue": "All fours → Extend opposite arm and leg → Hold still",
+    "breathing": "Breathe slowly and steadily while holding the position.",
+    "commonMistakes": [
+      "Rotating the hips as the leg lifts.",
+      "Arching the lower back.",
+      "Lifting the leg too high."
+    ],
+    "safetyNotes": [
+      "Keep the movement small and controlled - this is about stability, not range."
+    ],
+    "bestFor": "Core stability and lower back health",
+    "whyUseIt": [
+      "Trains the spine to stay neutral while the limbs move",
+      "Low stress on the lower back",
+      "Great warm-up or rehab exercise"
+    ],
+    "programmingContext": "Any day → Core (warm-up)"
+  },
+  "captains-chair-knee-raise": {
+    "quickCue": "Back to pad → Raise knees to chest → Lower slowly",
+    "breathing": "Exhale as you raise your knees, inhale as you lower them.",
+    "commonMistakes": [
+      "Swinging the legs up with momentum.",
+      "Only lifting the knees to hip height.",
+      "Dropping the legs quickly."
+    ],
+    "safetyNotes": [
+      "Keep your back against the pad throughout."
+    ],
+    "bestFor": "Beginner lower abs",
+    "whyUseIt": [
+      "The back pad provides stability",
+      "Easier than hanging raises",
+      "Builds the hip flexors and lower abs"
+    ],
+    "programmingContext": "Any day → Core"
+  },
+  "captains-chair-leg-raise": {
+    "quickCue": "Back to pad → Straight legs up to hip height → Lower slow",
+    "breathing": "Exhale as you raise your legs, inhale as you lower them.",
+    "commonMistakes": [
+      "Swinging the legs.",
+      "Bending the knees to make it easier.",
+      "Arching the back away from the pad."
+    ],
+    "safetyNotes": [
+      "Keep your back against the pad and control the lowering."
+    ],
+    "bestFor": "Lower abs and hip flexors",
+    "whyUseIt": [
+      "A harder progression from the knee raise",
+      "The back pad keeps the focus on the abs",
+      "Easy to progress toward hanging leg raises"
+    ],
+    "programmingContext": "Any day → Core"
+  },
+  "cocoons": {
+    "quickCue": "Lie stretched out → Tuck knees and crunch together → Extend",
+    "breathing": "Exhale as you tuck and crunch, inhale as you extend.",
+    "commonMistakes": [
+      "Letting the lower back arch as you extend.",
+      "Using momentum to swing up.",
+      "Not fully extending between reps."
+    ],
+    "safetyNotes": [
+      "Keep the lower back pressed into the floor during the extension."
+    ],
+    "bestFor": "Full ab contraction",
+    "whyUseIt": [
+      "Trains the upper and lower abs together",
+      "Needs no equipment - just floor space",
+      "Works well as an ab finisher"
+    ],
+    "programmingContext": "Any day → Core"
+  },
+  "cross-body-crunch": {
+    "quickCue": "Crunch up → Rotate elbow to opposite knee → Lower",
+    "breathing": "Exhale as you crunch and rotate, inhale as you lower.",
+    "commonMistakes": [
+      "Pulling on the neck with the hands.",
+      "Moving the elbow instead of rotating the torso.",
+      "Rushing through the reps."
+    ],
+    "safetyNotes": [
+      "Keep your hands light on your head - don't pull your neck."
+    ],
+    "bestFor": "Oblique strength through rotation",
+    "whyUseIt": [
+      "Trains the obliques through rotation",
+      "Beginner-friendly and easy to learn",
+      "Needs no equipment - just floor space"
+    ],
+    "programmingContext": "Any day → Core"
+  },
+  "crunches": {
+    "quickCue": "Knees bent → Curl shoulders up → Lower slowly",
+    "breathing": "Exhale as you crunch up, inhale as you lower.",
+    "commonMistakes": [
+      "Pulling on the neck with the hands.",
+      "Sitting all the way up instead of curling the spine.",
+      "Rushing through the reps."
+    ],
+    "safetyNotes": [
+      "Keep your chin slightly tucked and your neck relaxed."
+    ],
+    "bestFor": "Basic ab work",
+    "whyUseIt": [
+      "A simple way to isolate the abs",
+      "Needs no equipment - just floor space",
+      "Easy for beginners to learn"
+    ],
+    "programmingContext": "Any day → Core"
+  },
+  "dead-bug": {
+    "quickCue": "Back flat → Lower opposite arm and leg → Return → Switch",
+    "breathing": "Exhale as you extend the limbs, inhale as you return.",
+    "commonMistakes": [
+      "Letting the lower back lift off the floor.",
+      "Moving the limbs too fast.",
+      "Moving the same-side arm and leg together."
+    ],
+    "safetyNotes": [
+      "Only lower your limbs as far as you can keep your back flat on the floor."
+    ],
+    "bestFor": "Core stability and coordination",
+    "whyUseIt": [
+      "Teaches bracing while the arms and legs move",
+      "Easy on the lower back",
+      "A great warm-up before heavy lifts"
+    ],
+    "programmingContext": "Any day → Core (warm-up)"
+  },
+  "dumbbell-side-bend": {
+    "quickCue": "Dumbbell in one hand → Bend sideways → Pull back up",
+    "breathing": "Inhale as you bend sideways, exhale as you come back up.",
+    "commonMistakes": [
+      "Twisting or leaning forward during the bend.",
+      "Holding weights in both hands, which cancels the load.",
+      "Going too heavy and yanking the weight up."
+    ],
+    "safetyNotes": [
+      "Keep the movement slow and within a comfortable range."
+    ],
+    "bestFor": "Oblique strength and side-bending control",
+    "whyUseIt": [
+      "Directly loads the obliques",
+      "Simple and easy to progress",
+      "Trains side-bending strength"
+    ],
+    "programmingContext": "Any day → Core"
+  },
+  "dumbbell-windmill": {
+    "quickCue": "Dumbbell overhead → Eyes on it → Hinge sideways to floor",
+    "breathing": "Inhale as you hinge down, exhale as you return upright.",
+    "commonMistakes": [
+      "Bending the overhead arm.",
+      "Looking away from the dumbbell.",
+      "Rounding the back."
+    ],
+    "safetyNotes": [
+      "Start with a light weight or no weight until your shoulder is stable overhead."
+    ],
+    "bestFor": "Obliques and shoulder stability",
+    "whyUseIt": [
+      "Trains the core and shoulder stability together",
+      "Improves hip mobility through the hinge",
+      "Builds full-body control under load"
+    ],
+    "programmingContext": "Any day → Core"
+  },
+  "flutter-kicks": {
+    "quickCue": "Lie flat → Legs hovering → Small alternating kicks",
+    "breathing": "Breathe steadily in a rhythm with the kicks.",
+    "commonMistakes": [
+      "Letting the lower back arch off the floor.",
+      "Making the kicks too big.",
+      "Holding the breath."
+    ],
+    "safetyNotes": [
+      "Raise the legs higher if your lower back starts to arch."
+    ],
+    "bestFor": "Lower abs and endurance",
+    "whyUseIt": [
+      "Builds lower-ab endurance",
+      "Needs no equipment - just floor space",
+      "Works well as an ab finisher"
+    ],
+    "programmingContext": "Any day → Core (finisher)"
+  },
+  "hanging-knee-raise": {
+    "quickCue": "Hang → Raise knees to chest → Lower slowly",
+    "breathing": "Exhale as you raise your knees, inhale as you lower.",
+    "commonMistakes": [
+      "Swinging the body to lift the knees.",
+      "Only raising the knees to hip height.",
+      "Dropping the legs instead of lowering them."
+    ],
+    "safetyNotes": [
+      "Use straps if your grip gives out before your abs."
+    ],
+    "bestFor": "Lower abs and grip for beginners",
+    "whyUseIt": [
+      "An easier version of the hanging leg raise",
+      "Builds grip strength at the same time",
+      "Easy to progress to straight-leg raises"
+    ],
+    "programmingContext": "Any day → Core",
+    "setupStepCount": 1
+  },
+  "hanging-pike": {
+    "quickCue": "Hang → Straight legs → Toes to bar → Lower",
+    "breathing": "Exhale as you pike up, inhale as you lower.",
+    "commonMistakes": [
+      "Swinging the body to get the toes up.",
+      "Bending the knees to shorten the lever.",
+      "Dropping the legs instead of lowering them."
+    ],
+    "safetyNotes": [
+      "Build up with hanging leg raises first."
+    ],
+    "bestFor": "Advanced abs",
+    "whyUseIt": [
+      "Trains the abs through their full range",
+      "Also works the lats and grip",
+      "A very challenging advanced progression"
+    ],
+    "programmingContext": "Any day → Core (advanced)"
+  },
+  "high-plank": {
+    "quickCue": "Hands under shoulders → Straight line → Brace → Hold",
+    "breathing": "Breathe steadily while holding - don't hold your breath.",
+    "commonMistakes": [
+      "Letting the hips sag.",
+      "Piking the hips up.",
+      "Letting the shoulders sink between the shoulder blades."
+    ],
+    "safetyNotes": [
+      "Stop if you feel it in your lower back rather than your abs."
+    ],
+    "bestFor": "Core and shoulder stability",
+    "whyUseIt": [
+      "Trains full-body tension and bracing",
+      "Builds the start position of every push-up",
+      "Needs no equipment - just floor space"
+    ],
+    "programmingContext": "Any day → Core"
+  },
+  "jackknife-sit-up": {
+    "quickCue": "Lie stretched out → Raise arms and legs to meet → Lower",
+    "breathing": "Exhale as you fold up, inhale as you lower.",
+    "commonMistakes": [
+      "Bending the legs to make it easier.",
+      "Using momentum to swing up.",
+      "Slamming back down to the floor."
+    ],
+    "safetyNotes": [
+      "Lower slowly to protect your lower back."
+    ],
+    "bestFor": "Full ab contraction",
+    "whyUseIt": [
+      "Works the upper and lower abs together",
+      "Needs no equipment - just floor space",
+      "A challenging step up from crunches"
+    ],
+    "programmingContext": "Any day → Core"
+  },
+  "kettlebell-russian-twist": {
+    "quickCue": "Lean back → Feet up → Rotate bell side to side",
+    "breathing": "Exhale on each twist.",
+    "commonMistakes": [
+      "Moving only the arms instead of the torso.",
+      "Rounding the back as you lean back.",
+      "Twisting too fast to control the bell."
+    ],
+    "safetyNotes": [
+      "Keep the feet on the floor if your lower back hurts."
+    ],
+    "bestFor": "Oblique strength through weighted rotation",
+    "whyUseIt": [
+      "Adds load to a rotation exercise",
+      "Trains the obliques and deep core",
+      "Easy to progress with heavier bells"
+    ],
+    "programmingContext": "Any day → Core"
+  },
+  "kettlebell-turkish-get-ups": {
+    "quickCue": "Bell locked out → Eyes on bell → Stand up in stages → Reverse",
+    "breathing": "Breathe steadily at each stage - don't hold your breath the whole rep.",
+    "commonMistakes": [
+      "Taking your eyes off the bell.",
+      "Bending the arm holding the bell.",
+      "Rushing through the stages."
+    ],
+    "safetyNotes": [
+      "Learn it with a shoe balanced on your fist before using a kettlebell.",
+      "Keep the arm locked out overhead the whole time."
+    ],
+    "bestFor": "Full-body stability and shoulder strength",
+    "whyUseIt": [
+      "Trains stability through every position",
+      "Builds shoulder strength and mobility",
+      "Full-body coordination"
+    ],
+    "programmingContext": "Any day → Core (full body)"
+  },
+  "kettlebell-windmills": {
+    "quickCue": "Bell overhead → Eyes up → Hinge sideways → Stand",
+    "breathing": "Inhale as you hinge down, exhale as you stand.",
+    "commonMistakes": [
+      "Bending the arm holding the bell.",
+      "Looking away from the bell.",
+      "Rounding the back instead of hinging."
+    ],
+    "safetyNotes": [
+      "Start light and keep your eyes on the bell."
+    ],
+    "bestFor": "Obliques and shoulder stability",
+    "whyUseIt": [
+      "Trains core and shoulder stability together",
+      "Improves hip mobility through the hinge",
+      "Builds full-body control under load"
+    ],
+    "programmingContext": "Any day → Core"
+  },
+  "l-sit": {
+    "quickCue": "Press down → Lift legs straight out → Hold",
+    "breathing": "Breathe shallowly and steadily while holding.",
+    "commonMistakes": [
+      "Bending the knees to make the hold easier.",
+      "Shrugging the shoulders toward the ears.",
+      "Leaning back instead of pressing tall."
+    ],
+    "safetyNotes": [
+      "Progress from tuck holds first."
+    ],
+    "bestFor": "Advanced core and hip flexor strength",
+    "whyUseIt": [
+      "Very demanding core hold",
+      "Builds shoulder and triceps support strength",
+      "Calisthenics skill"
+    ],
+    "programmingContext": "Any day → Core (calisthenics)"
+  },
+  "lying-leg-raise": {
+    "quickCue": "Lie flat → Straight legs up → Lower slowly",
+    "breathing": "Exhale as you raise, inhale as you lower.",
+    "commonMistakes": [
+      "Arching the lower back.",
+      "Dropping the legs.",
+      "Bending the knees."
+    ],
+    "safetyNotes": [
+      "Put your hands under your hips if your lower back lifts."
+    ],
+    "bestFor": "Lower abs and hip flexors",
+    "whyUseIt": [
+      "A beginner-friendly lower-ab exercise",
+      "Needs no equipment - just floor space",
+      "Easy to progress to hanging raises"
+    ],
+    "programmingContext": "Any day → Core"
+  },
+  "medicine-ball-slam": {
+    "quickCue": "Ball overhead → Slam down hard → Pick up → Repeat",
+    "breathing": "Exhale hard on each slam.",
+    "commonMistakes": [
+      "Using only the arms.",
+      "Rounding the back when picking up the ball.",
+      "Using a bouncing ball."
+    ],
+    "safetyNotes": [
+      "Use a dead-bounce slam ball so it doesn't rebound into your face."
+    ],
+    "bestFor": "Core power and conditioning",
+    "whyUseIt": [
+      "Trains explosive core power",
+      "Doubles as a conditioning exercise",
+      "Easy to learn and hard to do wrong"
+    ],
+    "programmingContext": "Any day → Core (power/conditioning)"
+  },
+  "reverse-crunches": {
+    "quickCue": "Knees bent → Curl hips off floor → Lower slowly",
+    "breathing": "Exhale as you curl the hips up, inhale as you lower.",
+    "commonMistakes": [
+      "Swinging the legs to get the hips up.",
+      "Not lifting the hips off the floor.",
+      "Dropping the legs back down quickly."
+    ],
+    "safetyNotes": [
+      "Move slowly and control the lowering."
+    ],
+    "bestFor": "Lower abs without neck strain",
+    "whyUseIt": [
+      "Targets the lower abs",
+      "No strain on the neck",
+      "Needs no equipment - just floor space"
+    ],
+    "programmingContext": "Any day → Core"
+  },
+  "sit-ups": {
+    "quickCue": "Feet anchored → Sit all the way up → Lower slowly",
+    "breathing": "Exhale as you sit up, inhale as you lower.",
+    "commonMistakes": [
+      "Pulling on the neck with the hands.",
+      "Using momentum to swing up.",
+      "Dropping back down to the floor."
+    ],
+    "safetyNotes": [
+      "Lower with control to protect your lower back."
+    ],
+    "bestFor": "Abs and hip flexors",
+    "whyUseIt": [
+      "Trains the abs through full trunk flexion",
+      "Needs no equipment - just floor space",
+      "Easy to add weight by holding a plate"
+    ],
+    "programmingContext": "Any day → Core"
+  },
+  "stability-ball-knee-tuck": {
+    "quickCue": "Plank with shins on ball → Tuck knees → Extend",
+    "breathing": "Exhale as you tuck, inhale as you extend.",
+    "commonMistakes": [
+      "Letting the hips sag at the start.",
+      "Letting the shoulders drift behind the wrists.",
+      "Rushing the tuck and losing control of the ball."
+    ],
+    "safetyNotes": [
+      "Make sure the ball is properly inflated."
+    ],
+    "bestFor": "Abs and shoulder stability",
+    "whyUseIt": [
+      "Trains the core and shoulders together",
+      "An easier step before the ball pike",
+      "The unstable ball adds a balance challenge"
+    ],
+    "programmingContext": "Any day → Core"
+  },
+  "toes-to-bar": {
+    "quickCue": "Hang → Lats engaged → Toes to bar → Lower",
+    "breathing": "Exhale as you lift your toes, inhale as you lower.",
+    "commonMistakes": [
+      "Swinging wildly to get the toes up.",
+      "Bending the knees too much.",
+      "Losing your grip as you fatigue."
+    ],
+    "safetyNotes": [
+      "Control the swing so you don't lose your grip."
+    ],
+    "bestFor": "Advanced abs",
+    "whyUseIt": [
+      "Trains the abs through their full range",
+      "Builds grip and lat strength too",
+      "A staple in functional fitness programs"
+    ],
+    "programmingContext": "Any day → Core (advanced)"
+  },
+  "trx-plank": {
+    "quickCue": "Feet in straps → Forearm plank → Hold still",
+    "breathing": "Breathe steadily while holding.",
+    "commonMistakes": [
+      "Letting the hips sag toward the floor.",
+      "Letting the straps swing side to side.",
+      "Holding the breath during the plank."
+    ],
+    "safetyNotes": [
+      "Set the straps low enough that your feet are just off the ground."
+    ],
+    "bestFor": "Advanced plank",
+    "whyUseIt": [
+      "The unstable straps make the plank much harder",
+      "Builds deep core strength",
+      "Portable - works anywhere you can anchor straps"
+    ],
+    "programmingContext": "Any day → Core"
+  },
+  "trx-side-plank": {
+    "quickCue": "Feet stacked in straps → Side plank → Hold",
+    "breathing": "Breathe steadily while holding.",
+    "commonMistakes": [
+      "Letting the hips drop toward the floor.",
+      "Rotating the torso forward.",
+      "Shrugging the supporting shoulder."
+    ],
+    "safetyNotes": [
+      "Master a regular side plank first."
+    ],
+    "bestFor": "Oblique strength and stability",
+    "whyUseIt": [
+      "The unstable straps challenge the obliques",
+      "Builds shoulder stability in the support arm",
+      "Portable - works anywhere you can anchor straps"
+    ],
+    "programmingContext": "Any day → Core"
+  },
+  "v-sit": {
+    "quickCue": "Balance on hips → Legs and torso in V → Hold",
+    "breathing": "Breathe steadily while holding.",
+    "commonMistakes": [
+      "Rounding the back.",
+      "Bending the knees.",
+      "Holding the breath."
+    ],
+    "safetyNotes": [
+      "Bend the knees to make it easier."
+    ],
+    "bestFor": "Abs and hip flexors",
+    "whyUseIt": [
+      "Builds isometric ab strength",
+      "Needs no equipment - just floor space",
+      "Adds a balance challenge to core work"
+    ],
+    "programmingContext": "Any day → Core"
+  },
+  "weighted-wall-crunch": {
+    "quickCue": "Feet on wall → Dumbbell on chest → Crunch up",
+    "breathing": "Exhale as you crunch, inhale as you lower.",
+    "commonMistakes": [
+      "Pulling on the neck to crunch up.",
+      "Using momentum to swing up.",
+      "Using a weight too heavy to control."
+    ],
+    "safetyNotes": [
+      "Keep the dumbbell held firmly against your chest."
+    ],
+    "bestFor": "Weighted abs",
+    "whyUseIt": [
+      "Adds load to a basic crunch",
+      "Feet on the wall give a stable base",
+      "Easy to progress with heavier dumbbells"
+    ],
+    "programmingContext": "Any day → Core"
+  }
+}

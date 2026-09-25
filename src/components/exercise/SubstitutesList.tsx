@@ -69,7 +69,7 @@ export function SubstitutesList({
         {candidates.map((candidate) => (
           <li
             key={candidate.id}
-            className="flex items-center justify-between gap-3 rounded-lg border border-border p-3 transition-colors hover:bg-accent/40"
+            className="card-interactive flex items-center justify-between gap-3 rounded-lg border border-border bg-card p-3"
           >
             <Link href={`/exercises/${candidate.slug}`} className="min-w-0 flex-1">
               <p className="truncate font-medium text-foreground hover:text-primary">{candidate.name}</p>

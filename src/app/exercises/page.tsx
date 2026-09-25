@@ -1,4 +1,5 @@
 import { Suspense } from "react";
+import type { Metadata } from "next";
 import Link from "next/link";
 import { Search as SearchIcon } from "lucide-react";
 import { auth } from "@/lib/auth";
@@ -24,6 +25,7 @@ function toSearchParams(sp: Record<string, string | string[] | undefined>): URLS
 async function CatalogResults({ searchParams }: { searchParams: Record<string, string | string[] | undefined> }) {
   const parsed = toSearchParams(searchParams);
   const filters = parseExerciseFilters(parsed);
+  const view = parsed.get("view") === "list" ? "list" : "grid";
 
   let ownedEquipment: Equipment[] | undefined;
   let isAuthenticated = false;
@@ -41,9 +43,7 @@ async function CatalogResults({ searchParams }: { searchParams: Record<string, s
   const totalPages = Math.max(1, Math.ceil(total / pageSize));
 
   return (
-    <>
-      <ExerciseCatalogControls resultCount={total} showEquipmentOwnedToggle={isAuthenticated} />
-
+    <ExerciseCatalogControls resultCount={total} showEquipmentOwnedToggle={isAuthenticated}>
       {items.length === 0 ? (
         <EmptyState
           icon={SearchIcon}
@@ -52,14 +52,20 @@ async function CatalogResults({ searchParams }: { searchParams: Record<string, s
         />
       ) : (
         <>
-          <div className="grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-4">
+          <div
+            className={
+              view === "list"
+                ? "flex flex-col gap-2.5"
+                : "grid grid-cols-2 gap-3 sm:grid-cols-3 lg:[grid-template-columns:repeat(var(--exercise-cols,3),minmax(0,1fr))]"
+            }
+          >
             {items.map((exercise, i) => (
               <div
                 key={exercise.id}
                 className="animate-in fade-in-0 zoom-in-95 fill-mode-backwards"
                 style={{ animationDelay: `${Math.min(i, 12) * 30}ms`, animationDuration: "260ms" }}
               >
-                <ExerciseCard exercise={exercise} />
+                <ExerciseCard exercise={exercise} view={view} />
               </div>
             ))}
           </div>
@@ -79,9 +85,14 @@ async function CatalogResults({ searchParams }: { searchParams: Record<string, s
           )}
         </>
       )}
-    </>
+    </ExerciseCatalogControls>
   );
 }
+
+export const metadata: Metadata = {
+  title: "Exercise Library",
+  description: "Browse the full exercise catalog by muscle group, equipment, and difficulty.",
+};
 
 export default async function ExercisesPage({
   searchParams,
@@ -92,10 +103,6 @@ export default async function ExercisesPage({
 
   return (
     <div>
-      <h1 className="mb-1 text-2xl font-bold tracking-tight text-foreground sm:text-3xl">Exercises</h1>
-      <p className="mb-5 text-sm text-muted-foreground">
-        Search by name, muscle, or equipment - no need to know exact exercise names.
-      </p>
       <Suspense fallback={<div className="h-64 animate-pulse rounded-xl bg-muted" />}>
         <CatalogResults searchParams={resolvedParams} />
       </Suspense>

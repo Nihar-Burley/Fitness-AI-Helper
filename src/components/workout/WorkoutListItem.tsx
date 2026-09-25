@@ -74,7 +74,7 @@ export function WorkoutListItem({ workout }: { workout: WorkoutListData }) {
   };
 
   return (
-    <Card className="p-4 transition-shadow hover:shadow-md">
+    <Card className="card-interactive p-4">
       <div className="flex items-start justify-between gap-3">
         <div>
           <Link href={`/workouts/${workout.id}`} className="font-semibold text-foreground hover:text-primary">

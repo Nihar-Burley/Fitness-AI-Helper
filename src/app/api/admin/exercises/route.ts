@@ -36,11 +36,21 @@ export async function POST(request: Request) {
       return NextResponse.json({ error: "Invalid input", issues: parsed.error.flatten().fieldErrors }, { status: 400 });
     }
 
+    const { muscleIllustrationUrl, ...exerciseData } = parsed.data;
+
     let slug = slugify(parsed.data.name);
     const existing = await prisma.exercise.findUnique({ where: { slug } });
     if (existing) slug = `${slug}-${Date.now().toString(36)}`;
 
-    const exercise = await prisma.exercise.create({ data: { ...parsed.data, slug } });
+    const exercise = await prisma.exercise.create({
+      data: {
+        ...exerciseData,
+        slug,
+        ...(muscleIllustrationUrl && {
+          media: { create: { kind: "MUSCLE_ILLUSTRATION", view: "FRONT", url: muscleIllustrationUrl, orderIndex: 0 } },
+        }),
+      },
+    });
     return NextResponse.json({ exercise }, { status: 201 });
   } catch (error) {
     return handleApiError(error);

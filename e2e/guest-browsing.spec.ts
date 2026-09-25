@@ -3,7 +3,9 @@ import { test, expect } from "@playwright/test";
 test.describe("Guest exercise discovery", () => {
   test("guest can search exercises and open an exercise detail page without signing in", async ({ page }) => {
     await page.goto("/exercises");
-    await expect(page.getByRole("heading", { name: "Exercises" })).toBeVisible();
+    // The catalog page has no page-level heading (a nav "Exercises" link is not the page content) -
+    // the results-count paragraph confirms the catalog actually loaded with real data instead.
+    await expect(page.getByText(/\d+ exercises/)).toBeVisible();
 
     const search = page.getByRole("searchbox", { name: "Search exercises" });
     await search.fill("bench press");
@@ -14,7 +16,10 @@ test.describe("Guest exercise discovery", () => {
 
     await expect(page).toHaveURL(/\/exercises\/barbell-bench-press/);
     await expect(page.getByRole("heading", { name: "Barbell Bench Press" })).toBeVisible();
-    await expect(page.getByText("Quick cue")).toBeVisible();
+    await expect(page.getByText(/Retract.*Lower to chest.*Drive up/)).toBeVisible();
+
+    // "Setup" lives under the "How To" tab, not shown by default (Overview is the default tab).
+    await page.getByRole("tab", { name: "How To" }).click();
     await expect(page.getByRole("heading", { name: "Setup" })).toBeVisible();
   });
 

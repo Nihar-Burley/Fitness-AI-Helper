@@ -6,6 +6,7 @@ const LINKS = [
   { href: "/workouts/templates", label: "Workout Templates" },
   { href: "/login", label: "Sign in" },
   { href: "/register", label: "Create account" },
+  { href: "/about", label: "About & Credits" },
 ];
 
 export function LandingFooter() {

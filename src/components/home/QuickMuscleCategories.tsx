@@ -15,7 +15,7 @@ export function QuickMuscleCategories() {
           <Link
             key={category.label}
             href={`/exercises?${sp.toString()}`}
-            className="group flex flex-col items-center gap-2 rounded-xl border border-border bg-card py-4 text-center text-sm font-medium text-foreground transition-all hover:-translate-y-0.5 hover:border-primary/30 hover:shadow-md"
+            className="card-interactive group flex flex-col items-center gap-2 rounded-xl border border-border bg-card py-4 text-center text-sm font-medium text-foreground"
           >
             <span
               className="flex size-9 items-center justify-center rounded-full transition-transform group-hover:scale-110"

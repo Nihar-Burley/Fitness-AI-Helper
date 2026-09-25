@@ -1,0 +1,612 @@
+{
+  "barbell-overhead-extension": {
+    "quickCue": "Bar overhead → Lower behind head → Extend up",
+    "breathing": "Inhale as the bar lowers behind your head, exhale as you extend.",
+    "commonMistakes": [
+      "Letting the elbows flare wide.",
+      "Arching the lower back to push the weight up.",
+      "Moving the upper arms instead of just the forearms."
+    ],
+    "safetyNotes": [
+      "Start light - the stretched overhead position loads the elbows heavily."
+    ],
+    "bestFor": "Triceps long head development",
+    "whyUseIt": [
+      "The overhead position stretches the long head of the triceps",
+      "Easy to load progressively",
+      "Complements pushdowns"
+    ],
+    "programmingContext": "Push Day → Triceps"
+  },
+  "barbell-preacher-curl": {
+    "quickCue": "Arms on pad → Curl up → Lower to near-straight",
+    "breathing": "Exhale as you curl, inhale as you lower.",
+    "commonMistakes": [
+      "Lifting the elbows off the pad.",
+      "Dropping the bar fast at the bottom.",
+      "Leaning back to swing the bar."
+    ],
+    "safetyNotes": [
+      "Control the bottom of each rep - bouncing out of the stretched position can strain the biceps tendon."
+    ],
+    "bestFor": "Strict biceps isolation",
+    "whyUseIt": [
+      "The pad removes swinging and momentum",
+      "Emphasizes the lower part of the biceps",
+      "Easy to progress in small increments"
+    ],
+    "programmingContext": "Pull Day → Biceps"
+  },
+  "cable-tricep-kickback": {
+    "quickCue": "Hinge → Upper arm fixed → Extend back → Squeeze",
+    "breathing": "Exhale as you extend, inhale as you return.",
+    "commonMistakes": [
+      "Swinging the upper arm.",
+      "Not fully extending the elbow.",
+      "Standing too upright."
+    ],
+    "safetyNotes": [
+      "Use a light weight and keep your back flat in the hinge."
+    ],
+    "bestFor": "Triceps lockout isolation",
+    "whyUseIt": [
+      "Cables keep tension all the way to full extension",
+      "Isolates the triceps",
+      "Easy on the elbows"
+    ],
+    "programmingContext": "Push Day → Triceps (isolation)"
+  },
+  "cable-wrist-curl": {
+    "quickCue": "Forearms on bench → Wrists over edge → Curl up",
+    "breathing": "Exhale as you curl up, inhale as you lower.",
+    "commonMistakes": [
+      "Lifting the forearms off the bench.",
+      "Moving through only a small range at the wrist.",
+      "Going too heavy and turning it into a biceps curl."
+    ],
+    "safetyNotes": [
+      "Keep the weight light and the range comfortable for your wrists."
+    ],
+    "bestFor": "Forearm flexor strength",
+    "whyUseIt": [
+      "Cables keep tension through the whole range",
+      "Builds grip strength and forearm size",
+      "Quick to set up at any cable station"
+    ],
+    "programmingContext": "Pull Day → Forearms (accessory)"
+  },
+  "cheat-curl": {
+    "quickCue": "Slight hip drive up → Lower slowly (3-4s)",
+    "breathing": "Exhale on the curl up, inhale through the slow lowering.",
+    "commonMistakes": [
+      "Using so much swing that the biceps barely work.",
+      "Dropping the weight on the way down.",
+      "Rounding the lower back."
+    ],
+    "safetyNotes": [
+      "Keep the hip drive small and your back neutral.",
+      "Reserve this for experienced lifters - it uses weights beyond your strict curl."
+    ],
+    "bestFor": "Overloading the lowering phase of the curl",
+    "whyUseIt": [
+      "Lets you handle heavier weights than a strict curl",
+      "Emphasizes the eccentric",
+      "Useful for breaking plateaus"
+    ],
+    "programmingContext": "Pull Day → Biceps (intensity technique)"
+  },
+  "close-grip-barbell-curl": {
+    "quickCue": "Narrow grip → Elbows pinned → Curl → Lower",
+    "breathing": "Exhale as you curl, inhale as you lower.",
+    "commonMistakes": [
+      "Letting the elbows drift forward.",
+      "Swinging the body to start the rep.",
+      "Stopping short of full extension at the bottom."
+    ],
+    "safetyNotes": [
+      "Keep the wrists straight to avoid wrist strain."
+    ],
+    "bestFor": "Outer (long head) biceps",
+    "whyUseIt": [
+      "A narrow grip emphasizes the long head",
+      "Easy to load heavily",
+      "Variety from the standard curl"
+    ],
+    "programmingContext": "Pull Day → Biceps"
+  },
+  "close-grip-db-bench-press": {
+    "quickCue": "Dumbbells together → Elbows tucked → Press",
+    "breathing": "Inhale as you lower, exhale as you press.",
+    "commonMistakes": [
+      "Letting the dumbbells separate.",
+      "Flaring the elbows.",
+      "Bouncing at the bottom."
+    ],
+    "safetyNotes": [
+      "Keep the dumbbells in contact and under control throughout."
+    ],
+    "bestFor": "Triceps and inner chest",
+    "whyUseIt": [
+      "Heavily loads the triceps",
+      "Dumbbells are easier on the wrists",
+      "Squeezing them together adds inner chest work"
+    ],
+    "programmingContext": "Push Day → Triceps (compound)"
+  },
+  "close-grip-ez-bar-bench-press": {
+    "quickCue": "Inner grip → Elbows tucked → Press to lockout",
+    "breathing": "Inhale as the bar lowers, exhale as you press.",
+    "commonMistakes": [
+      "Gripping so narrow that the wrists bend.",
+      "Flaring the elbows out to the sides.",
+      "Bouncing the bar off the chest."
+    ],
+    "safetyNotes": [
+      "Use a spotter when pressing near failure."
+    ],
+    "bestFor": "Triceps strength with less wrist strain",
+    "whyUseIt": [
+      "The angled grip is easier on the wrists",
+      "Heavy triceps loading",
+      "Carries over to bench lockout"
+    ],
+    "programmingContext": "Push Day → Triceps (compound)"
+  },
+  "close-grip-incline-bench": {
+    "quickCue": "Incline → Shoulder-width grip → Lower to upper chest",
+    "breathing": "Inhale as you lower, exhale as you press.",
+    "commonMistakes": [
+      "Flaring the elbows out to the sides.",
+      "Setting the incline so steep it becomes a shoulder press.",
+      "Bouncing the bar off the chest."
+    ],
+    "safetyNotes": [
+      "Use a spotter or safety bars near failure."
+    ],
+    "bestFor": "Triceps and upper chest",
+    "whyUseIt": [
+      "Combines triceps and upper chest work",
+      "Heavy compound triceps loading",
+      "Useful bench press accessory"
+    ],
+    "programmingContext": "Push Day → Triceps (compound)"
+  },
+  "db-reverse-curl": {
+    "quickCue": "Overhand grip → Curl up → Lower slow",
+    "breathing": "Exhale as you curl, inhale as you lower.",
+    "commonMistakes": [
+      "Letting the wrists bend back under the weight.",
+      "Swinging the dumbbells up with the hips.",
+      "Using the same weight as a regular curl."
+    ],
+    "safetyNotes": [
+      "Use lighter weights than a normal curl - the overhand grip is weaker."
+    ],
+    "bestFor": "Forearms and brachialis",
+    "whyUseIt": [
+      "Builds the brachialis and forearm extensors",
+      "Improves grip balance",
+      "Adds arm thickness"
+    ],
+    "programmingContext": "Pull Day → Forearms (accessory)"
+  },
+  "db-skull-crusher": {
+    "quickCue": "Arms vertical → Lower beside head → Extend",
+    "breathing": "Inhale as you lower, exhale as you extend.",
+    "commonMistakes": [
+      "Letting the elbows flare.",
+      "Moving the upper arms.",
+      "Lowering too fast."
+    ],
+    "safetyNotes": [
+      "Lower the dumbbells beside your head, not toward your face."
+    ],
+    "bestFor": "Triceps isolation",
+    "whyUseIt": [
+      "Dumbbells allow a natural wrist position",
+      "Isolates the triceps",
+      "Easy on the elbows"
+    ],
+    "programmingContext": "Push Day → Triceps"
+  },
+  "double-kettlebell-bicep-curl": {
+    "quickCue": "Bells at sides → Curl both → Lower slow",
+    "breathing": "Exhale as you curl, inhale as you lower.",
+    "commonMistakes": [
+      "Swinging the bells up with the hips.",
+      "Letting the elbows drift forward.",
+      "Letting the bells flop against the forearms."
+    ],
+    "safetyNotes": [
+      "Control the bells so they don't swing into your body."
+    ],
+    "bestFor": "Biceps and grip",
+    "whyUseIt": [
+      "The offset handle challenges grip",
+      "Trains both arms at once",
+      "Easy to add to kettlebell sessions"
+    ],
+    "programmingContext": "Pull Day → Biceps"
+  },
+  "drag-curl": {
+    "quickCue": "Elbows back → Drag bar up torso → Lower",
+    "breathing": "Exhale as you drag the bar up, inhale as you lower it.",
+    "commonMistakes": [
+      "Letting the elbows move forward.",
+      "Swinging the torso to start the rep.",
+      "Letting the bar drift away from the body."
+    ],
+    "safetyNotes": [
+      "Use a lighter weight than a standard curl."
+    ],
+    "bestFor": "Biceps long head",
+    "whyUseIt": [
+      "Reduces front delt involvement",
+      "Emphasizes the long head",
+      "A different stimulus from standard curls"
+    ],
+    "programmingContext": "Pull Day → Biceps"
+  },
+  "ez-bar-overhead-extension": {
+    "quickCue": "Bar overhead → Lower behind head → Extend",
+    "breathing": "Inhale as you lower, exhale as you extend.",
+    "commonMistakes": [
+      "Flaring the elbows.",
+      "Arching the lower back.",
+      "Moving the upper arms."
+    ],
+    "safetyNotes": [
+      "Start light - the stretched position loads the elbow."
+    ],
+    "bestFor": "Triceps long head",
+    "whyUseIt": [
+      "The EZ-bar is easier on the wrists",
+      "Stretches the long head of the triceps",
+      "Easy to load in small increments"
+    ],
+    "programmingContext": "Push Day → Triceps"
+  },
+  "ez-bar-reverse-curl": {
+    "quickCue": "Overhand on EZ-bar → Curl up → Lower slow",
+    "breathing": "Exhale as you curl, inhale as you lower.",
+    "commonMistakes": [
+      "Bending the wrists back under the load.",
+      "Swinging the body to move the bar.",
+      "Using too much weight for the overhand grip."
+    ],
+    "safetyNotes": [
+      "The angled grip reduces wrist strain, but keep the load moderate."
+    ],
+    "bestFor": "Forearms and brachialis",
+    "whyUseIt": [
+      "Builds the brachialis and forearms",
+      "More wrist-friendly than a straight bar",
+      "Improves grip and balances forearm strength"
+    ],
+    "programmingContext": "Pull Day → Forearms (accessory)"
+  },
+  "ez-bar-spider-curl": {
+    "quickCue": "Chest on incline → Arms hang → Curl → Squeeze",
+    "breathing": "Exhale as you curl, inhale as you lower.",
+    "commonMistakes": [
+      "Lifting the chest off the bench.",
+      "Swinging the bar up with momentum.",
+      "Stopping short of the top squeeze."
+    ],
+    "safetyNotes": [
+      "Set up with the bar within reach so you don't strain picking it up."
+    ],
+    "bestFor": "Biceps peak contraction",
+    "whyUseIt": [
+      "Removes all momentum",
+      "Emphasizes the fully contracted position",
+      "Strict biceps isolation"
+    ],
+    "programmingContext": "Pull Day → Biceps"
+  },
+  "incline-hammer-curl": {
+    "quickCue": "Lie back on incline → Neutral grip → Curl up",
+    "breathing": "Exhale as you curl, inhale as you lower.",
+    "commonMistakes": [
+      "Lifting the shoulders off the bench.",
+      "Swinging the dumbbells forward.",
+      "Only curling halfway up."
+    ],
+    "safetyNotes": [
+      "Use moderate weights - the stretched start position is demanding."
+    ],
+    "bestFor": "Brachialis and long head biceps",
+    "whyUseIt": [
+      "The incline adds stretch",
+      "The neutral grip builds the brachialis",
+      "Adds arm thickness"
+    ],
+    "programmingContext": "Pull Day → Biceps"
+  },
+  "kettlebell-close-grip-floor-press": {
+    "quickCue": "Bell by the horns → Elbows tucked → Press up",
+    "breathing": "Inhale as you lower, exhale as you press.",
+    "commonMistakes": [
+      "Letting the elbows flare.",
+      "Bouncing the elbows off the floor.",
+      "Losing grip on the horns."
+    ],
+    "safetyNotes": [
+      "Keep a firm grip so the bell can't tip toward your face."
+    ],
+    "bestFor": "Triceps strength",
+    "whyUseIt": [
+      "Heavily loads the triceps",
+      "The floor limits range, sparing the shoulders",
+      "Needs no bench - just a kettlebell and floor space"
+    ],
+    "programmingContext": "Push Day → Triceps"
+  },
+  "kettlebell-farmers-walk": {
+    "quickCue": "Pick up → Stand tall → Walk short steps",
+    "breathing": "Breathe steadily through a braced core - don't hold your breath the whole walk.",
+    "commonMistakes": [
+      "Leaning or slouching.",
+      "Taking long, sloppy strides.",
+      "Rounding the back when picking up the bells."
+    ],
+    "safetyNotes": [
+      "Pick up and put down the kettlebells with a flat back, like a deadlift."
+    ],
+    "bestFor": "Grip strength and full-body stability",
+    "whyUseIt": [
+      "Builds grip and forearms",
+      "Trains the traps and core",
+      "Carries directly over to everyday lifting"
+    ],
+    "programmingContext": "Any day → Carries (finisher)",
+    "setupStepCount": 3
+  },
+  "kettlebell-hammer-curl": {
+    "quickCue": "Neutral grip → Elbow tucked → Curl → Lower",
+    "breathing": "Exhale as you curl, inhale as you lower.",
+    "commonMistakes": [
+      "Letting the elbow drift forward.",
+      "Swinging the bell up with the hips.",
+      "Rushing the lowering phase."
+    ],
+    "safetyNotes": [
+      "Control the bell so it doesn't swing."
+    ],
+    "bestFor": "Brachialis and forearms",
+    "whyUseIt": [
+      "The neutral grip builds the brachialis",
+      "The offset load works the grip",
+      "Adds arm thickness"
+    ],
+    "programmingContext": "Pull Day → Biceps"
+  },
+  "kettlebell-overhead-tricep-extension": {
+    "quickCue": "Bell overhead → Lower behind head → Extend",
+    "breathing": "Inhale as you lower, exhale as you extend.",
+    "commonMistakes": [
+      "Flaring the elbows.",
+      "Arching the lower back.",
+      "Rushing the stretch."
+    ],
+    "safetyNotes": [
+      "Grip the horns firmly so the bell stays secure behind your head."
+    ],
+    "bestFor": "Triceps long head",
+    "whyUseIt": [
+      "Stretches the long head of the triceps",
+      "The kettlebell horns are easy to hold overhead",
+      "Simple to set up with one bell"
+    ],
+    "programmingContext": "Push Day → Triceps"
+  },
+  "kettlebell-skull-crusher": {
+    "quickCue": "Bell over forehead → Bend elbows → Extend",
+    "breathing": "Inhale as you lower, exhale as you extend.",
+    "commonMistakes": [
+      "Flaring the elbows.",
+      "Moving the upper arms.",
+      "Losing the grip on the horns."
+    ],
+    "safetyNotes": [
+      "Lower slowly and keep a firm grip - the bell passes near your face."
+    ],
+    "bestFor": "Triceps isolation",
+    "whyUseIt": [
+      "Isolates the triceps",
+      "The kettlebell is a comfortable handle",
+      "Good kettlebell-only option"
+    ],
+    "programmingContext": "Push Day → Triceps"
+  },
+  "lying-tricep-extension": {
+    "quickCue": "Arms vertical → Lower toward head → Extend",
+    "breathing": "Inhale as you lower, exhale as you extend.",
+    "commonMistakes": [
+      "Flaring the elbows out wide.",
+      "Moving the upper arms instead of just the forearms.",
+      "Going too heavy and losing control near the head."
+    ],
+    "safetyNotes": [
+      "Lower under control toward the sides of the head, never toward the face."
+    ],
+    "bestFor": "Triceps isolation",
+    "whyUseIt": [
+      "A classic triceps mass builder",
+      "Dumbbells allow a natural wrist angle",
+      "Easy to adjust the load for each arm"
+    ],
+    "programmingContext": "Push Day → Triceps"
+  },
+  "machine-bicep-curl": {
+    "quickCue": "Arms on pad → Curl handles → Lower slow",
+    "breathing": "Exhale as you curl, inhale as you lower.",
+    "commonMistakes": [
+      "Lifting the hips off the seat to finish reps.",
+      "Only curling through partial range.",
+      "Letting the weight drop on the way down."
+    ],
+    "safetyNotes": [
+      "Align your elbows with the machine's pivot point."
+    ],
+    "bestFor": "Beginner-friendly biceps isolation",
+    "whyUseIt": [
+      "The guided path is easy for beginners to learn",
+      "The machine keeps tension on the biceps throughout",
+      "Safe to push close to failure"
+    ],
+    "programmingContext": "Pull Day → Biceps"
+  },
+  "machine-preacher-curl": {
+    "quickCue": "Arms on pad → Curl → Squeeze → Control down",
+    "breathing": "Exhale as you curl, inhale as you lower.",
+    "commonMistakes": [
+      "Lifting the elbows off the pad.",
+      "Locking out hard at the bottom.",
+      "Rushing through the reps."
+    ],
+    "safetyNotes": [
+      "Don't bounce out of the bottom position."
+    ],
+    "bestFor": "Strict biceps isolation",
+    "whyUseIt": [
+      "The pad removes all momentum",
+      "Emphasizes the lower part of the biceps",
+      "Safe to take close to failure"
+    ],
+    "programmingContext": "Pull Day → Biceps"
+  },
+  "one-arm-kettlebell-bicep-curl": {
+    "quickCue": "Bell at side → Curl → Lower slow",
+    "breathing": "Exhale as you curl, inhale as you lower.",
+    "commonMistakes": [
+      "Leaning away from the bell.",
+      "Swinging the bell up with the hips.",
+      "Letting the elbow drift forward."
+    ],
+    "safetyNotes": [
+      "Keep the torso upright and still."
+    ],
+    "bestFor": "Unilateral biceps work",
+    "whyUseIt": [
+      "Trains one arm at a time",
+      "The offset handle challenges the grip",
+      "Exposes and fixes left-right imbalances"
+    ],
+    "programmingContext": "Pull Day → Biceps"
+  },
+  "one-arm-kettlebell-tricep-kickback": {
+    "quickCue": "Hinge → Upper arm fixed → Extend back",
+    "breathing": "Exhale as you extend, inhale as you return.",
+    "commonMistakes": [
+      "Swinging the upper arm.",
+      "Partial extension.",
+      "Rounding the back."
+    ],
+    "safetyNotes": [
+      "Support yourself on a bench if you need to keep your back flat."
+    ],
+    "bestFor": "Triceps lockout",
+    "whyUseIt": [
+      "Isolates the triceps at full extension",
+      "Trains one arm at a time to fix imbalances",
+      "Easy on the elbows with light loads"
+    ],
+    "programmingContext": "Push Day → Triceps (isolation)"
+  },
+  "ring-dead-hang": {
+    "quickCue": "Grip rings → Hang with shoulders active → Hold",
+    "breathing": "Breathe slowly and steadily throughout the hang.",
+    "commonMistakes": [
+      "Letting the shoulders fully relax into the ears.",
+      "Swinging on the rings.",
+      "Dropping off without control at the end."
+    ],
+    "safetyNotes": [
+      "Step down onto a box rather than dropping at the end of the set."
+    ],
+    "bestFor": "Grip endurance and shoulder health",
+    "whyUseIt": [
+      "The rotating rings make grip harder",
+      "Decompresses the spine",
+      "Builds grip for pulling lifts"
+    ],
+    "programmingContext": "Pull Day → Forearms (grip)"
+  },
+  "seated-dumbbell-tricep-extension": {
+    "quickCue": "Sit tall → Dumbbell overhead → Lower behind → Extend",
+    "breathing": "Inhale as you lower, exhale as you extend.",
+    "commonMistakes": [
+      "Flaring the elbows out wide.",
+      "Arching the lower back away from the pad.",
+      "Moving the upper arms instead of just the forearms."
+    ],
+    "safetyNotes": [
+      "Use a bench with a back support to protect your lower back."
+    ],
+    "bestFor": "Triceps long head",
+    "whyUseIt": [
+      "Gives a deep overhead stretch on the long head",
+      "Sitting removes momentum from the lift",
+      "Needs only one dumbbell and a bench"
+    ],
+    "programmingContext": "Push Day → Triceps"
+  },
+  "trx-bicep-curl": {
+    "quickCue": "Lean back → Palms up → Curl body toward hands",
+    "breathing": "Exhale as you curl yourself up, inhale as you lower back.",
+    "commonMistakes": [
+      "Letting the hips sag.",
+      "Letting the elbows drop as you curl.",
+      "Moving too fast and losing tension."
+    ],
+    "safetyNotes": [
+      "Check the anchor is secure before leaning back."
+    ],
+    "bestFor": "Bodyweight biceps training",
+    "whyUseIt": [
+      "Adjust difficulty with your body angle",
+      "Needs no weights - just the straps",
+      "Also trains the core to hold a plank"
+    ],
+    "programmingContext": "Pull Day → Biceps"
+  },
+  "trx-tricep-extension": {
+    "quickCue": "Lean forward → Elbows high → Bend → Extend",
+    "breathing": "Inhale as you lower, exhale as you extend.",
+    "commonMistakes": [
+      "Dropping the elbows as you lower.",
+      "Letting the hips sag.",
+      "Starting at too steep an angle."
+    ],
+    "safetyNotes": [
+      "Start with a more upright body angle."
+    ],
+    "bestFor": "Bodyweight triceps isolation",
+    "whyUseIt": [
+      "Trains the triceps with bodyweight only",
+      "Scale difficulty by changing your body angle",
+      "Portable - works anywhere you can anchor straps"
+    ],
+    "programmingContext": "Push Day → Triceps"
+  },
+  "wrist-roller": {
+    "quickCue": "Arms out → Roll weight up → Roll back down slowly",
+    "breathing": "Breathe steadily throughout.",
+    "commonMistakes": [
+      "Letting the arms drop.",
+      "Using the shoulders to cheat.",
+      "Letting the weight drop on the way down."
+    ],
+    "safetyNotes": [
+      "Use a light weight - the forearms fatigue very quickly."
+    ],
+    "bestFor": "Forearm size and grip endurance",
+    "whyUseIt": [
+      "Trains both flexors and extensors",
+      "Great forearm pump",
+      "Builds grip endurance"
+    ],
+    "programmingContext": "Pull Day → Forearms (finisher)"
+  }
+}

@@ -1,5 +1,5 @@
 import { describe, it, expect } from "vitest";
-import { buildExerciseWhere, parseExerciseFilters } from "./search";
+import { buildExerciseWhere, parseExerciseFilters, rankByRelevance } from "./search";
 
 function whereToString(where: unknown) {
   return JSON.stringify(where);
@@ -62,5 +62,35 @@ describe("buildExerciseWhere", () => {
     expect(notOwnedList).toContain("BARBELL");
     expect(notOwnedList).not.toContain("DUMBBELL");
     expect(notOwnedList).not.toContain("BODYWEIGHT");
+  });
+});
+
+describe("relevance ranking", () => {
+  it("is on for a text search without an explicit sort, off otherwise", () => {
+    expect(parseExerciseFilters(new URLSearchParams("q=swing")).relevance).toBe(true);
+    expect(parseExerciseFilters(new URLSearchParams("q=swing&sort=name-asc")).relevance).toBe(false);
+    expect(parseExerciseFilters(new URLSearchParams("muscle=GLUTES")).relevance).toBe(false);
+  });
+
+  it("puts the exact name first, then prefix matches, then word matches", () => {
+    const names = [
+      "Double Kettlebell Swing Snatch",
+      "One Arm Kettlebell Swing",
+      "Kettlebell Swing Clean",
+      "Goblet Squat",
+      "Kettlebell Swing",
+    ].map((name) => ({ name }));
+    expect(rankByRelevance(names, "kettlebell swing").map((n) => n.name)).toEqual([
+      "Kettlebell Swing",
+      "Kettlebell Swing Clean",
+      "One Arm Kettlebell Swing",
+      "Double Kettlebell Swing Snatch",
+      "Goblet Squat",
+    ]);
+  });
+
+  it("ignores case and punctuation when matching", () => {
+    const names = [{ name: "Push-Up" }, { name: "Archer Push Ups" }];
+    expect(rankByRelevance(names, "push up")[0].name).toBe("Push-Up");
   });
 });

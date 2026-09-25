@@ -1,4 +1,5 @@
 import { notFound } from "next/navigation";
+import type { Metadata } from "next";
 import { format } from "date-fns";
 import { TrendingUp, Sparkles } from "lucide-react";
 import { auth } from "@/lib/auth";
@@ -8,6 +9,19 @@ import { computeProgressionSuggestion } from "@/lib/progress/progressionSuggesti
 import { StrengthChart } from "@/components/progress/StrengthChart";
 import { EmptyState } from "@/components/ui/empty-state";
 import { Card } from "@/components/ui/card";
+
+export async function generateMetadata({
+  params,
+}: {
+  params: Promise<{ slug: string }>;
+}): Promise<Metadata> {
+  const { slug } = await params;
+  const exercise = await prisma.exercise.findUnique({ where: { slug }, select: { name: true } });
+  return {
+    title: exercise ? `${exercise.name} progress` : "Progress",
+    robots: { index: false, follow: false },
+  };
+}
 
 export default async function ExerciseProgressPage({ params }: { params: Promise<{ slug: string }> }) {
   const { slug } = await params;

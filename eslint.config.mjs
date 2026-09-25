@@ -21,6 +21,9 @@ const eslintConfig = defineConfig([
     "out/**",
     "build/**",
     "next-env.d.ts",
+    // Vendored third-party static assets served as-is (e.g. the Draco 3D decoder) - not
+    // app source, never meant to be linted.
+    "public/**",
   ]),
 ]);
 

@@ -5,14 +5,19 @@ import { usePathname } from "next/navigation";
 import { motion } from "motion/react";
 
 import { NAV_ITEMS } from "./nav-items";
+import { cn } from "@/lib/utils";
 
 export function BottomNav() {
   const pathname = usePathname();
+  const isDarkHome = pathname === "/";
 
   return (
     <nav
       aria-label="Primary"
-      className="fixed bottom-0 inset-x-0 z-40 border-t border-border/70 bg-background/90 backdrop-blur-lg pb-[env(safe-area-inset-bottom)] md:hidden"
+      className={cn(
+        "fixed bottom-0 inset-x-0 z-40 border-t backdrop-blur-lg pb-[env(safe-area-inset-bottom)] md:hidden transition-colors",
+        isDarkHome ? "dark border-transparent bg-background/90" : "border-border/70 bg-background/90"
+      )}
     >
       <ul className="grid grid-cols-5">
         {NAV_ITEMS.map((item) => {

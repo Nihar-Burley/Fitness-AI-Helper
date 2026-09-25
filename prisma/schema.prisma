@@ -127,6 +127,10 @@ enum Equipment {
   BODYWEIGHT
   RESISTANCE_BAND
   BENCH
+  KETTLEBELL
+  EZ_BAR
+  TRAP_BAR
+  SUSPENSION_TRAINER
   OTHER
 }
 
@@ -148,6 +152,15 @@ enum Difficulty {
   ADVANCED
 }
 
+// Where an exercise's coaching text (breathing, mistakes, safety, "Why this exercise?") came
+// from. AI_DRAFTED marks imported exercises whose coaching text was drafted with AI assistance
+// and has not yet been reviewed by an admin - saving the exercise in the admin editor marks it
+// CURATED.
+enum ContentOrigin {
+  CURATED
+  AI_DRAFTED
+}
+
 enum ExerciseStatus {
   DRAFT
   PUBLISHED
@@ -158,6 +171,7 @@ enum MediaKind {
   LOOP_VIDEO
   IMAGE
   GIF
+  MUSCLE_ILLUSTRATION
 }
 
 enum MediaView {
@@ -202,6 +216,14 @@ model Exercise {
 
   status ExerciseStatus @default(PUBLISHED)
 
+  contentOrigin ContentOrigin @default(CURATED)
+
+  // Set for exercises created by an external dataset import (e.g. RepDB) rather than authored in
+  // prisma/seed-data or the admin UI - `source`+`sourceId` are the idempotency key the import
+  // script upserts on. Null for hand-authored exercises.
+  source   String?
+  sourceId String?
+
   createdAt DateTime @default(now())
   updatedAt DateTime @updatedAt
 
@@ -215,6 +237,7 @@ model Exercise {
   substitutesTo   ExerciseSubstitute[] @relation("SubstituteTo")
 
   @@index([primaryMuscle])
+  @@unique([source, sourceId])
   @@index([splitCategory])
   @@index([status])
   @@map("exercises")
@@ -230,8 +253,19 @@ model ExerciseMedia {
   durationMs Int?
   orderIndex Int       @default(0)
 
+  // Set for media imported from an external dataset (e.g. RepDB) rather than uploaded via the
+  // admin UI - `source`+`sourceId` double as the idempotency key an import script upserts on,
+  // and `sourceVersion` records which release the file came from for future re-imports.
+  source        String?
+  sourceId      String?
+  sourceVersion String?
+  // A second image for datasets that provide a start/peak pose pair (e.g. RepDB) - `url` holds
+  // the peak/main pose, this holds the start pose when present. Null for single-image media.
+  secondaryUrl String?
+
   exercise Exercise @relation(fields: [exerciseId], references: [id], onDelete: Cascade)
 
+  @@unique([exerciseId, source])
   @@index([exerciseId])
   @@map("exercise_media")
 }
@@ -262,6 +296,9 @@ model Workout {
   name        String
   description String?
   dayLabel    String?
+  // Recurring weekly schedule: 0=Sunday..6=Saturday (matches JS Date#getDay()).
+  // Empty means the workout has no recurring schedule.
+  scheduledWeekdays Int[] @default([])
   createdAt   DateTime  @default(now())
   updatedAt   DateTime  @updatedAt
   archivedAt  DateTime?
@@ -388,6 +425,7 @@ model PersonalRecord {
   reps           Int
   estimated1RM   Float
   achievedAt     DateTime
+  seenAt         DateTime?
   createdAt      DateTime @default(now())
 
   user     User     @relation(fields: [userId], references: [id], onDelete: Cascade)

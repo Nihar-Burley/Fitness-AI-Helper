@@ -1,0 +1,1035 @@
+{
+  "back-extension": {
+    "quickCue": "Hips on pad → Lower torso → Squeeze glutes to rise",
+    "breathing": "Inhale as you lower, exhale as you rise.",
+    "commonMistakes": [
+      "Hyperextending the lower back at the top.",
+      "Swinging up with momentum.",
+      "Setting the pad too high, above the hip crease."
+    ],
+    "safetyNotes": [
+      "Stop when your body forms a straight line - arching past it strains the lower back."
+    ],
+    "bestFor": "Glutes, hamstrings, and lower back endurance",
+    "whyUseIt": [
+      "Strengthens the whole posterior chain",
+      "Easy to add weight by holding a plate",
+      "Supports deadlift and squat strength"
+    ],
+    "programmingContext": "Leg Day → Glutes/Hamstrings (accessory)"
+  },
+  "banded-clamshell": {
+    "quickCue": "Lie on side, band above knees → Open top knee → Close slowly",
+    "breathing": "Exhale as you open, inhale as you close.",
+    "commonMistakes": [
+      "Rolling the pelvis backward as the knee opens.",
+      "Letting the feet separate.",
+      "Rushing the reps instead of pausing at the top."
+    ],
+    "safetyNotes": [
+      "Keep the pelvis stacked and the movement small."
+    ],
+    "bestFor": "Glute medius activation",
+    "whyUseIt": [
+      "Wakes up the side glutes before training",
+      "Supports hip and knee stability",
+      "Gentle enough for rehab and warm-ups"
+    ],
+    "programmingContext": "Leg Day → Glutes (warm-up)"
+  },
+  "banded-fire-hydrant": {
+    "quickCue": "All fours → Lift knee out to side → Lower",
+    "breathing": "Exhale as you lift, inhale as you lower.",
+    "commonMistakes": [
+      "Shifting weight onto the other hip.",
+      "Arching the lower back.",
+      "Rotating the torso."
+    ],
+    "safetyNotes": [
+      "Keep the torso still and the hips square."
+    ],
+    "bestFor": "Glute medius activation",
+    "whyUseIt": [
+      "Targets the side glutes directly",
+      "A good warm-up before squats and lunges",
+      "Needs nothing but a loop band"
+    ],
+    "programmingContext": "Leg Day → Glutes (warm-up)"
+  },
+  "banded-glute-bridge": {
+    "quickCue": "Band above knees → Push knees out → Drive hips up",
+    "breathing": "Exhale as you lift the hips, inhale as you lower.",
+    "commonMistakes": [
+      "Letting the knees cave in.",
+      "Arching the lower back at the top.",
+      "Pushing through the toes."
+    ],
+    "safetyNotes": [
+      "Squeeze the glutes at the top instead of arching the back."
+    ],
+    "bestFor": "Glute activation",
+    "whyUseIt": [
+      "The band adds side-glute work to the bridge",
+      "Beginner-friendly and easy to learn",
+      "A good warm-up before heavy hip work"
+    ],
+    "programmingContext": "Leg Day → Glutes (warm-up)"
+  },
+  "banded-good-morning": {
+    "quickCue": "Band under feet, around neck → Hinge → Stand",
+    "breathing": "Inhale as you hinge, exhale as you stand.",
+    "commonMistakes": [
+      "Rounding the back.",
+      "Bending the knees too much.",
+      "Rushing the tempo."
+    ],
+    "safetyNotes": [
+      "Keep the band on the upper back, not the neck."
+    ],
+    "bestFor": "Learning the hip hinge",
+    "whyUseIt": [
+      "Teaches the hip hinge with very little risk",
+      "Stretches the hamstrings under light load",
+      "Travel-friendly - needs only a band"
+    ],
+    "programmingContext": "Leg Day → Hamstrings (warm-up)"
+  },
+  "banded-hip-thrust": {
+    "quickCue": "Back on bench, band above knees → Drive hips up → Squeeze",
+    "breathing": "Exhale as you drive up, inhale as you lower.",
+    "commonMistakes": [
+      "Letting the knees cave inward against the band.",
+      "Arching the lower back at the top.",
+      "Placing the feet too far from the hips."
+    ],
+    "safetyNotes": [
+      "Keep your chin tucked and ribs down at the top."
+    ],
+    "bestFor": "Glute activation and endurance",
+    "whyUseIt": [
+      "The band adds side-glute work",
+      "Low load, high tension",
+      "Good warm-up or finisher"
+    ],
+    "programmingContext": "Leg Day → Glutes"
+  },
+  "banded-kneeling-hip-thrust": {
+    "quickCue": "Kneel with band anchored behind → Sit back → Drive hips forward",
+    "breathing": "Exhale as you drive the hips forward, inhale as you sit back.",
+    "commonMistakes": [
+      "Arching the lower back instead of squeezing the glutes.",
+      "Stopping short of full hip extension.",
+      "Using a band too light to challenge the glutes."
+    ],
+    "safetyNotes": [
+      "Kneel on a mat to protect your knees."
+    ],
+    "bestFor": "Glute lockout strength",
+    "whyUseIt": [
+      "Band tension peaks at lockout where the glutes work hardest",
+      "Needs no bench - just a band and an anchor",
+      "Works well as a glute finisher"
+    ],
+    "programmingContext": "Leg Day → Glutes (finisher)"
+  },
+  "banded-lateral-walk": {
+    "quickCue": "Quarter squat → Step sideways against band → Stay low",
+    "breathing": "Breathe steadily with each step.",
+    "commonMistakes": [
+      "Standing up tall instead of staying in a quarter squat.",
+      "Letting the feet drag together between steps.",
+      "Leaning the torso side to side."
+    ],
+    "safetyNotes": [
+      "Keep tension on the band the whole time."
+    ],
+    "bestFor": "Glute medius activation",
+    "whyUseIt": [
+      "Activates the side glutes",
+      "Supports knee stability",
+      "A great warm-up before squats and lunges"
+    ],
+    "programmingContext": "Leg Day → Glutes (warm-up)"
+  },
+  "banded-romanian-deadlift": {
+    "quickCue": "Band under feet → Hinge back → Stand and squeeze",
+    "breathing": "Inhale as you hinge, exhale as you stand.",
+    "commonMistakes": [
+      "Rounding the back.",
+      "Squatting instead of hinging.",
+      "Not feeling the hamstrings."
+    ],
+    "safetyNotes": [
+      "Keep your back flat throughout."
+    ],
+    "bestFor": "Learning the RDL",
+    "whyUseIt": [
+      "Teaches the hinge pattern with light load",
+      "Stretches the hamstrings under tension",
+      "Travel-friendly - needs only a band"
+    ],
+    "programmingContext": "Leg Day → Hamstrings (warm-up/beginner)"
+  },
+  "banded-seated-hip-abduction": {
+    "quickCue": "Sit, band above knees → Push knees out → Control in",
+    "breathing": "Exhale as you push out, inhale as you return.",
+    "commonMistakes": [
+      "Moving too fast to feel the glutes working.",
+      "Pushing the knees out only partway.",
+      "Letting the band snap the knees back in."
+    ],
+    "safetyNotes": [
+      "Control the return rather than letting the band pull the knees in."
+    ],
+    "bestFor": "Glute medius",
+    "whyUseIt": [
+      "Targets the side glutes directly",
+      "Easy to do anywhere you can sit",
+      "Works well as a glute finisher"
+    ],
+    "programmingContext": "Leg Day → Glutes (finisher)"
+  },
+  "banded-standing-curl": {
+    "quickCue": "Band at ankle → Curl heel to glutes → Lower slow",
+    "breathing": "Exhale as you curl, inhale as you lower.",
+    "commonMistakes": [
+      "Swinging the leg instead of curling it.",
+      "Letting the thigh drift forward.",
+      "Rushing the lowering phase."
+    ],
+    "safetyNotes": [
+      "Hold something for balance."
+    ],
+    "bestFor": "Low-load hamstring work",
+    "whyUseIt": [
+      "A hamstring curl you can do anywhere with a band",
+      "Works well as a low-load finisher",
+      "Gentle enough for rehab work"
+    ],
+    "programmingContext": "Leg Day → Hamstrings (finisher)"
+  },
+  "banded-standing-hip-abduction": {
+    "quickCue": "Band at ankles → Lift leg out to side → Lower slow",
+    "breathing": "Exhale as you lift, inhale as you lower.",
+    "commonMistakes": [
+      "Leaning the torso away from the working leg.",
+      "Rotating the foot outward.",
+      "Swinging the leg instead of lifting it."
+    ],
+    "safetyNotes": [
+      "Hold something for balance."
+    ],
+    "bestFor": "Glute medius",
+    "whyUseIt": [
+      "Targets the side glutes directly",
+      "Needs nothing but a loop band",
+      "A good warm-up before leg training"
+    ],
+    "programmingContext": "Leg Day → Glutes (warm-up)"
+  },
+  "barbell-glute-bridge": {
+    "quickCue": "Bar on hips → Drive hips up → Squeeze → Lower",
+    "breathing": "Exhale as you drive up, inhale as you lower.",
+    "commonMistakes": [
+      "Arching the lower back at the top.",
+      "Pushing through the toes instead of the heels.",
+      "Stopping short of full hip lockout."
+    ],
+    "safetyNotes": [
+      "Use a bar pad to protect your hips."
+    ],
+    "bestFor": "Glute strength",
+    "whyUseIt": [
+      "Loads the glutes heavily",
+      "Needs no bench - just a bar and floor space",
+      "Easier to set up than the barbell hip thrust"
+    ],
+    "programmingContext": "Leg Day → Glutes"
+  },
+  "bodyweight-good-morning": {
+    "quickCue": "Hands behind head → Hinge → Stand",
+    "breathing": "Inhale as you hinge, exhale as you stand.",
+    "commonMistakes": [
+      "Rounding the back as you hinge.",
+      "Bending the knees so much it becomes a squat.",
+      "Rushing the hinge instead of feeling the stretch."
+    ],
+    "safetyNotes": [
+      "Only hinge as far as you can keep a flat back."
+    ],
+    "bestFor": "Learning the hinge",
+    "whyUseIt": [
+      "Teaches the hip hinge pattern",
+      "Stretches the hamstrings",
+      "A good warm-up before deadlifts"
+    ],
+    "programmingContext": "Leg Day → Hamstrings (warm-up)"
+  },
+  "clamshells": {
+    "quickCue": "Lie on side → Open top knee → Close slowly",
+    "breathing": "Exhale as you open, inhale as you close.",
+    "commonMistakes": [
+      "Rolling the hips backward as the knee opens.",
+      "Letting the feet separate.",
+      "Rushing the reps instead of pausing at the top."
+    ],
+    "safetyNotes": [
+      "Keep the hips stacked and the movement small and controlled."
+    ],
+    "bestFor": "Glute medius",
+    "whyUseIt": [
+      "Activates the side glutes",
+      "Gentle enough for rehab and warm-ups",
+      "Needs no equipment - just floor space"
+    ],
+    "programmingContext": "Leg Day → Glutes (warm-up)"
+  },
+  "clean": {
+    "quickCue": "Pull from floor → Extend hips → Drop under → Front rack",
+    "breathing": "Brace before the pull, exhale after you catch the bar.",
+    "commonMistakes": [
+      "Pulling with the arms too early.",
+      "Letting the bar swing away from the body.",
+      "Catching with low elbows."
+    ],
+    "safetyNotes": [
+      "Learn from a coach with light weights and use bumper plates.",
+      "Drop the bar forward if you miss - never try to save a bad catch."
+    ],
+    "bestFor": "Explosive power",
+    "whyUseIt": [
+      "Builds explosive full-body power",
+      "Trains the hips, knees, and ankles to extend together",
+      "A core Olympic lift that carries over to sport"
+    ],
+    "programmingContext": "Leg Day → Olympic lifting (power, first)"
+  },
+  "clean-and-jerk": {
+    "quickCue": "Clean to rack → Stand → Dip → Drive → Jerk overhead",
+    "breathing": "Brace before the clean, reset breath in the rack, brace again before the jerk.",
+    "commonMistakes": [
+      "Rushing the jerk before you're stable.",
+      "Pressing out the jerk.",
+      "Bad clean catch position."
+    ],
+    "safetyNotes": [
+      "Learn from a coach and use bumper plates.",
+      "Drop missed lifts forward."
+    ],
+    "bestFor": "Maximal full-body power",
+    "whyUseIt": [
+      "Develops full-body power from floor to overhead",
+      "One of the two Olympic competition lifts",
+      "Demands high coordination and timing"
+    ],
+    "programmingContext": "Leg Day → Olympic lifting (power, first)",
+    "setupStepCount": 2
+  },
+  "deadlift": {
+    "quickCue": "Bar over mid-foot → Grip → Brace → Push floor away",
+    "breathing": "Big breath and brace before each rep, exhale at the top or after lowering.",
+    "commonMistakes": [
+      "Rounding the lower back.",
+      "Letting the bar drift away from the legs.",
+      "Jerking the bar off the floor."
+    ],
+    "safetyNotes": [
+      "Keep your back neutral - stop the set if it starts to round.",
+      "Keep the bar in contact with your legs."
+    ],
+    "bestFor": "Total-body strength",
+    "whyUseIt": [
+      "Trains more muscle than almost any other lift",
+      "Builds grip, back, glutes, and hamstrings together",
+      "Easy to progress in small increments"
+    ],
+    "programmingContext": "Leg Day → Primary compound lift"
+  },
+  "deficit-deadlift": {
+    "quickCue": "Stand on plate → Grip → Brace → Pull",
+    "breathing": "Brace before each rep, exhale at the top.",
+    "commonMistakes": [
+      "Rounding the back to reach the bar.",
+      "Too high a deficit.",
+      "Hips shooting up first."
+    ],
+    "safetyNotes": [
+      "Keep the deficit small (1-3 inches) and your back flat."
+    ],
+    "bestFor": "Strength off the floor",
+    "whyUseIt": [
+      "Increases range of motion",
+      "Builds speed off the floor",
+      "Deadlift accessory"
+    ],
+    "programmingContext": "Leg Day → Deadlift variation"
+  },
+  "double-kettlebell-clean": {
+    "quickCue": "Hike bells → Hip snap → Rack at shoulders",
+    "breathing": "Exhale on the hip snap, inhale in the rack.",
+    "commonMistakes": [
+      "Curling the bells up.",
+      "Bells crashing on the forearms.",
+      "Rounding the back in the hike."
+    ],
+    "safetyNotes": [
+      "Keep the bells close and let them roll around your wrists, not flip over."
+    ],
+    "bestFor": "Explosive hip power",
+    "whyUseIt": [
+      "Builds explosive hip extension",
+      "Gets the bells into position for presses and squats",
+      "Doubles as a conditioning exercise"
+    ],
+    "programmingContext": "Leg Day → Power"
+  },
+  "double-kettlebell-dead-clean": {
+    "quickCue": "Bells on floor → Explode up → Rack",
+    "breathing": "Exhale as you explode up, inhale in the rack.",
+    "commonMistakes": [
+      "Curling the bells up with the arms.",
+      "Rounding the back as you set up.",
+      "Driving the hips too slowly to get the bells up."
+    ],
+    "safetyNotes": [
+      "Keep a flat back as you set up."
+    ],
+    "bestFor": "Power from a dead stop",
+    "whyUseIt": [
+      "Builds power from a dead stop",
+      "Simpler to learn than the swing clean",
+      "Trains the whole body in one movement"
+    ],
+    "programmingContext": "Leg Day → Power"
+  },
+  "double-kettlebell-dead-split-snatch": {
+    "quickCue": "Bells on floor → Explode → Split under → Lock out",
+    "breathing": "Exhale on the drive, reset at lockout.",
+    "commonMistakes": [
+      "Pressing the bells out instead of dropping under them.",
+      "Splitting too short or too wide.",
+      "Catching with bent arms overhead."
+    ],
+    "safetyNotes": [
+      "Learn single-kettlebell snatches first."
+    ],
+    "bestFor": "Advanced kettlebell power",
+    "whyUseIt": [
+      "Builds explosive full-body power",
+      "Trains coordination and speed",
+      "A challenging skill for advanced kettlebell users"
+    ],
+    "programmingContext": "Leg Day → Power"
+  },
+  "double-kettlebell-swing-snatch": {
+    "quickCue": "Swing → Hip snap → Punch bells overhead",
+    "breathing": "Exhale on the hip snap.",
+    "commonMistakes": [
+      "Muscling the bells up with the arms.",
+      "Letting the bells bang the wrists at the top.",
+      "Rounding the back at the bottom of the swing."
+    ],
+    "safetyNotes": [
+      "Punch through at the top so the bells don't crash onto your forearms."
+    ],
+    "bestFor": "Power and conditioning",
+    "whyUseIt": [
+      "Builds explosive hip power",
+      "Gives a strong conditioning effect",
+      "Trains shoulder stability overhead"
+    ],
+    "programmingContext": "Leg Day → Power/conditioning"
+  },
+  "dumbbell-deadlift": {
+    "quickCue": "Dumbbells at shins → Brace → Stand tall",
+    "breathing": "Brace before each rep, exhale at the top.",
+    "commonMistakes": [
+      "Rounding the back.",
+      "Dumbbells drifting forward.",
+      "Squatting instead of hinging."
+    ],
+    "safetyNotes": [
+      "Keep the dumbbells close to your legs."
+    ],
+    "bestFor": "Beginner deadlift",
+    "whyUseIt": [
+      "Easy for beginners to learn",
+      "Needs no barbell or plates",
+      "Builds grip strength at the same time"
+    ],
+    "programmingContext": "Leg Day → Glutes/Hamstrings"
+  },
+  "dumbbell-hip-thrust": {
+    "quickCue": "Back on bench, dumbbell on hips → Drive up → Squeeze",
+    "breathing": "Exhale as you drive up, inhale as you lower.",
+    "commonMistakes": [
+      "Arching the lower back at the top.",
+      "Placing the feet too far from the hips.",
+      "Stopping short of full hip lockout."
+    ],
+    "safetyNotes": [
+      "Hold the dumbbell steady on your hips."
+    ],
+    "bestFor": "Glute strength",
+    "whyUseIt": [
+      "A beginner-friendly version of the hip thrust",
+      "Quick to set up with one dumbbell",
+      "Isolates the glutes well"
+    ],
+    "programmingContext": "Leg Day → Glutes"
+  },
+  "dumbbell-snatch": {
+    "quickCue": "Hinge → Explode → Punch dumbbell overhead",
+    "breathing": "Exhale on the drive.",
+    "commonMistakes": [
+      "Pulling the dumbbell up with the arm.",
+      "Rounding the back as you reach down.",
+      "Catching with a soft, bent elbow."
+    ],
+    "safetyNotes": [
+      "Lower the dumbbell to the shoulder, then the hip, then the floor."
+    ],
+    "bestFor": "Single-arm power",
+    "whyUseIt": [
+      "Easier to learn than the barbell snatch",
+      "Builds explosive power one side at a time",
+      "Doubles as a conditioning exercise"
+    ],
+    "programmingContext": "Leg Day → Power"
+  },
+  "ez-bar-romanian-deadlift": {
+    "quickCue": "Soft knees → Hinge back → Stand",
+    "breathing": "Inhale as you hinge, exhale as you stand.",
+    "commonMistakes": [
+      "Rounding the back as the bar lowers.",
+      "Bending the knees so much it becomes a squat.",
+      "Letting the bar drift away from the legs."
+    ],
+    "safetyNotes": [
+      "Keep the bar close to your legs."
+    ],
+    "bestFor": "Hamstrings",
+    "whyUseIt": [
+      "A lighter way to train the RDL pattern",
+      "The EZ-bar is comfortable to grip",
+      "Good for learning the hip hinge"
+    ],
+    "programmingContext": "Leg Day → Hamstrings"
+  },
+  "glute-kickback": {
+    "quickCue": "All fours → Kick heel up → Squeeze → Lower",
+    "breathing": "Exhale as you kick, inhale as you lower.",
+    "commonMistakes": [
+      "Arching the lower back as the leg rises.",
+      "Swinging the leg with momentum.",
+      "Rotating the hips open."
+    ],
+    "safetyNotes": [
+      "Brace your core so the lower back stays flat as you kick."
+    ],
+    "bestFor": "Glute isolation",
+    "whyUseIt": [
+      "Needs no equipment - just floor space",
+      "Activates the glutes before training",
+      "Gentle enough for rehab work"
+    ],
+    "programmingContext": "Leg Day → Glutes (warm-up)"
+  },
+  "hang-clean": {
+    "quickCue": "Bar at knees → Explode hips → Drop under → Rack",
+    "breathing": "Brace before the pull, exhale after the catch.",
+    "commonMistakes": [
+      "Pulling with the arms before the hips extend.",
+      "Letting the bar swing away from the body.",
+      "Catching the bar with the elbows low."
+    ],
+    "safetyNotes": [
+      "Use bumper plates and learn with light weights."
+    ],
+    "bestFor": "Explosive hip power",
+    "whyUseIt": [
+      "Easier to learn than the full clean",
+      "Builds explosive hip extension",
+      "A useful accessory for Olympic lifters"
+    ],
+    "programmingContext": "Leg Day → Olympic lifting (power)"
+  },
+  "hang-power-clean": {
+    "quickCue": "Bar above knees → Explode → Catch high",
+    "breathing": "Brace before the pull, exhale after the catch.",
+    "commonMistakes": [
+      "Pulling with the arms before the hips extend.",
+      "Catching the bar in too deep a squat.",
+      "Letting the bar swing out in front."
+    ],
+    "safetyNotes": [
+      "Use bumper plates and learn the lift with light weights first."
+    ],
+    "bestFor": "Athletic power",
+    "whyUseIt": [
+      "The simplest Olympic lift variation to learn",
+      "Builds power that carries over to sport",
+      "Easy to add to a strength program"
+    ],
+    "programmingContext": "Leg Day → Power"
+  },
+  "hex-bar-deadlift": {
+    "quickCue": "Stand inside bar → Grip handles → Push floor away",
+    "breathing": "Brace before each rep, exhale at the top.",
+    "commonMistakes": [
+      "Rounding the back at the start.",
+      "Letting the hips shoot up before the bar moves.",
+      "Stopping before standing fully upright."
+    ],
+    "safetyNotes": [
+      "Keep your back neutral from the setup to lockout."
+    ],
+    "bestFor": "Beginner-friendly heavy pulling",
+    "whyUseIt": [
+      "Easier on the lower back than a straight bar",
+      "Lets you lift heavy loads",
+      "Easy for beginners to learn"
+    ],
+    "programmingContext": "Leg Day → Primary compound lift"
+  },
+  "kettlebell-deadlift": {
+    "quickCue": "Bell between feet → Hinge → Stand",
+    "breathing": "Brace before each rep, exhale at the top.",
+    "commonMistakes": [
+      "Rounding the back to reach the bell.",
+      "Squatting down instead of hinging.",
+      "Setting the bell too far in front of the feet."
+    ],
+    "safetyNotes": [
+      "Keep your back flat and the bell between your feet."
+    ],
+    "bestFor": "Learning the deadlift",
+    "whyUseIt": [
+      "Easy for beginners to learn",
+      "Teaches the hip hinge pattern",
+      "Needs only one kettlebell"
+    ],
+    "programmingContext": "Leg Day → Glutes/Hamstrings (beginner)"
+  },
+  "kettlebell-hip-thrust": {
+    "quickCue": "Back on bench, bell on hips → Drive up → Squeeze",
+    "breathing": "Exhale as you drive up, inhale as you lower.",
+    "commonMistakes": [
+      "Arching the lower back at the top.",
+      "Placing the feet too far from the hips.",
+      "Stopping short of full hip lockout."
+    ],
+    "safetyNotes": [
+      "Hold the bell steady on your hips."
+    ],
+    "bestFor": "Glute strength",
+    "whyUseIt": [
+      "A beginner-friendly version of the hip thrust",
+      "Quick to set up with one kettlebell",
+      "Isolates the glutes well"
+    ],
+    "programmingContext": "Leg Day → Glutes"
+  },
+  "kettlebell-single-leg-deadlift": {
+    "quickCue": "Stand on one leg → Hinge → Stand",
+    "breathing": "Inhale as you hinge, exhale as you stand.",
+    "commonMistakes": [
+      "Letting the hips rotate open.",
+      "Rounding the back as you reach down.",
+      "Rushing and losing balance."
+    ],
+    "safetyNotes": [
+      "Use a light bell until balance is solid."
+    ],
+    "bestFor": "Single-leg hamstring and balance",
+    "whyUseIt": [
+      "Builds balance on one leg",
+      "Exposes and fixes left-right imbalances",
+      "Stretches the hamstrings under load"
+    ],
+    "programmingContext": "Leg Day → Hamstrings"
+  },
+  "kettlebell-sumo-deadlift": {
+    "quickCue": "Wide stance → Bell between feet → Stand",
+    "breathing": "Brace before each rep, exhale at the top.",
+    "commonMistakes": [
+      "Letting the knees cave inward.",
+      "Rounding the back to reach the bell.",
+      "Squatting down instead of hinging."
+    ],
+    "safetyNotes": [
+      "Keep your knees tracking over your toes."
+    ],
+    "bestFor": "Beginner glutes and inner thighs",
+    "whyUseIt": [
+      "Easy for beginners to learn",
+      "The wide stance keeps the torso upright",
+      "Needs only one kettlebell"
+    ],
+    "programmingContext": "Leg Day → Glutes (beginner)"
+  },
+  "kettlebell-swing": {
+    "quickCue": "Hike back → Snap hips → Float bell to chest",
+    "breathing": "Exhale sharply at the top of each swing.",
+    "commonMistakes": [
+      "Squatting instead of hinging.",
+      "Lifting with the arms.",
+      "Leaning back at the top."
+    ],
+    "safetyNotes": [
+      "Keep a flat back in the hike.",
+      "Stand tall at the top - don't lean back."
+    ],
+    "bestFor": "Hip power and conditioning",
+    "whyUseIt": [
+      "Builds explosive hip power",
+      "Doubles as a conditioning exercise",
+      "Trains the whole posterior chain"
+    ],
+    "programmingContext": "Leg Day → Power/conditioning"
+  },
+  "kettlebell-swing-clean": {
+    "quickCue": "Swing back → Snap hips → Rack the bell",
+    "breathing": "Exhale on the hip snap.",
+    "commonMistakes": [
+      "Curling the bell up with the arm.",
+      "Letting the bell bang the wrist.",
+      "Rounding the back at the bottom."
+    ],
+    "safetyNotes": [
+      "Keep the bell close to your body so it rolls onto the forearm rather than flipping."
+    ],
+    "bestFor": "Explosive hip power",
+    "whyUseIt": [
+      "Builds explosive hip power",
+      "Gets the bell into position for presses",
+      "Doubles as a conditioning exercise"
+    ],
+    "programmingContext": "Leg Day → Power"
+  },
+  "muscle-snatch": {
+    "quickCue": "Pull → Extend hips → Press bar overhead without dropping",
+    "breathing": "Brace before the pull, exhale at lockout.",
+    "commonMistakes": [
+      "Letting the bar drift away from the body.",
+      "Dropping under the bar instead of pulling it all the way up.",
+      "Finishing with bent arms overhead."
+    ],
+    "safetyNotes": [
+      "Use light weight and bumper plates."
+    ],
+    "bestFor": "Snatch technique",
+    "whyUseIt": [
+      "Teaches the turnover of the snatch",
+      "Builds upper back strength",
+      "A good warm-up before snatching"
+    ],
+    "programmingContext": "Pull Day → Traps (Olympic accessory)"
+  },
+  "one-arm-dumbbell-swing": {
+    "quickCue": "Hike → Snap hips → Swing to chest",
+    "breathing": "Exhale sharply at the top.",
+    "commonMistakes": [
+      "Squatting down instead of hinging.",
+      "Lifting the dumbbell with the arm.",
+      "Letting the torso rotate toward the dumbbell."
+    ],
+    "safetyNotes": [
+      "Grip the dumbbell firmly."
+    ],
+    "bestFor": "Explosive hip power",
+    "whyUseIt": [
+      "A swing you can do without a kettlebell",
+      "The core works to resist rotation",
+      "Doubles as a conditioning exercise"
+    ],
+    "programmingContext": "Leg Day → Power/conditioning"
+  },
+  "one-arm-kettlebell-floor-glute-bridge-press": {
+    "quickCue": "Bridge up → Press bell → Lower bell → Lower hips",
+    "breathing": "Exhale as you bridge and press.",
+    "commonMistakes": [
+      "Letting the hips sag during the press.",
+      "Rotating toward the working side.",
+      "Letting the wrist bend back under the bell."
+    ],
+    "safetyNotes": [
+      "Keep the wrist straight and stacked over the elbow."
+    ],
+    "bestFor": "Glutes and chest together",
+    "whyUseIt": [
+      "Combines two exercises in one",
+      "The core works to stay stable",
+      "An efficient full-body exercise"
+    ],
+    "programmingContext": "Leg Day → Glutes (full body)"
+  },
+  "one-arm-kettlebell-swing": {
+    "quickCue": "Hike → Snap hips → Float bell",
+    "breathing": "Exhale sharply at the top.",
+    "commonMistakes": [
+      "Letting the torso rotate toward the bell.",
+      "Lifting the bell with the arm.",
+      "Squatting down instead of hinging."
+    ],
+    "safetyNotes": [
+      "Keep the shoulder packed."
+    ],
+    "bestFor": "Hip power and anti-rotation",
+    "whyUseIt": [
+      "The core works to resist rotation",
+      "Builds grip strength one hand at a time",
+      "Doubles as a conditioning exercise"
+    ],
+    "programmingContext": "Leg Day → Power/conditioning"
+  },
+  "one-arm-single-leg-dumbbell-romanian-deadlift": {
+    "quickCue": "Stand on one leg → Hinge → Stand",
+    "breathing": "Inhale as you hinge, exhale as you stand.",
+    "commonMistakes": [
+      "Letting the hips rotate open.",
+      "Rounding the back as you reach down.",
+      "Rushing and losing balance."
+    ],
+    "safetyNotes": [
+      "Use a light dumbbell until you can balance without wobbling."
+    ],
+    "bestFor": "Single-leg hamstrings and balance",
+    "whyUseIt": [
+      "Builds balance on one leg",
+      "Exposes and fixes left-right imbalances",
+      "The core works to resist rotation"
+    ],
+    "programmingContext": "Leg Day → Hamstrings"
+  },
+  "one-arm-single-leg-kettlebell-romanian-deadlift": {
+    "quickCue": "Stand on one leg → Hinge → Stand",
+    "breathing": "Inhale as you hinge, exhale as you stand.",
+    "commonMistakes": [
+      "Letting the hips rotate open.",
+      "Rounding the back as you reach down.",
+      "Rushing and losing balance."
+    ],
+    "safetyNotes": [
+      "Use a light kettlebell until you can balance without wobbling."
+    ],
+    "bestFor": "Single-leg hamstrings and balance",
+    "whyUseIt": [
+      "Builds balance on one leg",
+      "Exposes and fixes left-right imbalances",
+      "The core works to resist rotation"
+    ],
+    "programmingContext": "Leg Day → Hamstrings"
+  },
+  "pause-deadlift": {
+    "quickCue": "Pull → Pause below knees → Finish",
+    "breathing": "Brace before the pull, hold through the pause, exhale at the top.",
+    "commonMistakes": [
+      "Losing tightness during the pause.",
+      "Letting the bar drift away from the legs.",
+      "Rounding the back to hold the pause."
+    ],
+    "safetyNotes": [
+      "Use lighter weight than normal deadlifts."
+    ],
+    "bestFor": "Deadlift position strength",
+    "whyUseIt": [
+      "Builds strength in the paused position",
+      "Fixes weak points in the deadlift",
+      "Improves bar control"
+    ],
+    "programmingContext": "Leg Day → Deadlift variation"
+  },
+  "reverse-plank": {
+    "quickCue": "Hands behind → Lift hips → Straight line → Hold",
+    "breathing": "Breathe steadily while holding.",
+    "commonMistakes": [
+      "Letting the hips sag toward the floor.",
+      "Dropping the head back.",
+      "Shrugging the shoulders toward the ears."
+    ],
+    "safetyNotes": [
+      "Point your fingers toward your feet if your wrists hurt."
+    ],
+    "bestFor": "Posterior chain",
+    "whyUseIt": [
+      "Trains the glutes and back together",
+      "Stretches the front of the shoulders",
+      "Needs no equipment - just floor space"
+    ],
+    "programmingContext": "Any day → Core (posterior chain)"
+  },
+  "side-lying-hip-abduction": {
+    "quickCue": "Lie on side → Lift top leg → Lower",
+    "breathing": "Exhale as you lift, inhale as you lower.",
+    "commonMistakes": [
+      "Rolling the hips backward.",
+      "Letting the leg drift forward.",
+      "Swinging the leg up with momentum."
+    ],
+    "safetyNotes": [
+      "Keep the hips stacked and the movement slow and controlled."
+    ],
+    "bestFor": "Glute medius",
+    "whyUseIt": [
+      "Needs no equipment - just floor space",
+      "Targets the side glutes directly",
+      "Gentle enough for rehab work"
+    ],
+    "programmingContext": "Leg Day → Glutes (warm-up)"
+  },
+  "single-leg-lying-leg-curl": {
+    "quickCue": "One leg → Curl heel up → Lower slow",
+    "breathing": "Exhale as you curl, inhale as you lower.",
+    "commonMistakes": [
+      "Lifting the hips off the pad.",
+      "Swinging the weight up.",
+      "Only curling through partial range."
+    ],
+    "safetyNotes": [
+      "Use a lighter weight than the two-leg version."
+    ],
+    "bestFor": "Unilateral hamstrings",
+    "whyUseIt": [
+      "Exposes and fixes left-right imbalances",
+      "Isolates the hamstrings",
+      "The machine keeps the movement stable"
+    ],
+    "programmingContext": "Leg Day → Hamstrings"
+  },
+  "smith-machine-rdl": {
+    "quickCue": "Soft knees → Hinge back → Stand",
+    "breathing": "Inhale as you hinge, exhale as you stand.",
+    "commonMistakes": [
+      "Rounding the back as the bar lowers.",
+      "Bending the knees so much it becomes a squat.",
+      "Standing too far back so the bar path drifts forward."
+    ],
+    "safetyNotes": [
+      "Set the Smith machine safety stops just below your lowest position."
+    ],
+    "bestFor": "Stable hamstring training",
+    "whyUseIt": [
+      "The fixed bar path is easy to follow",
+      "Beginner-friendly way to learn the RDL",
+      "Targets the hamstrings"
+    ],
+    "programmingContext": "Leg Day → Hamstrings"
+  },
+  "snatch": {
+    "quickCue": "Wide grip → Pull → Extend → Drop under → Overhead squat",
+    "breathing": "Brace before the pull, exhale after you stand.",
+    "commonMistakes": [
+      "Pulling with the arms before the hips extend.",
+      "Letting the bar swing away from the body.",
+      "Catching with soft elbows overhead."
+    ],
+    "safetyNotes": [
+      "Learn the snatch from a qualified coach.",
+      "Use bumper plates and practice dropping the bar safely."
+    ],
+    "bestFor": "Maximal power and speed",
+    "whyUseIt": [
+      "The most explosive lift in the gym",
+      "Demands and builds full-body mobility",
+      "One of the two Olympic competition lifts"
+    ],
+    "programmingContext": "Leg Day → Olympic lifting (power, first)"
+  },
+  "stability-ball-hip-bridge": {
+    "quickCue": "Heels on ball → Lift hips → Lower",
+    "breathing": "Exhale as you lift, inhale as you lower.",
+    "commonMistakes": [
+      "Letting the ball roll side to side.",
+      "Arching the lower back at the top.",
+      "Stopping short of full hip extension."
+    ],
+    "safetyNotes": [
+      "Use a properly inflated ball."
+    ],
+    "bestFor": "Glutes and stability",
+    "whyUseIt": [
+      "The unstable ball adds a balance challenge",
+      "Trains the glutes and hamstrings together",
+      "Beginner-friendly glute exercise"
+    ],
+    "programmingContext": "Leg Day → Glutes"
+  },
+  "stiff-leg-deadlift": {
+    "quickCue": "Nearly straight legs → Hinge → Stand",
+    "breathing": "Inhale as you hinge, exhale as you stand.",
+    "commonMistakes": [
+      "Rounding the back as the bar lowers.",
+      "Lowering deeper than your hamstrings allow.",
+      "Locking the knees completely straight."
+    ],
+    "safetyNotes": [
+      "Keep a slight bend in the knees and stop when your back starts to round."
+    ],
+    "bestFor": "Hamstring stretch and strength",
+    "whyUseIt": [
+      "Gives the hamstrings a maximal stretch",
+      "Strengthens the whole posterior chain",
+      "Useful accessory to the deadlift"
+    ],
+    "programmingContext": "Leg Day → Hamstrings"
+  },
+  "superman": {
+    "quickCue": "Lie face down → Lift arms and legs → Hold → Lower",
+    "breathing": "Exhale as you lift, breathe steadily while holding.",
+    "commonMistakes": [
+      "Cranking the neck up to look forward.",
+      "Lifting so high the lower back pinches.",
+      "Holding the breath during the hold."
+    ],
+    "safetyNotes": [
+      "Keep your gaze down and your neck in line with your spine."
+    ],
+    "bestFor": "Lower back endurance",
+    "whyUseIt": [
+      "Needs no equipment - just floor space",
+      "Strengthens the lower back muscles",
+      "Helps counter slouched posture"
+    ],
+    "programmingContext": "Any day → Core (lower back)",
+    "setupStepCount": 1
+  },
+  "thoracic-bridge": {
+    "quickCue": "Hands behind → Lift hips → Open chest → Hold",
+    "breathing": "Breathe deeply while holding the bridge.",
+    "commonMistakes": [
+      "Letting the hips sag in the bridge.",
+      "Dropping the head back.",
+      "Rushing into and out of the position."
+    ],
+    "safetyNotes": [
+      "Move slowly into position."
+    ],
+    "bestFor": "Upper back and shoulder mobility",
+    "whyUseIt": [
+      "Improves upper back mobility",
+      "Engages the glutes to hold the bridge",
+      "Opens the chest and shoulders"
+    ],
+    "programmingContext": "Any day → Mobility (warm-up)"
+  },
+  "trx-hamstring-curl": {
+    "quickCue": "Heels in straps → Lift hips → Curl heels in → Extend",
+    "breathing": "Exhale as you curl, inhale as you extend.",
+    "commonMistakes": [
+      "Letting the hips drop during the curl.",
+      "Letting the straps swing side to side.",
+      "Only curling through partial range."
+    ],
+    "safetyNotes": [
+      "Check the straps are secure."
+    ],
+    "bestFor": "Bodyweight hamstrings",
+    "whyUseIt": [
+      "Needs no leg curl machine",
+      "Trains the glutes and hamstrings together",
+      "Portable - works anywhere you can anchor straps"
+    ],
+    "programmingContext": "Leg Day → Hamstrings"
+  }
+}

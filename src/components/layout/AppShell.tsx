@@ -18,7 +18,7 @@ export function AppShell({ children }: { children: React.ReactNode }) {
   return (
     <div className="min-h-dvh bg-background text-foreground">
       <TopNav />
-      <main className="mx-auto w-full max-w-5xl px-4 pb-24 pt-5 md:pb-12 md:pt-8">
+      <main className="mx-auto w-full max-w-[1600px] px-4 pb-24 pt-5 md:px-6 md:pb-12 md:pt-8">
         <PageTransition>{children}</PageTransition>
       </main>
       <BottomNav />

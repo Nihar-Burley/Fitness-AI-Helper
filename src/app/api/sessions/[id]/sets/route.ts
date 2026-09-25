@@ -27,7 +27,7 @@ export async function POST(request: Request, { params }: { params: Promise<{ id:
     if (clientId) {
       const existing = await prisma.setLog.findUnique({ where: { clientId } });
       if (existing) {
-        return NextResponse.json({ set: existing, isNewPr: false }, { status: 200 });
+        return NextResponse.json({ set: existing, isNewPr: false, personalRecordId: null }, { status: 200 });
       }
     }
 
@@ -49,8 +49,9 @@ export async function POST(request: Request, { params }: { params: Promise<{ id:
       },
     });
 
+    let personalRecordId: string | null = null;
     if (prCheck.isNewPr) {
-      await prisma.personalRecord.create({
+      const personalRecord = await prisma.personalRecord.create({
         data: {
           userId,
           exerciseId: sessionExercise.exerciseId,
@@ -61,9 +62,10 @@ export async function POST(request: Request, { params }: { params: Promise<{ id:
           achievedAt: set.completedAt,
         },
       });
+      personalRecordId = personalRecord.id;
     }
 
-    return NextResponse.json({ set, isNewPr: prCheck.isNewPr }, { status: 201 });
+    return NextResponse.json({ set, isNewPr: prCheck.isNewPr, personalRecordId }, { status: 201 });
   } catch (error) {
     return handleApiError(error);
   }

@@ -16,6 +16,7 @@ export interface ProgressOverview {
   recentPrs: {
     id: string;
     exerciseName: string;
+    exerciseSlug: string;
     weight: number;
     reps: number;
     estimated1RM: number;
@@ -46,7 +47,7 @@ export async function getProgressOverview(userId: string): Promise<ProgressOverv
       where: { userId },
       orderBy: { achievedAt: "desc" },
       take: 5,
-      include: { exercise: { select: { name: true } } },
+      include: { exercise: { select: { name: true, slug: true } } },
     }),
   ]);
 
@@ -73,6 +74,7 @@ export async function getProgressOverview(userId: string): Promise<ProgressOverv
     recentPrs: recentPrs.map((pr) => ({
       id: pr.id,
       exerciseName: pr.exercise.name,
+      exerciseSlug: pr.exercise.slug,
       weight: pr.weight,
       reps: pr.reps,
       estimated1RM: Math.round(pr.estimated1RM * 10) / 10,

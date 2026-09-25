@@ -1,15 +1,22 @@
 import { z } from "zod";
 
+const scheduledWeekdaysSchema = z
+  .array(z.number().int().min(0).max(6))
+  .max(7)
+  .transform((days) => Array.from(new Set(days)).sort((a, b) => a - b));
+
 export const createWorkoutSchema = z.object({
   name: z.string().trim().min(1, "Workout name is required").max(100),
   description: z.string().trim().max(500).optional(),
   dayLabel: z.string().trim().max(50).optional(),
+  scheduledWeekdays: scheduledWeekdaysSchema.optional(),
 });
 
 export const updateWorkoutSchema = z.object({
   name: z.string().trim().min(1).max(100).optional(),
   description: z.string().trim().max(500).nullable().optional(),
   dayLabel: z.string().trim().max(50).nullable().optional(),
+  scheduledWeekdays: scheduledWeekdaysSchema.optional(),
 });
 
 export const addWorkoutExerciseSchema = z.object({

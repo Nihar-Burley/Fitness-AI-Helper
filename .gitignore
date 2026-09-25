@@ -41,3 +41,14 @@ yarn-error.log*
 # typescript
 *.tsbuildinfo
 next-env.d.ts
+
+# blender anatomy source assets (large binaries, not web-ready)
+dry-run-output.txt
+*.blend
+*.blend1
+
+# RepDB import cache (checksum-verified re-downloadable archive, not source of truth)
+/.cache/
+
+# Python bytecode (tools/blender)
+__pycache__/

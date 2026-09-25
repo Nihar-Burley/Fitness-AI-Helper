@@ -16,18 +16,24 @@ export function PrCelebration({ message, onDone }: PrCelebrationProps) {
   const badgeRef = useRef<HTMLDivElement>(null);
   const textRef = useRef<HTMLParagraphElement>(null);
   const particlesRef = useRef<HTMLDivElement>(null);
+  // Read through a ref rather than in the effect's dependency array, so a caller passing a new
+  // inline callback on every render (e.g. because something else in that component re-renders
+  // often, like a countdown timer) can't tear down and restart this animation mid-flight.
+  const onDoneRef = useRef(onDone);
+  useEffect(() => {
+    onDoneRef.current = onDone;
+  }, [onDone]);
 
   useEffect(() => {
     const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-    const onDoneRef = onDone;
 
     if (reduceMotion) {
-      const timeout = setTimeout(onDoneRef, 2200);
+      const timeout = setTimeout(() => onDoneRef.current(), 2200);
       return () => clearTimeout(timeout);
     }
 
     const ctx = gsap.context(() => {
-      const tl = gsap.timeline({ onComplete: onDoneRef });
+      const tl = gsap.timeline({ onComplete: () => onDoneRef.current() });
 
       tl.set(containerRef.current, { autoAlpha: 1 })
         .fromTo(
@@ -55,7 +61,8 @@ export function PrCelebration({ message, onDone }: PrCelebrationProps) {
     }, containerRef);
 
     return () => ctx.revert();
-  }, [onDone]);
+    // Deliberately keyed on `message`, not `onDone` - see the onDoneRef comment above.
+  }, [message]);
 
   return (
     <div

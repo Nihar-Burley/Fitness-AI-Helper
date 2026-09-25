@@ -1,0 +1,693 @@
+{
+  "barbell-rear-delt-row": {
+    "quickCue": "Hinge → Wide grip → Row to upper chest, elbows out",
+    "breathing": "Exhale as you row the bar up, inhale as you lower it.",
+    "commonMistakes": [
+      "Tucking the elbows so the lats take over.",
+      "Standing up taller with each rep.",
+      "Using too much weight and jerking the bar."
+    ],
+    "safetyNotes": [
+      "Keep a flat back throughout - rounding under load strains the lower back."
+    ],
+    "bestFor": "Rear delt and upper back thickness",
+    "whyUseIt": [
+      "Lets you load the rear delts more heavily than flyes",
+      "Also trains the rhomboids and traps",
+      "Balances pressing-heavy training for better posture"
+    ],
+    "programmingContext": "Pull Day → Rear Delts"
+  },
+  "behind-the-back-barbell-shrug": {
+    "quickCue": "Bar behind hips → Shrug straight up → Hold → Lower",
+    "breathing": "Exhale as you shrug up, inhale as you lower.",
+    "commonMistakes": [
+      "Rolling the shoulders in circles.",
+      "Bending the elbows to help lift.",
+      "Cutting the range short at the top."
+    ],
+    "safetyNotes": [
+      "Lift the bar from a rack at hip height instead of picking it up from the floor behind you."
+    ],
+    "bestFor": "Mid and upper trap development",
+    "whyUseIt": [
+      "Holding the bar behind you pulls the shoulders back, shifting work to the mid-traps",
+      "A different angle from standard shrugs",
+      "Heavy loading for trap size"
+    ],
+    "programmingContext": "Pull Day → Traps"
+  },
+  "behind-the-neck-press": {
+    "quickCue": "Bar behind neck → Press straight up → Lower to ears",
+    "breathing": "Brace before each rep, exhale as you press, inhale on the way down.",
+    "commonMistakes": [
+      "Lowering the bar too far down the neck.",
+      "Pushing the head forward too aggressively.",
+      "Using heavy loads without enough shoulder mobility."
+    ],
+    "safetyNotes": [
+      "Only use this if you have good shoulder mobility - it places the shoulder in a vulnerable externally rotated position.",
+      "Stop the bar around ear level and use light to moderate loads."
+    ],
+    "bestFor": "Side and front delts for lifters with good mobility",
+    "whyUseIt": [
+      "Keeps the bar path directly over the spine",
+      "Works the side delts more than a front press",
+      "Variety for experienced lifters"
+    ],
+    "programmingContext": "Push Day → Shoulders"
+  },
+  "bodyweight-lateral-raise": {
+    "quickCue": "Arms at sides → Raise to shoulder height → Lower slow",
+    "breathing": "Exhale as you raise the arms, inhale as you lower them.",
+    "commonMistakes": [
+      "Shrugging the shoulders up as the arms rise.",
+      "Swinging the arms instead of lifting deliberately.",
+      "Raising the arms above shoulder height."
+    ],
+    "safetyNotes": [
+      "Stop at shoulder height if raising higher causes pinching."
+    ],
+    "bestFor": "Side delt warm-up and high-rep activation",
+    "whyUseIt": [
+      "Grooves the lateral raise pattern with no equipment",
+      "Good shoulder warm-up before pressing",
+      "Useful high-rep finisher"
+    ],
+    "programmingContext": "Push Day → Shoulders (warm-up/finisher)"
+  },
+  "bodyweight-overhead-press": {
+    "quickCue": "Pike hips high → Head to floor → Press up",
+    "breathing": "Inhale as your head lowers toward the floor, exhale as you press up.",
+    "commonMistakes": [
+      "Letting the hips drop so the press turns into a push-up.",
+      "Flaring the elbows straight out.",
+      "Lowering the head too quickly."
+    ],
+    "safetyNotes": [
+      "Lower under control and keep a soft surface under your head."
+    ],
+    "bestFor": "Overhead pressing strength without weights",
+    "whyUseIt": [
+      "Trains the vertical press with bodyweight",
+      "Progresses toward handstand push-ups",
+      "No equipment needed"
+    ],
+    "programmingContext": "Push Day → Shoulders (bodyweight)"
+  },
+  "cable-external-rotation": {
+    "quickCue": "Elbow pinned at side → Rotate out → Control back",
+    "breathing": "Exhale as you rotate out, inhale as you return.",
+    "commonMistakes": [
+      "Letting the elbow drift away from the side.",
+      "Using too much weight and twisting the torso.",
+      "Rushing the reps instead of rotating slowly."
+    ],
+    "safetyNotes": [
+      "Use light weight - this is rotator cuff work, not a strength lift."
+    ],
+    "bestFor": "Rotator cuff strength and shoulder health",
+    "whyUseIt": [
+      "Strengthens the external rotators that stabilize the shoulder",
+      "Helps balance heavy pressing",
+      "A good warm-up before bench or overhead work"
+    ],
+    "programmingContext": "Any day → Shoulder health (warm-up)"
+  },
+  "cable-upright-row": {
+    "quickCue": "Low cable → Elbows lead up → Bar to chest height",
+    "breathing": "Exhale as you pull up, inhale as you lower.",
+    "commonMistakes": [
+      "Pulling the bar too high, above the lower chest.",
+      "Using a very narrow grip.",
+      "Leaning back to heave the weight."
+    ],
+    "safetyNotes": [
+      "Stop at mid-chest height and use a shoulder-width grip if you feel pinching in the shoulder."
+    ],
+    "bestFor": "Side delts and upper traps",
+    "whyUseIt": [
+      "Cables keep tension at the bottom of the lift",
+      "Trains the side delts and traps together",
+      "Smoother than the barbell version"
+    ],
+    "programmingContext": "Push Day → Shoulders (accessory)"
+  },
+  "chest-supported-dumbbell-shrug": {
+    "quickCue": "Chest on incline → Shrug up and back → Squeeze",
+    "breathing": "Exhale as you shrug, inhale as you lower.",
+    "commonMistakes": [
+      "Bending the arms to row the weight.",
+      "Lifting the chest off the pad.",
+      "Rushing through a short range."
+    ],
+    "safetyNotes": [
+      "Set up with the dumbbells on the floor within reach so you don't strain picking them up."
+    ],
+    "bestFor": "Mid and lower trap development",
+    "whyUseIt": [
+      "The chest support removes momentum and body English",
+      "Shifts emphasis to the mid-traps",
+      "Good for posture work"
+    ],
+    "programmingContext": "Pull Day → Traps"
+  },
+  "double-kettlebell-jerk": {
+    "quickCue": "Rack → Dip → Drive → Drop under → Stand",
+    "breathing": "Breathe in at the rack, exhale sharply on the drive, reset your breath at lockout.",
+    "commonMistakes": [
+      "Pressing the bells out instead of dropping under them.",
+      "Dipping forward onto the toes.",
+      "Soft elbows in the overhead lockout."
+    ],
+    "safetyNotes": [
+      "Learn single-kettlebell jerks first and be ready to guide the bells down to the rack, never drop them."
+    ],
+    "bestFor": "Overhead power and kettlebell sport",
+    "whyUseIt": [
+      "Moves more weight overhead than a strict press",
+      "Trains leg drive and fast lockout",
+      "Builds work capacity"
+    ],
+    "programmingContext": "Push Day → Shoulders (power)"
+  },
+  "double-kettlebell-overhead-press": {
+    "quickCue": "Rack both bells → Brace → Press overhead → Lower to rack",
+    "breathing": "Brace with a breath at the rack, exhale through the press, inhale as you lower.",
+    "commonMistakes": [
+      "Leaning back to help the press.",
+      "Letting the wrists bend back.",
+      "Pressing the bells out to the sides."
+    ],
+    "safetyNotes": [
+      "Squeeze your glutes and brace your abs to protect your lower back from arching."
+    ],
+    "bestFor": "Overhead strength and shoulder stability",
+    "whyUseIt": [
+      "Each arm works independently",
+      "The offset load trains shoulder stability",
+      "Core strength built in"
+    ],
+    "programmingContext": "Push Day → Shoulders (primary compound lift)",
+    "setupStepCount": 2
+  },
+  "double-kettlebell-push-press": {
+    "quickCue": "Rack → Short dip → Drive legs → Press to lockout",
+    "breathing": "Brace at the rack, exhale as you drive and press, inhale as the bells return.",
+    "commonMistakes": [
+      "Dipping too deep, turning it into a squat.",
+      "Pausing between the drive and the press.",
+      "Letting the heels come up during the dip."
+    ],
+    "safetyNotes": [
+      "Absorb the bells back to the rack with soft knees instead of letting them crash onto your shoulders."
+    ],
+    "bestFor": "Overhead power and heavier-than-strict pressing",
+    "whyUseIt": [
+      "Leg drive lets you handle more weight than a strict press",
+      "Trains power transfer from legs to arms",
+      "Builds lockout strength"
+    ],
+    "programmingContext": "Push Day → Shoulders (power)"
+  },
+  "double-kettlebell-split-jerk": {
+    "quickCue": "Rack → Dip → Drive → Split under → Recover feet",
+    "breathing": "Breathe in at the rack, exhale sharply as you drive, reset at lockout.",
+    "commonMistakes": [
+      "Splitting too short or too wide.",
+      "Pressing out instead of dropping under.",
+      "Not bringing the feet back together before lowering the bells."
+    ],
+    "safetyNotes": [
+      "Practice the split footwork without weight first."
+    ],
+    "bestFor": "Advanced overhead power",
+    "whyUseIt": [
+      "The split allows the heaviest overhead loads",
+      "Trains coordination and speed",
+      "Transfers to barbell jerks"
+    ],
+    "programmingContext": "Push Day → Shoulders (power)"
+  },
+  "dumbbell-push-press": {
+    "quickCue": "Dumbbells at shoulders → Dip → Drive → Press",
+    "breathing": "Brace before the dip, exhale as you drive the dumbbells up.",
+    "commonMistakes": [
+      "Dipping forward so the knees shoot ahead.",
+      "Pressing before the legs finish driving.",
+      "Leaning back at lockout."
+    ],
+    "safetyNotes": [
+      "Lower the dumbbells to your shoulders under control, bending your knees slightly to absorb them."
+    ],
+    "bestFor": "Overhead power with dumbbells",
+    "whyUseIt": [
+      "More load than a strict dumbbell press",
+      "Teaches leg-to-arm power transfer",
+      "Each arm works independently"
+    ],
+    "programmingContext": "Push Day → Shoulders (power)"
+  },
+  "dumbbell-upright-row": {
+    "quickCue": "Dumbbells in front → Elbows lead up → Stop at chest",
+    "breathing": "Exhale as you pull up, inhale as you lower.",
+    "commonMistakes": [
+      "Pulling above chest height.",
+      "Leaning back to lift more weight.",
+      "Letting the wrists lead instead of the elbows."
+    ],
+    "safetyNotes": [
+      "Stop at chest height if you feel pinching in the front of the shoulder."
+    ],
+    "bestFor": "Side delts and traps",
+    "whyUseIt": [
+      "Dumbbells allow a freer, more shoulder-friendly path than a bar",
+      "Trains the side delts and traps together",
+      "Simple to learn with light dumbbells"
+    ],
+    "programmingContext": "Push Day → Shoulders (accessory)"
+  },
+  "ez-bar-front-raise": {
+    "quickCue": "Straight arms → Raise to eye level → Lower slow",
+    "breathing": "Exhale as you raise the bar, inhale as you lower it.",
+    "commonMistakes": [
+      "Swinging the bar up with the hips.",
+      "Raising the bar too high.",
+      "Shrugging the traps."
+    ],
+    "safetyNotes": [
+      "Use a light weight and keep a slight bend in the elbows."
+    ],
+    "bestFor": "Front delt isolation",
+    "whyUseIt": [
+      "Isolates the front delts",
+      "The angled grip is easier on the wrists",
+      "Adds front delt volume"
+    ],
+    "programmingContext": "Push Day → Shoulders (isolation)"
+  },
+  "ez-bar-shrug": {
+    "quickCue": "Stand tall → Shrug straight up → Hold → Lower",
+    "breathing": "Exhale as you shrug, inhale as you lower.",
+    "commonMistakes": [
+      "Rolling the shoulders.",
+      "Using the arms to lift.",
+      "Moving through a partial range."
+    ],
+    "safetyNotes": [
+      "Keep the neck neutral - don't push the chin forward as you shrug."
+    ],
+    "bestFor": "Upper trap development",
+    "whyUseIt": [
+      "A simple way to add trap volume",
+      "The EZ-bar grip is comfortable on the wrists",
+      "Easy to progress in small increments"
+    ],
+    "programmingContext": "Pull Day → Traps"
+  },
+  "ez-bar-upright-row": {
+    "quickCue": "Shoulder-width grip → Elbows lead → Bar to chest",
+    "breathing": "Exhale as you pull up, inhale as you lower.",
+    "commonMistakes": [
+      "Gripping too narrow.",
+      "Pulling above chest height.",
+      "Swinging the torso."
+    ],
+    "safetyNotes": [
+      "Use a shoulder-width grip and stop at mid-chest to protect the shoulders."
+    ],
+    "bestFor": "Side delts and traps",
+    "whyUseIt": [
+      "The EZ-bar reduces wrist strain compared to a straight bar",
+      "Trains the side delts and traps together",
+      "Easy to load in small increments"
+    ],
+    "programmingContext": "Push Day → Shoulders (accessory)"
+  },
+  "handstand-push-ups": {
+    "quickCue": "Handstand at wall → Head to floor → Press up",
+    "breathing": "Inhale as you lower, exhale as you press back up.",
+    "commonMistakes": [
+      "Flaring the elbows out wide.",
+      "Arching the lower back heavily.",
+      "Dropping the head too quickly into the floor."
+    ],
+    "safetyNotes": [
+      "Use a padded surface under your head and lower slowly.",
+      "Build strength with pike push-ups first."
+    ],
+    "bestFor": "Advanced bodyweight shoulder strength",
+    "whyUseIt": [
+      "The hardest bodyweight vertical press",
+      "Builds shoulder and triceps strength",
+      "Also trains balance and body control"
+    ],
+    "programmingContext": "Push Day → Shoulders (advanced)",
+    "setupStepCount": 2
+  },
+  "kettlebell-halo": {
+    "quickCue": "Bell upside-down → Circle around head → Switch direction",
+    "breathing": "Breathe steadily; exhale as the bell passes behind your head.",
+    "commonMistakes": [
+      "Arching the lower back.",
+      "Making circles too big or too small.",
+      "Moving the head instead of the bell."
+    ],
+    "safetyNotes": [
+      "Use a light kettlebell and keep a firm grip on the horns."
+    ],
+    "bestFor": "Shoulder mobility and warm-up",
+    "whyUseIt": [
+      "Takes the shoulders through a full range",
+      "Great warm-up before pressing",
+      "Also trains core stability"
+    ],
+    "programmingContext": "Push Day → Shoulders (warm-up)"
+  },
+  "kettlebell-shrug": {
+    "quickCue": "Bells at sides → Shrug up → Hold → Lower",
+    "breathing": "Exhale as you shrug, inhale as you lower.",
+    "commonMistakes": [
+      "Rolling the shoulders.",
+      "Bending the elbows.",
+      "Using partial range."
+    ],
+    "safetyNotes": [
+      "Keep your neck neutral and the movement straight up and down."
+    ],
+    "bestFor": "Trap development",
+    "whyUseIt": [
+      "Simple trap work when you only have kettlebells",
+      "Builds grip strength at the same time",
+      "Easy to add to a kettlebell circuit"
+    ],
+    "programmingContext": "Pull Day → Traps"
+  },
+  "kettlebell-sumo-high-pull": {
+    "quickCue": "Wide stance → Drive hips → Pull bell to chest",
+    "breathing": "Exhale as you drive and pull, inhale as the bell lowers.",
+    "commonMistakes": [
+      "Pulling with the arms before the hips drive.",
+      "Rounding the back at the bottom.",
+      "Pulling above chin height."
+    ],
+    "safetyNotes": [
+      "Keep the bell close to your body so it doesn't swing forward."
+    ],
+    "bestFor": "Traps and hip power",
+    "whyUseIt": [
+      "Combines hip drive with an upper-body pull",
+      "Builds traps and power",
+      "Good conditioning move"
+    ],
+    "programmingContext": "Pull Day → Traps (power)"
+  },
+  "one-arm-dumbbell-push-press": {
+    "quickCue": "Dumbbell at shoulder → Dip → Drive → Lock out",
+    "breathing": "Brace before the dip, exhale as you drive up.",
+    "commonMistakes": [
+      "Leaning away from the dumbbell.",
+      "Pressing before the legs finish driving.",
+      "Soft elbow at lockout."
+    ],
+    "safetyNotes": [
+      "Keep your free hand out for balance and brace your core against the uneven load."
+    ],
+    "bestFor": "Unilateral overhead power",
+    "whyUseIt": [
+      "Trains each side alone",
+      "Core has to resist side bending",
+      "More load than a strict press"
+    ],
+    "programmingContext": "Push Day → Shoulders (unilateral)"
+  },
+  "one-arm-kettlebell-bottoms-up-press": {
+    "quickCue": "Bell upside-down → Crush grip → Press slowly",
+    "breathing": "Exhale slowly as you press, inhale as you lower.",
+    "commonMistakes": [
+      "Loosening the grip so the bell tips over.",
+      "Letting the wrist bend.",
+      "Rushing the press."
+    ],
+    "safetyNotes": [
+      "Use a light bell and keep your head out of the bell's path in case it tips."
+    ],
+    "bestFor": "Shoulder stability and grip",
+    "whyUseIt": [
+      "The balancing bell forces perfect wrist and shoulder alignment",
+      "Builds grip strength",
+      "Great for shoulder health"
+    ],
+    "programmingContext": "Push Day → Shoulders (stability)",
+    "setupStepCount": 2
+  },
+  "one-arm-kettlebell-push-press": {
+    "quickCue": "Rack → Dip → Drive → Lock out overhead",
+    "breathing": "Brace in the rack, exhale as you drive the bell up.",
+    "commonMistakes": [
+      "Leaning to the side as the bell goes up.",
+      "Dipping so deep it becomes a squat.",
+      "Letting the bell crash back into the rack."
+    ],
+    "safetyNotes": [
+      "Absorb the bell back to the rack with soft knees."
+    ],
+    "bestFor": "Unilateral overhead power",
+    "whyUseIt": [
+      "Heavier than a strict press",
+      "Core stability challenge",
+      "Trains leg-to-arm power transfer"
+    ],
+    "programmingContext": "Push Day → Shoulders (unilateral)"
+  },
+  "one-arm-kettlebell-shoulder-press": {
+    "quickCue": "Rack → Brace → Press overhead → Lower to rack",
+    "breathing": "Brace at the rack, exhale as you press, inhale on the way down.",
+    "commonMistakes": [
+      "Leaning away from the working arm.",
+      "Letting the elbow flare out wide.",
+      "Bending the wrist."
+    ],
+    "safetyNotes": [
+      "Squeeze your glutes and brace your abs to avoid arching the lower back."
+    ],
+    "bestFor": "Unilateral shoulder strength",
+    "whyUseIt": [
+      "Trains each shoulder alone",
+      "Core has to resist side bending",
+      "Natural pressing path for the shoulder"
+    ],
+    "programmingContext": "Push Day → Shoulders"
+  },
+  "pike-push-ups": {
+    "quickCue": "Hips high → Head toward floor → Press up",
+    "breathing": "Inhale as you lower, exhale as you press.",
+    "commonMistakes": [
+      "Letting the hips drop.",
+      "Flaring the elbows out.",
+      "Moving the head forward past the hands."
+    ],
+    "safetyNotes": [
+      "Lower under control and put a mat under your head."
+    ],
+    "bestFor": "Bodyweight overhead pressing strength",
+    "whyUseIt": [
+      "Trains the vertical press with no equipment",
+      "Stepping stone to handstand push-ups",
+      "Raise the feet to make it harder"
+    ],
+    "programmingContext": "Push Day → Shoulders (bodyweight)"
+  },
+  "planche": {
+    "quickCue": "Lean forward → Straight arms → Lift feet → Hold",
+    "breathing": "Breathe shallowly and steadily while holding - don't hold your breath.",
+    "commonMistakes": [
+      "Bending the elbows.",
+      "Letting the hips pike up.",
+      "Not leaning forward enough."
+    ],
+    "safetyNotes": [
+      "Progress slowly through tuck and straddle variations - this puts extreme stress on the wrists, elbows, and shoulders.",
+      "Warm up your wrists thoroughly before training it."
+    ],
+    "bestFor": "Elite calisthenics shoulder strength",
+    "whyUseIt": [
+      "Builds huge front delt strength",
+      "Develops straight-arm strength",
+      "A skill goal that motivates long-term training"
+    ],
+    "programmingContext": "Push Day → Shoulders (calisthenics skill)"
+  },
+  "push-jerk": {
+    "quickCue": "Front rack → Dip → Drive → Punch under → Stand",
+    "breathing": "Breathe in and brace in the rack, exhale on the drive.",
+    "commonMistakes": [
+      "Pressing out instead of dropping under the bar.",
+      "Dipping forward onto the toes.",
+      "Catching the bar with soft elbows."
+    ],
+    "safetyNotes": [
+      "Learn to bail a missed jerk forward safely and use bumper plates."
+    ],
+    "bestFor": "Overhead power",
+    "whyUseIt": [
+      "Moves heavy loads overhead",
+      "Trains explosive hip and leg drive",
+      "Core Olympic lifting skill"
+    ],
+    "programmingContext": "Push Day → Shoulders (power)"
+  },
+  "push-press": {
+    "quickCue": "Rack → Short dip → Drive → Press to lockout",
+    "breathing": "Brace before the dip, exhale as you drive the bar overhead.",
+    "commonMistakes": [
+      "Dipping so deep it becomes a squat.",
+      "Pausing between the dip and the drive.",
+      "Pushing the head through too late."
+    ],
+    "safetyNotes": [
+      "Absorb the bar back to your shoulders with soft knees."
+    ],
+    "bestFor": "Overhead strength and power",
+    "whyUseIt": [
+      "Handles more weight than a strict press",
+      "Strengthens the lockout",
+      "Teaches leg-to-arm power transfer"
+    ],
+    "programmingContext": "Push Day → Shoulders (primary compound lift)"
+  },
+  "ring-face-pull": {
+    "quickCue": "Lean back → Pull rings to face → Elbows high",
+    "breathing": "Exhale as you pull, inhale as you lower back.",
+    "commonMistakes": [
+      "Letting the hips sag.",
+      "Pulling to the chest instead of the face.",
+      "Dropping the elbows."
+    ],
+    "safetyNotes": [
+      "Check the ring straps are secure before leaning back."
+    ],
+    "bestFor": "Rear delts and shoulder health",
+    "whyUseIt": [
+      "Trains the rear delts and rotator cuff",
+      "Scale difficulty with your body angle",
+      "Helps balance heavy pressing"
+    ],
+    "programmingContext": "Pull Day → Rear Delts"
+  },
+  "seated-barbell-overhead-press": {
+    "quickCue": "Sit tall → Bar at chin → Press overhead",
+    "breathing": "Brace before each rep, exhale as you press, inhale on the way down.",
+    "commonMistakes": [
+      "Arching the lower back off the pad.",
+      "Pressing the bar forward instead of straight up.",
+      "Flaring the elbows out too early."
+    ],
+    "safetyNotes": [
+      "Use a rack at the right height or a spotter to unrack the bar."
+    ],
+    "bestFor": "Strict shoulder strength",
+    "whyUseIt": [
+      "Sitting removes leg drive for a strict press",
+      "Easy to load heavily",
+      "Builds front and side delts"
+    ],
+    "programmingContext": "Push Day → Shoulders (primary compound lift)"
+  },
+  "seated-dumbbell-lateral-raise": {
+    "quickCue": "Sit tall → Raise to shoulder height → Lower slow",
+    "breathing": "Exhale as you raise, inhale as you lower.",
+    "commonMistakes": [
+      "Swinging the torso.",
+      "Shrugging the shoulders.",
+      "Raising above shoulder height."
+    ],
+    "safetyNotes": [
+      "Keep the weight light enough to control through the whole range."
+    ],
+    "bestFor": "Strict side delt isolation",
+    "whyUseIt": [
+      "Sitting removes momentum",
+      "Isolates the side delts",
+      "Builds shoulder width"
+    ],
+    "programmingContext": "Push Day → Shoulders (isolation)"
+  },
+  "seated-smith-machine-shoulder-press": {
+    "quickCue": "Bench in Smith → Bar at chin → Press → Lower",
+    "breathing": "Exhale as you press, inhale as you lower.",
+    "commonMistakes": [
+      "Placing the bench so the bar hits the face.",
+      "Arching the lower back.",
+      "Going only partway down."
+    ],
+    "safetyNotes": [
+      "Set the safety stops before starting."
+    ],
+    "bestFor": "Stable shoulder pressing",
+    "whyUseIt": [
+      "The fixed path lets you push close to failure safely",
+      "Easy for beginners",
+      "Isolates the delts"
+    ],
+    "programmingContext": "Push Day → Shoulders",
+    "setupStepCount": 3
+  },
+  "split-jerk": {
+    "quickCue": "Rack → Dip → Drive → Split under → Recover",
+    "breathing": "Breathe in and brace in the rack, exhale on the drive.",
+    "commonMistakes": [
+      "Splitting too short.",
+      "Pressing out instead of dropping under.",
+      "Not recovering front foot first."
+    ],
+    "safetyNotes": [
+      "Use bumper plates and learn to bail forward safely."
+    ],
+    "bestFor": "Maximal overhead lifting",
+    "whyUseIt": [
+      "The strongest overhead lift",
+      "Trains speed and coordination",
+      "Competition Olympic lift"
+    ],
+    "programmingContext": "Push Day → Shoulders (Olympic lifting)"
+  },
+  "trx-face-pull": {
+    "quickCue": "Lean back → Pull hands to face → Elbows high",
+    "breathing": "Exhale as you pull, inhale as you return.",
+    "commonMistakes": [
+      "Letting the hips sag toward the floor.",
+      "Dropping the elbows below shoulder height.",
+      "Using momentum to swing back up."
+    ],
+    "safetyNotes": [
+      "Check the anchor point is secure before leaning back."
+    ],
+    "bestFor": "Rear delts and posture",
+    "whyUseIt": [
+      "Bodyweight rear delt work",
+      "Scale difficulty with your body angle",
+      "Good shoulder-health exercise"
+    ],
+    "programmingContext": "Pull Day → Rear Delts"
+  },
+  "trx-y-fly": {
+    "quickCue": "Lean back → Straight arms up into a Y → Lower slow",
+    "breathing": "Exhale as you raise into the Y, inhale as you lower back.",
+    "commonMistakes": [
+      "Bending the elbows to make it easier.",
+      "Letting the hips sag toward the floor.",
+      "Shrugging the shoulders toward the ears."
+    ],
+    "safetyNotes": [
+      "Start more upright - small changes in body angle make this much harder."
+    ],
+    "bestFor": "Lower traps and rear delts",
+    "whyUseIt": [
+      "Strengthens the often-weak lower traps",
+      "Improves shoulder health for overhead work",
+      "Helps counter a hunched posture"
+    ],
+    "programmingContext": "Pull Day → Rear Delts (shoulder health)"
+  }
+}

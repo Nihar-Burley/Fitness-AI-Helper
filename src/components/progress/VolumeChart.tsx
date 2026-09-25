@@ -1,6 +1,6 @@
 "use client";
 
-import { Bar, BarChart, ResponsiveContainer, Tooltip, XAxis, YAxis, CartesianGrid } from "recharts";
+import { Bar, BarChart, Cell, ResponsiveContainer, Tooltip, XAxis, YAxis, CartesianGrid } from "recharts";
 import type { WeeklyPoint } from "@/lib/progress/overview";
 
 export function VolumeChart({ data }: { data: WeeklyPoint[] }) {
@@ -15,26 +15,40 @@ export function VolumeChart({ data }: { data: WeeklyPoint[] }) {
   }
 
   return (
-    <div className="h-48 rounded-xl border border-border bg-card p-3" role="img" aria-label="Weekly training volume in kilograms over the last 8 weeks">
-      <ResponsiveContainer width="100%" height="100%">
-        <BarChart data={data} margin={{ top: 8, right: 8, left: 0, bottom: 0 }}>
-          <CartesianGrid strokeDasharray="3 3" stroke="var(--border)" vertical={false} />
-          <XAxis dataKey="weekLabel" tick={{ fontSize: 11, fill: "var(--muted-foreground)" }} tickLine={false} axisLine={false} />
-          <YAxis tick={{ fontSize: 11, fill: "var(--muted-foreground)" }} tickLine={false} axisLine={false} width={40} />
-          <Tooltip
-            cursor={{ fill: "var(--muted)" }}
-            formatter={(value) => [`${Number(value).toLocaleString()} kg`, "Volume"]}
-            contentStyle={{
-              fontSize: 12,
-              borderRadius: 10,
-              backgroundColor: "var(--popover)",
-              color: "var(--popover-foreground)",
-              border: "1px solid var(--border)",
-            }}
-          />
-          <Bar dataKey="volume" fill="var(--chart-1)" radius={[4, 4, 0, 0]} />
-        </BarChart>
-      </ResponsiveContainer>
+    <div className="rounded-xl border border-border bg-card p-3">
+      <div
+        className="h-48"
+        role="img"
+        aria-label="Weekly training volume in kilograms over the last 8 weeks, with this week highlighted"
+      >
+        <ResponsiveContainer width="100%" height="100%">
+          <BarChart data={data} margin={{ top: 8, right: 8, left: 0, bottom: 0 }}>
+            <CartesianGrid strokeDasharray="3 3" stroke="var(--border)" vertical={false} />
+            <XAxis dataKey="weekLabel" tick={{ fontSize: 11, fill: "var(--muted-foreground)" }} tickLine={false} axisLine={false} />
+            <YAxis tick={{ fontSize: 11, fill: "var(--muted-foreground)" }} tickLine={false} axisLine={false} width={40} />
+            <Tooltip
+              cursor={{ fill: "var(--muted)" }}
+              formatter={(value) => [`${Number(value).toLocaleString()} kg`, "Volume"]}
+              contentStyle={{
+                fontSize: 12,
+                borderRadius: 10,
+                backgroundColor: "var(--popover)",
+                color: "var(--popover-foreground)",
+                border: "1px solid var(--border)",
+              }}
+            />
+            <Bar dataKey="volume" radius={[4, 4, 0, 0]}>
+              {data.map((entry, i) => (
+                <Cell key={entry.weekLabel} fill={i === data.length - 1 ? "var(--primary)" : "var(--chart-1)"} />
+              ))}
+            </Bar>
+          </BarChart>
+        </ResponsiveContainer>
+      </div>
+      <p className="mt-1 flex items-center justify-end gap-1.5 text-xs text-muted-foreground">
+        <span className="size-2 rounded-full" style={{ background: "var(--primary)" }} aria-hidden />
+        This week
+      </p>
     </div>
   );
 }

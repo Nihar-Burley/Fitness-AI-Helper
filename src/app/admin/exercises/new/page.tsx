@@ -1,4 +1,10 @@
+import type { Metadata } from "next";
 import { ExerciseForm, BLANK_EXERCISE } from "@/components/admin/ExerciseForm";
+
+export const metadata: Metadata = {
+  title: "New Exercise",
+  robots: { index: false, follow: false },
+};
 
 export default function NewExercisePage() {
   return (

@@ -1,0 +1,4742 @@
+{
+  "source": "REPDB",
+  "releaseTag": "free-400-2026-07",
+  "assetUrl": "https://github.com/RepDB/exercise-dataset/releases/download/free-400-2026-07/repdb-free.zip",
+  "archiveSha256": "cc442d46ed71a69ce49ddd0f39bb7792d15fa3dabe89d12c7d86ff6e5d7caf98",
+  "datasetSchemaVersion": 3,
+  "datasetGeneratedAt": "2026-07-18T12:48:53Z",
+  "importedAt": "2026-09-21T17:01:03.875Z",
+  "licence": {
+    "name": "RepDB Free Tier License v1.0",
+    "bundledFile": "LICENSE.md (inside the release archive)",
+    "inAppUseOnly": true,
+    "noRedistributionAsDataset": true,
+    "noGenerativeAiDerivation": true
+  },
+  "attribution": {
+    "markdown": "Exercise data by [RepDB](https://repdb.co/free-exercise-dataset)",
+    "html": "Exercise data by <a href=\"https://repdb.co/free-exercise-dataset\">RepDB (repdb.co)</a>",
+    "plainText": "Exercise data by RepDB (repdb.co)\nhttps://repdb.co/free-exercise-dataset"
+  },
+  "counts": {
+    "exercisesInDataset": 400,
+    "exercisesWithImages": 400,
+    "exercisesUsingImageAlias": 4,
+    "imagesWritten": 0,
+    "imagesUnchanged": 753,
+    "imagesMissing": 0
+  },
+  "missingImages": [],
+  "exercises": [
+    {
+      "repdbId": "ab-wheel-rollout",
+      "nameEn": "Ab Wheel Rollout",
+      "poses": [
+        "start",
+        "peak"
+      ],
+      "files": [
+        "ab-wheel-rollout-start.webp",
+        "ab-wheel-rollout-peak.webp"
+      ]
+    },
+    {
+      "repdbId": "air-bike",
+      "nameEn": "Air Bike",
+      "poses": [
+        "main"
+      ],
+      "files": [
+        "air-bike-main.webp"
+      ]
+    },
+    {
+      "repdbId": "archer-pull-ups",
+      "nameEn": "Archer Pull Ups",
+      "poses": [
+        "start",
+        "peak"
+      ],
+      "files": [
+        "archer-pull-ups-start.webp",
+        "archer-pull-ups-peak.webp"
+      ]
+    },
+    {
+      "repdbId": "archer-push-ups",
+      "nameEn": "Archer Push Ups",
+      "poses": [
+        "start",
+        "peak"
+      ],
+      "files": [
+        "archer-push-ups-start.webp",
+        "archer-push-ups-peak.webp"
+      ]
+    },
+    {
+      "repdbId": "arnold-press",
+      "nameEn": "Arnold Press",
+      "poses": [
+        "start",
+        "peak"
+      ],
+      "files": [
+        "arnold-press-start.webp",
+        "arnold-press-peak.webp"
+      ]
+    },
+    {
+      "repdbId": "assisted-dips",
+      "nameEn": "Machine Assisted Dips",
+      "poses": [
+        "start",
+        "peak"
+      ],
+      "files": [
+        "assisted-dips-start.webp",
+        "assisted-dips-peak.webp"
+      ]
+    },
+    {
+      "repdbId": "assisted-pull-ups",
+      "nameEn": "Assisted Pull Ups",
+      "poses": [
+        "start",
+        "peak"
+      ],
+      "files": [
+        "assisted-pull-ups-start.webp",
+        "assisted-pull-ups-peak.webp"
+      ]
+    },
+    {
+      "repdbId": "back-extension",
+      "nameEn": "Back Extension",
+      "poses": [
+        "start",
+        "peak"
+      ],
+      "files": [
+        "back-extension-start.webp",
+        "back-extension-peak.webp"
+      ]
+    },
+    {
+      "repdbId": "ball-leg-curl",
+      "nameEn": "Stability Ball Leg Curl",
+      "poses": [
+        "start",
+        "peak"
+      ],
+      "files": [
+        "ball-leg-curl-start.webp",
+        "ball-leg-curl-peak.webp"
+      ]
+    },
+    {
+      "repdbId": "ball-pike",
+      "nameEn": "Ball Pike",
+      "poses": [
+        "start",
+        "peak"
+      ],
+      "files": [
+        "ball-pike-start.webp",
+        "ball-pike-peak.webp"
+      ]
+    },
+    {
+      "repdbId": "band-assisted-pull-ups",
+      "nameEn": "Band Assisted Pull Ups",
+      "poses": [
+        "start",
+        "peak"
+      ],
+      "files": [
+        "band-assisted-pull-ups-start.webp",
+        "band-assisted-pull-ups-peak.webp"
+      ]
+    },
+    {
+      "repdbId": "band-pull-apart",
+      "nameEn": "Band Pull Apart",
+      "poses": [
+        "start",
+        "peak"
+      ],
+      "files": [
+        "band-pull-apart-start.webp",
+        "band-pull-apart-peak.webp"
+      ]
+    },
+    {
+      "repdbId": "banded-adductor-stretch",
+      "nameEn": "Banded Adductor Stretch",
+      "poses": [
+        "main"
+      ],
+      "files": [
+        "banded-adductor-stretch-main.webp"
+      ]
+    },
+    {
+      "repdbId": "banded-ankle-stretch",
+      "nameEn": "Banded Ankle Stretch",
+      "poses": [
+        "main"
+      ],
+      "files": [
+        "banded-ankle-stretch-main.webp"
+      ]
+    },
+    {
+      "repdbId": "banded-calf-stretch",
+      "nameEn": "Banded Calf Stretch",
+      "poses": [
+        "main"
+      ],
+      "files": [
+        "banded-calf-stretch-main.webp"
+      ]
+    },
+    {
+      "repdbId": "banded-chest-stretch",
+      "nameEn": "Banded Chest Stretch",
+      "poses": [
+        "main"
+      ],
+      "files": [
+        "banded-chest-stretch-main.webp"
+      ]
+    },
+    {
+      "repdbId": "banded-clamshell",
+      "nameEn": "Banded Clamshell",
+      "poses": [
+        "start",
+        "peak"
+      ],
+      "files": [
+        "banded-clamshell-start.webp",
+        "banded-clamshell-peak.webp"
+      ]
+    },
+    {
+      "repdbId": "banded-figure-4-stretch",
+      "nameEn": "Banded Figure-4 Stretch",
+      "poses": [
+        "main"
+      ],
+      "files": [
+        "banded-figure-4-stretch-main.webp"
+      ]
+    },
+    {
+      "repdbId": "banded-fire-hydrant",
+      "nameEn": "Banded Fire Hydrant",
+      "poses": [
+        "start",
+        "peak"
+      ],
+      "files": [
+        "banded-fire-hydrant-start.webp",
+        "banded-fire-hydrant-peak.webp"
+      ]
+    },
+    {
+      "repdbId": "banded-glute-bridge",
+      "nameEn": "Banded Glute Bridge",
+      "poses": [
+        "start",
+        "peak"
+      ],
+      "files": [
+        "banded-glute-bridge-start.webp",
+        "banded-glute-bridge-peak.webp"
+      ]
+    },
+    {
+      "repdbId": "banded-good-morning",
+      "nameEn": "Banded Good Morning",
+      "poses": [
+        "start",
+        "peak"
+      ],
+      "files": [
+        "banded-good-morning-start.webp",
+        "banded-good-morning-peak.webp"
+      ]
+    },
+    {
+      "repdbId": "banded-hamstring-stretch",
+      "nameEn": "Banded Hamstring Stretch",
+      "poses": [
+        "main"
+      ],
+      "files": [
+        "banded-hamstring-stretch-main.webp"
+      ]
+    },
+    {
+      "repdbId": "banded-hip-thrust",
+      "nameEn": "Banded Hip Thrust",
+      "poses": [
+        "start",
+        "peak"
+      ],
+      "files": [
+        "banded-hip-thrust-start.webp",
+        "banded-hip-thrust-peak.webp"
+      ]
+    },
+    {
+      "repdbId": "banded-it-band-stretch",
+      "nameEn": "Banded IT-Band Stretch",
+      "poses": [
+        "main"
+      ],
+      "files": [
+        "banded-it-band-stretch-main.webp"
+      ]
+    },
+    {
+      "repdbId": "banded-kneeling-hip-thrust",
+      "nameEn": "Banded Kneeling Hip Thrust",
+      "poses": [
+        "start",
+        "peak"
+      ],
+      "files": [
+        "banded-kneeling-hip-thrust-start.webp",
+        "banded-kneeling-hip-thrust-peak.webp"
+      ]
+    },
+    {
+      "repdbId": "banded-lat-stretch",
+      "nameEn": "Banded Lat Stretch",
+      "poses": [
+        "main"
+      ],
+      "files": [
+        "banded-lat-stretch-main.webp"
+      ]
+    },
+    {
+      "repdbId": "banded-lateral-walk",
+      "nameEn": "Banded Lateral Walk",
+      "poses": [
+        "start",
+        "peak"
+      ],
+      "files": [
+        "banded-lateral-walk-start.webp",
+        "banded-lateral-walk-peak.webp"
+      ]
+    },
+    {
+      "repdbId": "banded-rear-delt-stretch",
+      "nameEn": "Banded Rear Delt Stretch",
+      "poses": [
+        "main"
+      ],
+      "files": [
+        "banded-rear-delt-stretch-main.webp"
+      ]
+    },
+    {
+      "repdbId": "banded-romanian-deadlift",
+      "nameEn": "Banded Romanian Deadlift",
+      "poses": [
+        "start",
+        "peak"
+      ],
+      "files": [
+        "banded-romanian-deadlift-start.webp",
+        "banded-romanian-deadlift-peak.webp"
+      ]
+    },
+    {
+      "repdbId": "banded-seated-hip-abduction",
+      "nameEn": "Banded Seated Hip Abduction",
+      "poses": [
+        "start",
+        "peak"
+      ],
+      "files": [
+        "banded-seated-hip-abduction-start.webp",
+        "banded-seated-hip-abduction-peak.webp"
+      ]
+    },
+    {
+      "repdbId": "banded-shoulder-stretch",
+      "nameEn": "Banded Shoulder Stretch",
+      "poses": [
+        "main"
+      ],
+      "files": [
+        "banded-shoulder-stretch-main.webp"
+      ]
+    },
+    {
+      "repdbId": "banded-squat",
+      "nameEn": "Banded Squat",
+      "poses": [
+        "start",
+        "peak"
+      ],
+      "files": [
+        "banded-squat-start.webp",
+        "banded-squat-peak.webp"
+      ]
+    },
+    {
+      "repdbId": "banded-standing-curl",
+      "nameEn": "Banded Standing Curl",
+      "poses": [
+        "start",
+        "peak"
+      ],
+      "files": [
+        "banded-standing-curl-start.webp",
+        "banded-standing-curl-peak.webp"
+      ]
+    },
+    {
+      "repdbId": "banded-standing-hip-abduction",
+      "nameEn": "Banded Standing Hip Abduction",
+      "poses": [
+        "start",
+        "peak"
+      ],
+      "files": [
+        "banded-standing-hip-abduction-start.webp",
+        "banded-standing-hip-abduction-peak.webp"
+      ]
+    },
+    {
+      "repdbId": "banded-standing-hip-adduction",
+      "nameEn": "Banded Standing Hip Adduction",
+      "poses": [
+        "start",
+        "peak"
+      ],
+      "files": [
+        "banded-standing-hip-adduction-start.webp",
+        "banded-standing-hip-adduction-peak.webp"
+      ]
+    },
+    {
+      "repdbId": "banded-triceps-stretch",
+      "nameEn": "Banded Triceps Stretch",
+      "poses": [
+        "main"
+      ],
+      "files": [
+        "banded-triceps-stretch-main.webp"
+      ]
+    },
+    {
+      "repdbId": "barbell-ab-rollout",
+      "nameEn": "Barbell Ab Rollout",
+      "poses": [
+        "start",
+        "peak"
+      ],
+      "files": [
+        "barbell-ab-rollout-start.webp",
+        "barbell-ab-rollout-peak.webp"
+      ]
+    },
+    {
+      "repdbId": "barbell-calf-raise",
+      "nameEn": "Barbell Calf Raise",
+      "poses": [
+        "start",
+        "peak"
+      ],
+      "files": [
+        "barbell-calf-raise-start.webp",
+        "barbell-calf-raise-peak.webp"
+      ]
+    },
+    {
+      "repdbId": "barbell-curl",
+      "nameEn": "Barbell Curl",
+      "poses": [
+        "start",
+        "peak"
+      ],
+      "files": [
+        "barbell-curl-start.webp",
+        "barbell-curl-peak.webp"
+      ]
+    },
+    {
+      "repdbId": "barbell-front-raise",
+      "nameEn": "Barbell Front Raise",
+      "poses": [
+        "start",
+        "peak"
+      ],
+      "files": [
+        "barbell-front-raise-start.webp",
+        "barbell-front-raise-peak.webp"
+      ]
+    },
+    {
+      "repdbId": "barbell-glute-bridge",
+      "nameEn": "Barbell Glute Bridge",
+      "poses": [
+        "start",
+        "peak"
+      ],
+      "files": [
+        "barbell-glute-bridge-start.webp",
+        "barbell-glute-bridge-peak.webp"
+      ]
+    },
+    {
+      "repdbId": "barbell-lunge",
+      "nameEn": "Barbell Lunge",
+      "imageAlias": "barbell-reverse-lunge",
+      "poses": [
+        "start",
+        "peak"
+      ],
+      "files": [
+        "barbell-lunge-start.webp",
+        "barbell-lunge-peak.webp"
+      ]
+    },
+    {
+      "repdbId": "barbell-overhead-extension",
+      "nameEn": "Barbell Overhead Extension",
+      "poses": [
+        "start",
+        "peak"
+      ],
+      "files": [
+        "barbell-overhead-extension-start.webp",
+        "barbell-overhead-extension-peak.webp"
+      ]
+    },
+    {
+      "repdbId": "barbell-preacher-curl",
+      "nameEn": "Barbell Preacher Curl",
+      "poses": [
+        "start",
+        "peak"
+      ],
+      "files": [
+        "barbell-preacher-curl-start.webp",
+        "barbell-preacher-curl-peak.webp"
+      ]
+    },
+    {
+      "repdbId": "barbell-pullover",
+      "nameEn": "Barbell Pullover",
+      "poses": [
+        "start",
+        "peak"
+      ],
+      "files": [
+        "barbell-pullover-start.webp",
+        "barbell-pullover-peak.webp"
+      ]
+    },
+    {
+      "repdbId": "barbell-rear-delt-row",
+      "nameEn": "Barbell Rear Delt Row",
+      "poses": [
+        "start",
+        "peak"
+      ],
+      "files": [
+        "barbell-rear-delt-row-start.webp",
+        "barbell-rear-delt-row-peak.webp"
+      ]
+    },
+    {
+      "repdbId": "barbell-reverse-lunge",
+      "nameEn": "Barbell Reverse Lunge",
+      "poses": [
+        "start",
+        "peak"
+      ],
+      "files": [
+        "barbell-reverse-lunge-start.webp",
+        "barbell-reverse-lunge-peak.webp"
+      ]
+    },
+    {
+      "repdbId": "barbell-row",
+      "nameEn": "Bent-Over Barbell Row",
+      "poses": [
+        "start",
+        "peak"
+      ],
+      "files": [
+        "barbell-row-start.webp",
+        "barbell-row-peak.webp"
+      ]
+    },
+    {
+      "repdbId": "battle-ropes",
+      "nameEn": "Battle Ropes",
+      "poses": [
+        "main"
+      ],
+      "files": [
+        "battle-ropes-main.webp"
+      ]
+    },
+    {
+      "repdbId": "behind-the-back-barbell-shrug",
+      "nameEn": "Behind the Back Barbell Shrug",
+      "poses": [
+        "start",
+        "peak"
+      ],
+      "files": [
+        "behind-the-back-barbell-shrug-start.webp",
+        "behind-the-back-barbell-shrug-peak.webp"
+      ]
+    },
+    {
+      "repdbId": "behind-the-neck-lat-pulldown",
+      "nameEn": "Behind-the-Neck Lat Pulldown",
+      "poses": [
+        "start",
+        "peak"
+      ],
+      "files": [
+        "behind-the-neck-lat-pulldown-start.webp",
+        "behind-the-neck-lat-pulldown-peak.webp"
+      ]
+    },
+    {
+      "repdbId": "behind-the-neck-press",
+      "nameEn": "Behind the Neck Press",
+      "poses": [
+        "start",
+        "peak"
+      ],
+      "files": [
+        "behind-the-neck-press-start.webp",
+        "behind-the-neck-press-peak.webp"
+      ]
+    },
+    {
+      "repdbId": "bench-adductor-stretch",
+      "nameEn": "Bench Adductor Stretch",
+      "poses": [
+        "main"
+      ],
+      "files": [
+        "bench-adductor-stretch-main.webp"
+      ]
+    },
+    {
+      "repdbId": "bench-ankle-stretch",
+      "nameEn": "Bench Ankle Stretch",
+      "poses": [
+        "main"
+      ],
+      "files": [
+        "bench-ankle-stretch-main.webp"
+      ]
+    },
+    {
+      "repdbId": "bench-bulgarian-split-stretch",
+      "nameEn": "Bench Bulgarian Split Stretch",
+      "poses": [
+        "main"
+      ],
+      "files": [
+        "bench-bulgarian-split-stretch-main.webp"
+      ]
+    },
+    {
+      "repdbId": "bench-calf-stretch",
+      "nameEn": "Bench Calf Stretch",
+      "poses": [
+        "main"
+      ],
+      "files": [
+        "bench-calf-stretch-main.webp"
+      ]
+    },
+    {
+      "repdbId": "bench-chest-stretch",
+      "nameEn": "Bench Chest Stretch",
+      "poses": [
+        "main"
+      ],
+      "files": [
+        "bench-chest-stretch-main.webp"
+      ]
+    },
+    {
+      "repdbId": "bench-childs-pose",
+      "nameEn": "Bench Child's Pose",
+      "poses": [
+        "main"
+      ],
+      "files": [
+        "bench-childs-pose-main.webp"
+      ]
+    },
+    {
+      "repdbId": "bench-couch-stretch",
+      "nameEn": "Bench Couch Stretch",
+      "poses": [
+        "main"
+      ],
+      "files": [
+        "bench-couch-stretch-main.webp"
+      ]
+    },
+    {
+      "repdbId": "bench-dips",
+      "nameEn": "Bench Dips",
+      "poses": [
+        "start",
+        "peak"
+      ],
+      "files": [
+        "bench-dips-start.webp",
+        "bench-dips-peak.webp"
+      ]
+    },
+    {
+      "repdbId": "bench-figure-4-glute-stretch",
+      "nameEn": "Bench Figure-4 Glute Stretch",
+      "poses": [
+        "main"
+      ],
+      "files": [
+        "bench-figure-4-glute-stretch-main.webp"
+      ]
+    },
+    {
+      "repdbId": "bench-hamstring-stretch",
+      "nameEn": "Bench Hamstring Stretch",
+      "poses": [
+        "main"
+      ],
+      "files": [
+        "bench-hamstring-stretch-main.webp"
+      ]
+    },
+    {
+      "repdbId": "bench-lat-stretch",
+      "nameEn": "Bench Lat Stretch",
+      "poses": [
+        "main"
+      ],
+      "files": [
+        "bench-lat-stretch-main.webp"
+      ]
+    },
+    {
+      "repdbId": "bench-leg-pull-in",
+      "nameEn": "Bench Leg Pull-In",
+      "poses": [
+        "start",
+        "peak"
+      ],
+      "files": [
+        "bench-leg-pull-in-start.webp",
+        "bench-leg-pull-in-peak.webp"
+      ]
+    },
+    {
+      "repdbId": "bench-press",
+      "nameEn": "Barbell Bench Press",
+      "poses": [
+        "start",
+        "peak"
+      ],
+      "files": [
+        "bench-press-start.webp",
+        "bench-press-peak.webp"
+      ]
+    },
+    {
+      "repdbId": "bench-pull",
+      "nameEn": "Bench Pull",
+      "poses": [
+        "start",
+        "peak"
+      ],
+      "files": [
+        "bench-pull-start.webp",
+        "bench-pull-peak.webp"
+      ]
+    },
+    {
+      "repdbId": "bent-arm-barbell-pullover",
+      "nameEn": "Bent Arm Barbell Pullover",
+      "poses": [
+        "start",
+        "peak"
+      ],
+      "files": [
+        "bent-arm-barbell-pullover-start.webp",
+        "bent-arm-barbell-pullover-peak.webp"
+      ]
+    },
+    {
+      "repdbId": "bent-arm-ez-bar-pullover",
+      "nameEn": "Bent-Arm EZ-Bar Pullover",
+      "poses": [
+        "start",
+        "peak"
+      ],
+      "files": [
+        "bent-arm-ez-bar-pullover-start.webp",
+        "bent-arm-ez-bar-pullover-peak.webp"
+      ]
+    },
+    {
+      "repdbId": "bent-over-db-row",
+      "nameEn": "Bent-Over Dumbbell Row",
+      "poses": [
+        "start",
+        "peak"
+      ],
+      "files": [
+        "bent-over-db-row-start.webp",
+        "bent-over-db-row-peak.webp"
+      ]
+    },
+    {
+      "repdbId": "bent-over-ez-bar-row",
+      "nameEn": "Bent-Over EZ-Bar Row",
+      "poses": [
+        "start",
+        "peak"
+      ],
+      "files": [
+        "bent-over-ez-bar-row-start.webp",
+        "bent-over-ez-bar-row-peak.webp"
+      ]
+    },
+    {
+      "repdbId": "bicep-curl",
+      "nameEn": "Dumbbell Bicep Curl",
+      "poses": [
+        "start",
+        "peak"
+      ],
+      "files": [
+        "bicep-curl-start.webp",
+        "bicep-curl-peak.webp"
+      ]
+    },
+    {
+      "repdbId": "bicycle-crunch",
+      "nameEn": "Bicycle Crunch",
+      "poses": [
+        "start",
+        "peak"
+      ],
+      "files": [
+        "bicycle-crunch-start.webp",
+        "bicycle-crunch-peak.webp"
+      ]
+    },
+    {
+      "repdbId": "bird-dog-hold",
+      "nameEn": "Bird Dog Hold",
+      "poses": [
+        "main"
+      ],
+      "files": [
+        "bird-dog-hold-main.webp"
+      ]
+    },
+    {
+      "repdbId": "bodyweight-calf-raise",
+      "nameEn": "Bodyweight Calf Raise",
+      "poses": [
+        "start",
+        "peak"
+      ],
+      "files": [
+        "bodyweight-calf-raise-start.webp",
+        "bodyweight-calf-raise-peak.webp"
+      ]
+    },
+    {
+      "repdbId": "bodyweight-good-morning",
+      "nameEn": "Bodyweight Good Morning",
+      "poses": [
+        "start",
+        "peak"
+      ],
+      "files": [
+        "bodyweight-good-morning-start.webp",
+        "bodyweight-good-morning-peak.webp"
+      ]
+    },
+    {
+      "repdbId": "bodyweight-lateral-raise",
+      "nameEn": "Bodyweight Lateral Raise",
+      "poses": [
+        "start",
+        "peak"
+      ],
+      "files": [
+        "bodyweight-lateral-raise-start.webp",
+        "bodyweight-lateral-raise-peak.webp"
+      ]
+    },
+    {
+      "repdbId": "bodyweight-overhead-press",
+      "nameEn": "Bodyweight Overhead Press",
+      "poses": [
+        "start",
+        "peak"
+      ],
+      "files": [
+        "bodyweight-overhead-press-start.webp",
+        "bodyweight-overhead-press-peak.webp"
+      ]
+    },
+    {
+      "repdbId": "bodyweight-squat",
+      "nameEn": "Bodyweight Squat",
+      "poses": [
+        "start",
+        "peak"
+      ],
+      "files": [
+        "bodyweight-squat-start.webp",
+        "bodyweight-squat-peak.webp"
+      ]
+    },
+    {
+      "repdbId": "box-jump",
+      "nameEn": "Box Jump",
+      "poses": [
+        "start",
+        "peak"
+      ],
+      "files": [
+        "box-jump-start.webp",
+        "box-jump-peak.webp"
+      ]
+    },
+    {
+      "repdbId": "box-squat",
+      "nameEn": "Box Squat",
+      "poses": [
+        "start",
+        "peak"
+      ],
+      "files": [
+        "box-squat-start.webp",
+        "box-squat-peak.webp"
+      ]
+    },
+    {
+      "repdbId": "bulgarian-split-squat",
+      "nameEn": "Bulgarian Split Squat",
+      "poses": [
+        "start",
+        "peak"
+      ],
+      "files": [
+        "bulgarian-split-squat-start.webp",
+        "bulgarian-split-squat-peak.webp"
+      ]
+    },
+    {
+      "repdbId": "burpees",
+      "nameEn": "Burpees",
+      "poses": [
+        "main"
+      ],
+      "files": [
+        "burpees-main.webp"
+      ]
+    },
+    {
+      "repdbId": "butterfly-stretch",
+      "nameEn": "Butterfly Stretch",
+      "poses": [
+        "main"
+      ],
+      "files": [
+        "butterfly-stretch-main.webp"
+      ]
+    },
+    {
+      "repdbId": "cable-bent-over-row",
+      "nameEn": "Cable Bent-Over Row",
+      "poses": [
+        "start",
+        "peak"
+      ],
+      "files": [
+        "cable-bent-over-row-start.webp",
+        "cable-bent-over-row-peak.webp"
+      ]
+    },
+    {
+      "repdbId": "cable-chest-press",
+      "nameEn": "Cable Chest Press",
+      "poses": [
+        "start",
+        "peak"
+      ],
+      "files": [
+        "cable-chest-press-start.webp",
+        "cable-chest-press-peak.webp"
+      ]
+    },
+    {
+      "repdbId": "cable-crunch",
+      "nameEn": "Cable Crunch",
+      "poses": [
+        "start",
+        "peak"
+      ],
+      "files": [
+        "cable-crunch-start.webp",
+        "cable-crunch-peak.webp"
+      ]
+    },
+    {
+      "repdbId": "cable-curl",
+      "nameEn": "Cable Curl",
+      "poses": [
+        "start",
+        "peak"
+      ],
+      "files": [
+        "cable-curl-start.webp",
+        "cable-curl-peak.webp"
+      ]
+    },
+    {
+      "repdbId": "cable-external-rotation",
+      "nameEn": "Cable External Rotation",
+      "poses": [
+        "start",
+        "peak"
+      ],
+      "files": [
+        "cable-external-rotation-start.webp",
+        "cable-external-rotation-peak.webp"
+      ]
+    },
+    {
+      "repdbId": "cable-fly",
+      "nameEn": "Cable Fly",
+      "poses": [
+        "start",
+        "peak"
+      ],
+      "files": [
+        "cable-fly-start.webp",
+        "cable-fly-peak.webp"
+      ]
+    },
+    {
+      "repdbId": "cable-front-raise",
+      "nameEn": "Cable Front Raise",
+      "poses": [
+        "start",
+        "peak"
+      ],
+      "files": [
+        "cable-front-raise-start.webp",
+        "cable-front-raise-peak.webp"
+      ]
+    },
+    {
+      "repdbId": "cable-hammer-curl",
+      "nameEn": "Cable Hammer Curl",
+      "poses": [
+        "start",
+        "peak"
+      ],
+      "files": [
+        "cable-hammer-curl-start.webp",
+        "cable-hammer-curl-peak.webp"
+      ]
+    },
+    {
+      "repdbId": "cable-kickback",
+      "nameEn": "Cable Glute Kickback",
+      "poses": [
+        "start",
+        "peak"
+      ],
+      "files": [
+        "cable-kickback-start.webp",
+        "cable-kickback-peak.webp"
+      ]
+    },
+    {
+      "repdbId": "cable-lateral-raise",
+      "nameEn": "Cable Lateral Raise",
+      "poses": [
+        "start",
+        "peak"
+      ],
+      "files": [
+        "cable-lateral-raise-start.webp",
+        "cable-lateral-raise-peak.webp"
+      ]
+    },
+    {
+      "repdbId": "cable-tricep-kickback",
+      "nameEn": "Cable Tricep Kickback",
+      "poses": [
+        "start",
+        "peak"
+      ],
+      "files": [
+        "cable-tricep-kickback-start.webp",
+        "cable-tricep-kickback-peak.webp"
+      ]
+    },
+    {
+      "repdbId": "cable-upright-row",
+      "nameEn": "Cable Upright Row",
+      "poses": [
+        "start",
+        "peak"
+      ],
+      "files": [
+        "cable-upright-row-start.webp",
+        "cable-upright-row-peak.webp"
+      ]
+    },
+    {
+      "repdbId": "cable-wrist-curl",
+      "nameEn": "Cable Wrist Curl",
+      "poses": [
+        "start",
+        "peak"
+      ],
+      "files": [
+        "cable-wrist-curl-start.webp",
+        "cable-wrist-curl-peak.webp"
+      ]
+    },
+    {
+      "repdbId": "captains-chair-knee-raise",
+      "nameEn": "Captain's Chair Knee Raise",
+      "poses": [
+        "start",
+        "peak"
+      ],
+      "files": [
+        "captains-chair-knee-raise-start.webp",
+        "captains-chair-knee-raise-peak.webp"
+      ]
+    },
+    {
+      "repdbId": "captains-chair-leg-raise",
+      "nameEn": "Captain's Chair Leg Raise",
+      "poses": [
+        "start",
+        "peak"
+      ],
+      "files": [
+        "captains-chair-leg-raise-start.webp",
+        "captains-chair-leg-raise-peak.webp"
+      ]
+    },
+    {
+      "repdbId": "cheat-curl",
+      "nameEn": "Cheat Curl",
+      "poses": [
+        "start",
+        "peak"
+      ],
+      "files": [
+        "cheat-curl-start.webp",
+        "cheat-curl-peak.webp"
+      ]
+    },
+    {
+      "repdbId": "chest-press-machine",
+      "nameEn": "Machine Chest Press",
+      "poses": [
+        "start",
+        "peak"
+      ],
+      "files": [
+        "chest-press-machine-start.webp",
+        "chest-press-machine-peak.webp"
+      ]
+    },
+    {
+      "repdbId": "chest-supported-db-row",
+      "nameEn": "Chest-Supported Dumbbell Row",
+      "poses": [
+        "start",
+        "peak"
+      ],
+      "files": [
+        "chest-supported-db-row-start.webp",
+        "chest-supported-db-row-peak.webp"
+      ]
+    },
+    {
+      "repdbId": "chest-supported-dumbbell-shrug",
+      "nameEn": "Chest Supported Dumbbell Shrug",
+      "poses": [
+        "start",
+        "peak"
+      ],
+      "files": [
+        "chest-supported-dumbbell-shrug-start.webp",
+        "chest-supported-dumbbell-shrug-peak.webp"
+      ]
+    },
+    {
+      "repdbId": "chest-supported-kettlebell-row",
+      "nameEn": "Chest-Supported Kettlebell Row",
+      "poses": [
+        "start",
+        "peak"
+      ],
+      "files": [
+        "chest-supported-kettlebell-row-start.webp",
+        "chest-supported-kettlebell-row-peak.webp"
+      ]
+    },
+    {
+      "repdbId": "chin-tuck-hold",
+      "nameEn": "Chin Tuck Hold",
+      "poses": [
+        "main"
+      ],
+      "files": [
+        "chin-tuck-hold-main.webp"
+      ]
+    },
+    {
+      "repdbId": "chin-ups",
+      "nameEn": "Chin-Ups",
+      "poses": [
+        "start",
+        "peak"
+      ],
+      "files": [
+        "chin-ups-start.webp",
+        "chin-ups-peak.webp"
+      ]
+    },
+    {
+      "repdbId": "clamshells",
+      "nameEn": "Clamshells",
+      "poses": [
+        "start",
+        "peak"
+      ],
+      "files": [
+        "clamshells-start.webp",
+        "clamshells-peak.webp"
+      ]
+    },
+    {
+      "repdbId": "clap-push-ups",
+      "nameEn": "Clap Push-Ups",
+      "poses": [
+        "start",
+        "peak"
+      ],
+      "files": [
+        "clap-push-ups-start.webp",
+        "clap-push-ups-peak.webp"
+      ]
+    },
+    {
+      "repdbId": "clean",
+      "nameEn": "Clean",
+      "poses": [
+        "start",
+        "peak"
+      ],
+      "files": [
+        "clean-start.webp",
+        "clean-peak.webp"
+      ]
+    },
+    {
+      "repdbId": "clean-and-jerk",
+      "nameEn": "Clean and Jerk",
+      "poses": [
+        "start",
+        "peak"
+      ],
+      "files": [
+        "clean-and-jerk-start.webp",
+        "clean-and-jerk-peak.webp"
+      ]
+    },
+    {
+      "repdbId": "close-grip-barbell-curl",
+      "nameEn": "Close-Grip Barbell Curl",
+      "poses": [
+        "start",
+        "peak"
+      ],
+      "files": [
+        "close-grip-barbell-curl-start.webp",
+        "close-grip-barbell-curl-peak.webp"
+      ]
+    },
+    {
+      "repdbId": "close-grip-bench-press",
+      "nameEn": "Close-Grip Bench Press",
+      "poses": [
+        "start",
+        "peak"
+      ],
+      "files": [
+        "close-grip-bench-press-start.webp",
+        "close-grip-bench-press-peak.webp"
+      ]
+    },
+    {
+      "repdbId": "close-grip-db-bench-press",
+      "nameEn": "Close-Grip Dumbbell Bench Press",
+      "poses": [
+        "start",
+        "peak"
+      ],
+      "files": [
+        "close-grip-db-bench-press-start.webp",
+        "close-grip-db-bench-press-peak.webp"
+      ]
+    },
+    {
+      "repdbId": "close-grip-ez-bar-bench-press",
+      "nameEn": "Close-Grip EZ-Bar Bench Press",
+      "poses": [
+        "start",
+        "peak"
+      ],
+      "files": [
+        "close-grip-ez-bar-bench-press-start.webp",
+        "close-grip-ez-bar-bench-press-peak.webp"
+      ]
+    },
+    {
+      "repdbId": "close-grip-incline-bench",
+      "nameEn": "Close-Grip Incline Bench Press",
+      "poses": [
+        "start",
+        "peak"
+      ],
+      "files": [
+        "close-grip-incline-bench-start.webp",
+        "close-grip-incline-bench-peak.webp"
+      ]
+    },
+    {
+      "repdbId": "close-grip-pull-ups",
+      "nameEn": "Close-Grip Pull-Ups",
+      "poses": [
+        "start",
+        "peak"
+      ],
+      "files": [
+        "close-grip-pull-ups-start.webp",
+        "close-grip-pull-ups-peak.webp"
+      ]
+    },
+    {
+      "repdbId": "cocoons",
+      "nameEn": "Cocoons",
+      "poses": [
+        "start",
+        "peak"
+      ],
+      "files": [
+        "cocoons-start.webp",
+        "cocoons-peak.webp"
+      ]
+    },
+    {
+      "repdbId": "concentration-curl",
+      "nameEn": "Concentration Curl",
+      "poses": [
+        "start",
+        "peak"
+      ],
+      "files": [
+        "concentration-curl-start.webp",
+        "concentration-curl-peak.webp"
+      ]
+    },
+    {
+      "repdbId": "cross-body-crunch",
+      "nameEn": "Cross-Body Crunch",
+      "poses": [
+        "start",
+        "peak"
+      ],
+      "files": [
+        "cross-body-crunch-start.webp",
+        "cross-body-crunch-peak.webp"
+      ]
+    },
+    {
+      "repdbId": "cross-body-hammer-curl",
+      "nameEn": "Cross Body Hammer Curl",
+      "poses": [
+        "start",
+        "peak"
+      ],
+      "files": [
+        "cross-body-hammer-curl-start.webp",
+        "cross-body-hammer-curl-peak.webp"
+      ]
+    },
+    {
+      "repdbId": "crunches",
+      "nameEn": "Crunches",
+      "poses": [
+        "start",
+        "peak"
+      ],
+      "files": [
+        "crunches-start.webp",
+        "crunches-peak.webp"
+      ]
+    },
+    {
+      "repdbId": "db-bench-press",
+      "nameEn": "Dumbbell Bench Press",
+      "poses": [
+        "start",
+        "peak"
+      ],
+      "files": [
+        "db-bench-press-start.webp",
+        "db-bench-press-peak.webp"
+      ]
+    },
+    {
+      "repdbId": "db-fly",
+      "nameEn": "Dumbbell Fly",
+      "poses": [
+        "start",
+        "peak"
+      ],
+      "files": [
+        "db-fly-start.webp",
+        "db-fly-peak.webp"
+      ]
+    },
+    {
+      "repdbId": "db-lunge",
+      "nameEn": "Dumbbell Lunge",
+      "poses": [
+        "start",
+        "peak"
+      ],
+      "files": [
+        "db-lunge-start.webp",
+        "db-lunge-peak.webp"
+      ]
+    },
+    {
+      "repdbId": "db-pullover",
+      "nameEn": "Dumbbell Pullover",
+      "poses": [
+        "start",
+        "peak"
+      ],
+      "files": [
+        "db-pullover-start.webp",
+        "db-pullover-peak.webp"
+      ]
+    },
+    {
+      "repdbId": "db-reverse-curl",
+      "nameEn": "Dumbbell Reverse Curl",
+      "poses": [
+        "start",
+        "peak"
+      ],
+      "files": [
+        "db-reverse-curl-start.webp",
+        "db-reverse-curl-peak.webp"
+      ]
+    },
+    {
+      "repdbId": "db-shrug",
+      "nameEn": "Dumbbell Shrug",
+      "poses": [
+        "start",
+        "peak"
+      ],
+      "files": [
+        "db-shrug-start.webp",
+        "db-shrug-peak.webp"
+      ]
+    },
+    {
+      "repdbId": "db-skull-crusher",
+      "nameEn": "Dumbbell Skull Crusher",
+      "poses": [
+        "start",
+        "peak"
+      ],
+      "files": [
+        "db-skull-crusher-start.webp",
+        "db-skull-crusher-peak.webp"
+      ]
+    },
+    {
+      "repdbId": "dead-bug",
+      "nameEn": "Dead Bug",
+      "poses": [
+        "start",
+        "peak"
+      ],
+      "files": [
+        "dead-bug-start.webp",
+        "dead-bug-peak.webp"
+      ]
+    },
+    {
+      "repdbId": "dead-hang",
+      "nameEn": "Dead Hang",
+      "poses": [
+        "main"
+      ],
+      "files": [
+        "dead-hang-main.webp"
+      ]
+    },
+    {
+      "repdbId": "deadlift",
+      "nameEn": "Barbell Deadlift",
+      "poses": [
+        "start",
+        "peak"
+      ],
+      "files": [
+        "deadlift-start.webp",
+        "deadlift-peak.webp"
+      ]
+    },
+    {
+      "repdbId": "decline-bench-press",
+      "nameEn": "Decline Bench Press",
+      "poses": [
+        "start",
+        "peak"
+      ],
+      "files": [
+        "decline-bench-press-start.webp",
+        "decline-bench-press-peak.webp"
+      ]
+    },
+    {
+      "repdbId": "decline-bench-press-barbell",
+      "nameEn": "Decline Barbell Bench Press",
+      "poses": [
+        "start",
+        "peak"
+      ],
+      "files": [
+        "decline-bench-press-barbell-start.webp",
+        "decline-bench-press-barbell-peak.webp"
+      ]
+    },
+    {
+      "repdbId": "decline-bench-press-ez-bar",
+      "nameEn": "Decline EZ-Bar Bench Press",
+      "poses": [
+        "start",
+        "peak"
+      ],
+      "files": [
+        "decline-bench-press-ez-bar-start.webp",
+        "decline-bench-press-ez-bar-peak.webp"
+      ]
+    },
+    {
+      "repdbId": "decline-db-fly",
+      "nameEn": "Decline Dumbbell Fly",
+      "poses": [
+        "start",
+        "peak"
+      ],
+      "files": [
+        "decline-db-fly-start.webp",
+        "decline-db-fly-peak.webp"
+      ]
+    },
+    {
+      "repdbId": "decline-push-up",
+      "nameEn": "Decline Push-Up",
+      "poses": [
+        "start",
+        "peak"
+      ],
+      "files": [
+        "decline-push-up-start.webp",
+        "decline-push-up-peak.webp"
+      ]
+    },
+    {
+      "repdbId": "deficit-deadlift",
+      "nameEn": "Deficit Deadlift",
+      "poses": [
+        "start",
+        "peak"
+      ],
+      "files": [
+        "deficit-deadlift-start.webp",
+        "deficit-deadlift-peak.webp"
+      ]
+    },
+    {
+      "repdbId": "deficit-push-ups",
+      "nameEn": "Deficit Push Ups",
+      "poses": [
+        "start",
+        "peak"
+      ],
+      "files": [
+        "deficit-push-ups-start.webp",
+        "deficit-push-ups-peak.webp"
+      ]
+    },
+    {
+      "repdbId": "diamond-push-ups",
+      "nameEn": "Diamond Push Ups",
+      "poses": [
+        "start",
+        "peak"
+      ],
+      "files": [
+        "diamond-push-ups-start.webp",
+        "diamond-push-ups-peak.webp"
+      ]
+    },
+    {
+      "repdbId": "dips",
+      "nameEn": "Chest Dips",
+      "poses": [
+        "start",
+        "peak"
+      ],
+      "files": [
+        "dips-start.webp",
+        "dips-peak.webp"
+      ]
+    },
+    {
+      "repdbId": "double-kettlebell-bicep-curl",
+      "nameEn": "Double Kettlebell Bicep Curl",
+      "poses": [
+        "start",
+        "peak"
+      ],
+      "files": [
+        "double-kettlebell-bicep-curl-start.webp",
+        "double-kettlebell-bicep-curl-peak.webp"
+      ]
+    },
+    {
+      "repdbId": "double-kettlebell-clean",
+      "nameEn": "Double Kettlebell Clean",
+      "poses": [
+        "start",
+        "peak"
+      ],
+      "files": [
+        "double-kettlebell-clean-start.webp",
+        "double-kettlebell-clean-peak.webp"
+      ]
+    },
+    {
+      "repdbId": "double-kettlebell-dead-clean",
+      "nameEn": "Double Kettlebell Dead Clean",
+      "poses": [
+        "start",
+        "peak"
+      ],
+      "files": [
+        "double-kettlebell-dead-clean-start.webp",
+        "double-kettlebell-dead-clean-peak.webp"
+      ]
+    },
+    {
+      "repdbId": "double-kettlebell-dead-split-snatch",
+      "nameEn": "Double Kettlebell Dead Split Snatch",
+      "poses": [
+        "start",
+        "peak"
+      ],
+      "files": [
+        "double-kettlebell-dead-split-snatch-start.webp",
+        "double-kettlebell-dead-split-snatch-peak.webp"
+      ]
+    },
+    {
+      "repdbId": "double-kettlebell-jerk",
+      "nameEn": "Double Kettlebell Jerk",
+      "poses": [
+        "start",
+        "peak"
+      ],
+      "files": [
+        "double-kettlebell-jerk-start.webp",
+        "double-kettlebell-jerk-peak.webp"
+      ]
+    },
+    {
+      "repdbId": "double-kettlebell-overhead-press",
+      "nameEn": "Double Kettlebell Overhead Press",
+      "poses": [
+        "start",
+        "peak"
+      ],
+      "files": [
+        "double-kettlebell-overhead-press-start.webp",
+        "double-kettlebell-overhead-press-peak.webp"
+      ]
+    },
+    {
+      "repdbId": "double-kettlebell-push-press",
+      "nameEn": "Double Kettlebell Push Press",
+      "poses": [
+        "start",
+        "peak"
+      ],
+      "files": [
+        "double-kettlebell-push-press-start.webp",
+        "double-kettlebell-push-press-peak.webp"
+      ]
+    },
+    {
+      "repdbId": "double-kettlebell-row",
+      "nameEn": "Double Kettlebell Row",
+      "poses": [
+        "start",
+        "peak"
+      ],
+      "files": [
+        "double-kettlebell-row-start.webp",
+        "double-kettlebell-row-peak.webp"
+      ]
+    },
+    {
+      "repdbId": "double-kettlebell-split-jerk",
+      "nameEn": "Double Kettlebell Split Jerk",
+      "poses": [
+        "start",
+        "peak"
+      ],
+      "files": [
+        "double-kettlebell-split-jerk-start.webp",
+        "double-kettlebell-split-jerk-peak.webp"
+      ]
+    },
+    {
+      "repdbId": "double-kettlebell-swing-snatch",
+      "nameEn": "Double Kettlebell Swing Snatch",
+      "poses": [
+        "start",
+        "peak"
+      ],
+      "files": [
+        "double-kettlebell-swing-snatch-start.webp",
+        "double-kettlebell-swing-snatch-peak.webp"
+      ]
+    },
+    {
+      "repdbId": "drag-curl",
+      "nameEn": "Drag Curl",
+      "poses": [
+        "start",
+        "peak"
+      ],
+      "files": [
+        "drag-curl-start.webp",
+        "drag-curl-peak.webp"
+      ]
+    },
+    {
+      "repdbId": "dragon-flag",
+      "nameEn": "Dragon Flag",
+      "poses": [
+        "start",
+        "peak"
+      ],
+      "files": [
+        "dragon-flag-start.webp",
+        "dragon-flag-peak.webp"
+      ]
+    },
+    {
+      "repdbId": "dumbbell-bench-pull",
+      "nameEn": "Dumbbell Bench Pull",
+      "poses": [
+        "start",
+        "peak"
+      ],
+      "files": [
+        "dumbbell-bench-pull-start.webp",
+        "dumbbell-bench-pull-peak.webp"
+      ]
+    },
+    {
+      "repdbId": "dumbbell-calf-raise",
+      "nameEn": "Dumbbell Calf Raise",
+      "poses": [
+        "start",
+        "peak"
+      ],
+      "files": [
+        "dumbbell-calf-raise-start.webp",
+        "dumbbell-calf-raise-peak.webp"
+      ]
+    },
+    {
+      "repdbId": "dumbbell-deadlift",
+      "nameEn": "Dumbbell Deadlift",
+      "poses": [
+        "start",
+        "peak"
+      ],
+      "files": [
+        "dumbbell-deadlift-start.webp",
+        "dumbbell-deadlift-peak.webp"
+      ]
+    },
+    {
+      "repdbId": "dumbbell-farmers-walk",
+      "nameEn": "Dumbbell Farmer's Walk",
+      "poses": [
+        "main"
+      ],
+      "files": [
+        "dumbbell-farmers-walk-main.webp"
+      ]
+    },
+    {
+      "repdbId": "dumbbell-floor-press",
+      "nameEn": "Dumbbell Floor Press",
+      "poses": [
+        "start",
+        "peak"
+      ],
+      "files": [
+        "dumbbell-floor-press-start.webp",
+        "dumbbell-floor-press-peak.webp"
+      ]
+    },
+    {
+      "repdbId": "dumbbell-front-raise",
+      "nameEn": "Dumbbell Front Raise",
+      "poses": [
+        "start",
+        "peak"
+      ],
+      "files": [
+        "dumbbell-front-raise-start.webp",
+        "dumbbell-front-raise-peak.webp"
+      ]
+    },
+    {
+      "repdbId": "dumbbell-front-squat",
+      "nameEn": "Dumbbell Front Squat",
+      "poses": [
+        "start",
+        "peak"
+      ],
+      "files": [
+        "dumbbell-front-squat-start.webp",
+        "dumbbell-front-squat-peak.webp"
+      ]
+    },
+    {
+      "repdbId": "dumbbell-hip-thrust",
+      "nameEn": "Dumbbell Hip Thrust",
+      "poses": [
+        "start",
+        "peak"
+      ],
+      "files": [
+        "dumbbell-hip-thrust-start.webp",
+        "dumbbell-hip-thrust-peak.webp"
+      ]
+    },
+    {
+      "repdbId": "dumbbell-pistol-squat",
+      "nameEn": "Dumbbell Pistol Squat",
+      "poses": [
+        "start",
+        "peak"
+      ],
+      "files": [
+        "dumbbell-pistol-squat-start.webp",
+        "dumbbell-pistol-squat-peak.webp"
+      ]
+    },
+    {
+      "repdbId": "dumbbell-push-press",
+      "nameEn": "Dumbbell Push Press",
+      "poses": [
+        "start",
+        "peak"
+      ],
+      "files": [
+        "dumbbell-push-press-start.webp",
+        "dumbbell-push-press-peak.webp"
+      ]
+    },
+    {
+      "repdbId": "dumbbell-reverse-fly",
+      "nameEn": "Dumbbell Reverse Fly",
+      "poses": [
+        "start",
+        "peak"
+      ],
+      "files": [
+        "dumbbell-reverse-fly-start.webp",
+        "dumbbell-reverse-fly-peak.webp"
+      ]
+    },
+    {
+      "repdbId": "dumbbell-romanian-deadlift",
+      "nameEn": "Dumbbell Romanian Deadlift",
+      "poses": [
+        "start",
+        "peak"
+      ],
+      "files": [
+        "dumbbell-romanian-deadlift-start.webp",
+        "dumbbell-romanian-deadlift-peak.webp"
+      ]
+    },
+    {
+      "repdbId": "dumbbell-shoulder-press",
+      "nameEn": "Dumbbell Shoulder Press",
+      "poses": [
+        "start",
+        "peak"
+      ],
+      "files": [
+        "dumbbell-shoulder-press-start.webp",
+        "dumbbell-shoulder-press-peak.webp"
+      ]
+    },
+    {
+      "repdbId": "dumbbell-side-bend",
+      "nameEn": "Dumbbell Side Bend",
+      "poses": [
+        "start",
+        "peak"
+      ],
+      "files": [
+        "dumbbell-side-bend-start.webp",
+        "dumbbell-side-bend-peak.webp"
+      ]
+    },
+    {
+      "repdbId": "dumbbell-snatch",
+      "nameEn": "Dumbbell Snatch",
+      "poses": [
+        "start",
+        "peak"
+      ],
+      "files": [
+        "dumbbell-snatch-start.webp",
+        "dumbbell-snatch-peak.webp"
+      ]
+    },
+    {
+      "repdbId": "dumbbell-split-squat",
+      "nameEn": "Dumbbell Split Squat",
+      "poses": [
+        "start",
+        "peak"
+      ],
+      "files": [
+        "dumbbell-split-squat-start.webp",
+        "dumbbell-split-squat-peak.webp"
+      ]
+    },
+    {
+      "repdbId": "dumbbell-tricep-extension",
+      "nameEn": "Dumbbell Tricep Extension",
+      "poses": [
+        "start",
+        "peak"
+      ],
+      "files": [
+        "dumbbell-tricep-extension-start.webp",
+        "dumbbell-tricep-extension-peak.webp"
+      ]
+    },
+    {
+      "repdbId": "dumbbell-upright-row",
+      "nameEn": "Dumbbell Upright Row",
+      "poses": [
+        "start",
+        "peak"
+      ],
+      "files": [
+        "dumbbell-upright-row-start.webp",
+        "dumbbell-upright-row-peak.webp"
+      ]
+    },
+    {
+      "repdbId": "dumbbell-windmill",
+      "nameEn": "Dumbbell Windmill",
+      "poses": [
+        "start",
+        "peak"
+      ],
+      "files": [
+        "dumbbell-windmill-start.webp",
+        "dumbbell-windmill-peak.webp"
+      ]
+    },
+    {
+      "repdbId": "dumbbell-wrist-curl",
+      "nameEn": "Dumbbell Wrist Curl",
+      "poses": [
+        "start",
+        "peak"
+      ],
+      "files": [
+        "dumbbell-wrist-curl-start.webp",
+        "dumbbell-wrist-curl-peak.webp"
+      ]
+    },
+    {
+      "repdbId": "ez-bar-curl",
+      "nameEn": "EZ-Bar Curl",
+      "poses": [
+        "start",
+        "peak"
+      ],
+      "files": [
+        "ez-bar-curl-start.webp",
+        "ez-bar-curl-peak.webp"
+      ]
+    },
+    {
+      "repdbId": "ez-bar-front-raise",
+      "nameEn": "EZ-Bar Front Raise",
+      "poses": [
+        "start",
+        "peak"
+      ],
+      "files": [
+        "ez-bar-front-raise-start.webp",
+        "ez-bar-front-raise-peak.webp"
+      ]
+    },
+    {
+      "repdbId": "ez-bar-overhead-extension",
+      "nameEn": "EZ-Bar Overhead Tricep Extension",
+      "poses": [
+        "start",
+        "peak"
+      ],
+      "files": [
+        "ez-bar-overhead-extension-start.webp",
+        "ez-bar-overhead-extension-peak.webp"
+      ]
+    },
+    {
+      "repdbId": "ez-bar-pullover",
+      "nameEn": "EZ Bar Pullover",
+      "poses": [
+        "start",
+        "peak"
+      ],
+      "files": [
+        "ez-bar-pullover-start.webp",
+        "ez-bar-pullover-peak.webp"
+      ]
+    },
+    {
+      "repdbId": "ez-bar-reverse-curl",
+      "nameEn": "EZ-Bar Reverse Curl",
+      "poses": [
+        "start",
+        "peak"
+      ],
+      "files": [
+        "ez-bar-reverse-curl-start.webp",
+        "ez-bar-reverse-curl-peak.webp"
+      ]
+    },
+    {
+      "repdbId": "ez-bar-reverse-grip-row",
+      "nameEn": "EZ Bar Reverse Grip Row",
+      "poses": [
+        "start",
+        "peak"
+      ],
+      "files": [
+        "ez-bar-reverse-grip-row-start.webp",
+        "ez-bar-reverse-grip-row-peak.webp"
+      ]
+    },
+    {
+      "repdbId": "ez-bar-romanian-deadlift",
+      "nameEn": "EZ-Bar Romanian Deadlift",
+      "poses": [
+        "start",
+        "peak"
+      ],
+      "files": [
+        "ez-bar-romanian-deadlift-start.webp",
+        "ez-bar-romanian-deadlift-peak.webp"
+      ]
+    },
+    {
+      "repdbId": "ez-bar-shrug",
+      "nameEn": "EZ-Bar Shrug",
+      "poses": [
+        "start",
+        "peak"
+      ],
+      "files": [
+        "ez-bar-shrug-start.webp",
+        "ez-bar-shrug-peak.webp"
+      ]
+    },
+    {
+      "repdbId": "ez-bar-spider-curl",
+      "nameEn": "EZ Bar Spider Curl",
+      "poses": [
+        "start",
+        "peak"
+      ],
+      "files": [
+        "ez-bar-spider-curl-start.webp",
+        "ez-bar-spider-curl-peak.webp"
+      ]
+    },
+    {
+      "repdbId": "ez-bar-upright-row",
+      "nameEn": "EZ-Bar Upright Row",
+      "poses": [
+        "start",
+        "peak"
+      ],
+      "files": [
+        "ez-bar-upright-row-start.webp",
+        "ez-bar-upright-row-peak.webp"
+      ]
+    },
+    {
+      "repdbId": "face-pull",
+      "nameEn": "Cable Face Pull",
+      "poses": [
+        "start",
+        "peak"
+      ],
+      "files": [
+        "face-pull-start.webp",
+        "face-pull-peak.webp"
+      ]
+    },
+    {
+      "repdbId": "floor-ez-bar-press",
+      "nameEn": "Floor EZ-Bar Press",
+      "poses": [
+        "start",
+        "peak"
+      ],
+      "files": [
+        "floor-ez-bar-press-start.webp",
+        "floor-ez-bar-press-peak.webp"
+      ]
+    },
+    {
+      "repdbId": "floor-kettlebell-pullover",
+      "nameEn": "Floor Kettlebell Pullover",
+      "poses": [
+        "start",
+        "peak"
+      ],
+      "files": [
+        "floor-kettlebell-pullover-start.webp",
+        "floor-kettlebell-pullover-peak.webp"
+      ]
+    },
+    {
+      "repdbId": "floor-press",
+      "nameEn": "Floor Press",
+      "poses": [
+        "start",
+        "peak"
+      ],
+      "files": [
+        "floor-press-start.webp",
+        "floor-press-peak.webp"
+      ]
+    },
+    {
+      "repdbId": "flutter-kicks",
+      "nameEn": "Flutter Kicks",
+      "poses": [
+        "start",
+        "peak"
+      ],
+      "files": [
+        "flutter-kicks-start.webp",
+        "flutter-kicks-peak.webp"
+      ]
+    },
+    {
+      "repdbId": "front-lever",
+      "nameEn": "Front Lever",
+      "poses": [
+        "main"
+      ],
+      "files": [
+        "front-lever-main.webp"
+      ]
+    },
+    {
+      "repdbId": "front-squat",
+      "nameEn": "Front Squat",
+      "poses": [
+        "start",
+        "peak"
+      ],
+      "files": [
+        "front-squat-start.webp",
+        "front-squat-peak.webp"
+      ]
+    },
+    {
+      "repdbId": "glute-bridge",
+      "nameEn": "Glute Bridge",
+      "poses": [
+        "start",
+        "peak"
+      ],
+      "files": [
+        "glute-bridge-start.webp",
+        "glute-bridge-peak.webp"
+      ]
+    },
+    {
+      "repdbId": "glute-kickback",
+      "nameEn": "Glute Kickback",
+      "poses": [
+        "start",
+        "peak"
+      ],
+      "files": [
+        "glute-kickback-start.webp",
+        "glute-kickback-peak.webp"
+      ]
+    },
+    {
+      "repdbId": "goblet-squat",
+      "nameEn": "Goblet Squat",
+      "poses": [
+        "start",
+        "peak"
+      ],
+      "files": [
+        "goblet-squat-start.webp",
+        "goblet-squat-peak.webp"
+      ]
+    },
+    {
+      "repdbId": "good-morning",
+      "nameEn": "Good Morning",
+      "poses": [
+        "start",
+        "peak"
+      ],
+      "files": [
+        "good-morning-start.webp",
+        "good-morning-peak.webp"
+      ]
+    },
+    {
+      "repdbId": "hack-squat",
+      "nameEn": "Hack Squat",
+      "poses": [
+        "start",
+        "peak"
+      ],
+      "files": [
+        "hack-squat-start.webp",
+        "hack-squat-peak.webp"
+      ]
+    },
+    {
+      "repdbId": "hack-squat-calf-raise",
+      "nameEn": "Hack Squat Calf Raise",
+      "poses": [
+        "start",
+        "peak"
+      ],
+      "files": [
+        "hack-squat-calf-raise-start.webp",
+        "hack-squat-calf-raise-peak.webp"
+      ]
+    },
+    {
+      "repdbId": "hammer-curl",
+      "nameEn": "Dumbbell Hammer Curl",
+      "poses": [
+        "start",
+        "peak"
+      ],
+      "files": [
+        "hammer-curl-start.webp",
+        "hammer-curl-peak.webp"
+      ]
+    },
+    {
+      "repdbId": "handstand-push-ups",
+      "nameEn": "Handstand Push Ups",
+      "poses": [
+        "start",
+        "peak"
+      ],
+      "files": [
+        "handstand-push-ups-start.webp",
+        "handstand-push-ups-peak.webp"
+      ]
+    },
+    {
+      "repdbId": "hang-clean",
+      "nameEn": "Hang Clean",
+      "poses": [
+        "start",
+        "peak"
+      ],
+      "files": [
+        "hang-clean-start.webp",
+        "hang-clean-peak.webp"
+      ]
+    },
+    {
+      "repdbId": "hang-power-clean",
+      "nameEn": "Hang Power Clean",
+      "poses": [
+        "start",
+        "peak"
+      ],
+      "files": [
+        "hang-power-clean-start.webp",
+        "hang-power-clean-peak.webp"
+      ]
+    },
+    {
+      "repdbId": "hanging-knee-raise",
+      "nameEn": "Hanging Knee Raise",
+      "poses": [
+        "start",
+        "peak"
+      ],
+      "files": [
+        "hanging-knee-raise-start.webp",
+        "hanging-knee-raise-peak.webp"
+      ]
+    },
+    {
+      "repdbId": "hanging-leg-raise",
+      "nameEn": "Hanging Leg Raise",
+      "poses": [
+        "start",
+        "peak"
+      ],
+      "files": [
+        "hanging-leg-raise-start.webp",
+        "hanging-leg-raise-peak.webp"
+      ]
+    },
+    {
+      "repdbId": "hanging-pike",
+      "nameEn": "Hanging Pike",
+      "poses": [
+        "start",
+        "peak"
+      ],
+      "files": [
+        "hanging-pike-start.webp",
+        "hanging-pike-peak.webp"
+      ]
+    },
+    {
+      "repdbId": "heel-elevated-squat",
+      "nameEn": "Heel-Elevated Squat",
+      "poses": [
+        "start",
+        "peak"
+      ],
+      "files": [
+        "heel-elevated-squat-start.webp",
+        "heel-elevated-squat-peak.webp"
+      ]
+    },
+    {
+      "repdbId": "hex-bar-deadlift",
+      "nameEn": "Hex Bar Deadlift",
+      "poses": [
+        "start",
+        "peak"
+      ],
+      "files": [
+        "hex-bar-deadlift-start.webp",
+        "hex-bar-deadlift-peak.webp"
+      ]
+    },
+    {
+      "repdbId": "high-plank",
+      "nameEn": "High Plank",
+      "poses": [
+        "main"
+      ],
+      "files": [
+        "high-plank-main.webp"
+      ]
+    },
+    {
+      "repdbId": "hip-abduction",
+      "nameEn": "Machine Hip Abduction",
+      "poses": [
+        "start",
+        "peak"
+      ],
+      "files": [
+        "hip-abduction-start.webp",
+        "hip-abduction-peak.webp"
+      ]
+    },
+    {
+      "repdbId": "hip-adduction",
+      "nameEn": "Hip Adduction",
+      "poses": [
+        "start",
+        "peak"
+      ],
+      "files": [
+        "hip-adduction-start.webp",
+        "hip-adduction-peak.webp"
+      ]
+    },
+    {
+      "repdbId": "hip-thrust",
+      "nameEn": "Barbell Hip Thrust",
+      "poses": [
+        "start",
+        "peak"
+      ],
+      "files": [
+        "hip-thrust-start.webp",
+        "hip-thrust-peak.webp"
+      ]
+    },
+    {
+      "repdbId": "horizontal-leg-press",
+      "nameEn": "Horizontal Leg Press",
+      "poses": [
+        "start",
+        "peak"
+      ],
+      "files": [
+        "horizontal-leg-press-start.webp",
+        "horizontal-leg-press-peak.webp"
+      ]
+    },
+    {
+      "repdbId": "incline-bench-ez-bar-press",
+      "nameEn": "Incline EZ-Bar Bench Press",
+      "poses": [
+        "start",
+        "peak"
+      ],
+      "files": [
+        "incline-bench-ez-bar-press-start.webp",
+        "incline-bench-ez-bar-press-peak.webp"
+      ]
+    },
+    {
+      "repdbId": "incline-bench-press",
+      "nameEn": "Incline Barbell Bench Press",
+      "poses": [
+        "start",
+        "peak"
+      ],
+      "files": [
+        "incline-bench-press-start.webp",
+        "incline-bench-press-peak.webp"
+      ]
+    },
+    {
+      "repdbId": "incline-db-curl",
+      "nameEn": "Incline Dumbbell Curl",
+      "poses": [
+        "start",
+        "peak"
+      ],
+      "files": [
+        "incline-db-curl-start.webp",
+        "incline-db-curl-peak.webp"
+      ]
+    },
+    {
+      "repdbId": "incline-db-press",
+      "nameEn": "Incline Dumbbell Press",
+      "poses": [
+        "start",
+        "peak"
+      ],
+      "files": [
+        "incline-db-press-start.webp",
+        "incline-db-press-peak.webp"
+      ]
+    },
+    {
+      "repdbId": "incline-dumbbell-fly",
+      "nameEn": "Incline Dumbbell Fly",
+      "poses": [
+        "start",
+        "peak"
+      ],
+      "files": [
+        "incline-dumbbell-fly-start.webp",
+        "incline-dumbbell-fly-peak.webp"
+      ]
+    },
+    {
+      "repdbId": "incline-hammer-curl",
+      "nameEn": "Incline Hammer Curl",
+      "poses": [
+        "start",
+        "peak"
+      ],
+      "files": [
+        "incline-hammer-curl-start.webp",
+        "incline-hammer-curl-peak.webp"
+      ]
+    },
+    {
+      "repdbId": "incline-push-ups",
+      "nameEn": "Incline Push-Up",
+      "poses": [
+        "start",
+        "peak"
+      ],
+      "files": [
+        "incline-push-ups-start.webp",
+        "incline-push-ups-peak.webp"
+      ]
+    },
+    {
+      "repdbId": "inverted-row",
+      "nameEn": "Inverted Row",
+      "poses": [
+        "start",
+        "peak"
+      ],
+      "files": [
+        "inverted-row-start.webp",
+        "inverted-row-peak.webp"
+      ]
+    },
+    {
+      "repdbId": "isometric-neck-side",
+      "nameEn": "Isometric Neck Lateral Flexion",
+      "poses": [
+        "main"
+      ],
+      "files": [
+        "isometric-neck-side-main.webp"
+      ]
+    },
+    {
+      "repdbId": "jackknife-sit-up",
+      "nameEn": "Jackknife Sit-Up",
+      "poses": [
+        "start",
+        "peak"
+      ],
+      "files": [
+        "jackknife-sit-up-start.webp",
+        "jackknife-sit-up-peak.webp"
+      ]
+    },
+    {
+      "repdbId": "jump-rope",
+      "nameEn": "Jump Rope",
+      "poses": [
+        "main"
+      ],
+      "files": [
+        "jump-rope-main.webp"
+      ]
+    },
+    {
+      "repdbId": "jump-squat",
+      "nameEn": "Jump Squat",
+      "poses": [
+        "start",
+        "peak"
+      ],
+      "files": [
+        "jump-squat-start.webp",
+        "jump-squat-peak.webp"
+      ]
+    },
+    {
+      "repdbId": "jumping-jacks",
+      "nameEn": "Jumping Jacks",
+      "poses": [
+        "start",
+        "peak"
+      ],
+      "files": [
+        "jumping-jacks-start.webp",
+        "jumping-jacks-peak.webp"
+      ]
+    },
+    {
+      "repdbId": "kettlebell-bulgarian-split-squat",
+      "nameEn": "Kettlebell Bulgarian Split Squat",
+      "poses": [
+        "start",
+        "peak"
+      ],
+      "files": [
+        "kettlebell-bulgarian-split-squat-start.webp",
+        "kettlebell-bulgarian-split-squat-peak.webp"
+      ]
+    },
+    {
+      "repdbId": "kettlebell-close-grip-floor-press",
+      "nameEn": "Kettlebell Close-Grip Floor Press",
+      "poses": [
+        "start",
+        "peak"
+      ],
+      "files": [
+        "kettlebell-close-grip-floor-press-start.webp",
+        "kettlebell-close-grip-floor-press-peak.webp"
+      ]
+    },
+    {
+      "repdbId": "kettlebell-deadlift",
+      "nameEn": "Kettlebell Deadlift",
+      "poses": [
+        "start",
+        "peak"
+      ],
+      "files": [
+        "kettlebell-deadlift-start.webp",
+        "kettlebell-deadlift-peak.webp"
+      ]
+    },
+    {
+      "repdbId": "kettlebell-farmers-walk",
+      "nameEn": "Kettlebell Farmer's Walk",
+      "poses": [
+        "main"
+      ],
+      "files": [
+        "kettlebell-farmers-walk-main.webp"
+      ]
+    },
+    {
+      "repdbId": "kettlebell-floor-press",
+      "nameEn": "Kettlebell Floor Press",
+      "poses": [
+        "start",
+        "peak"
+      ],
+      "files": [
+        "kettlebell-floor-press-start.webp",
+        "kettlebell-floor-press-peak.webp"
+      ]
+    },
+    {
+      "repdbId": "kettlebell-goblet-lunge",
+      "nameEn": "Kettlebell Goblet Lunge",
+      "poses": [
+        "start",
+        "peak"
+      ],
+      "files": [
+        "kettlebell-goblet-lunge-start.webp",
+        "kettlebell-goblet-lunge-peak.webp"
+      ]
+    },
+    {
+      "repdbId": "kettlebell-halo",
+      "nameEn": "Kettlebell Halo",
+      "poses": [
+        "start",
+        "peak"
+      ],
+      "files": [
+        "kettlebell-halo-start.webp",
+        "kettlebell-halo-peak.webp"
+      ]
+    },
+    {
+      "repdbId": "kettlebell-hammer-curl",
+      "nameEn": "Kettlebell Hammer Curl",
+      "poses": [
+        "start",
+        "peak"
+      ],
+      "files": [
+        "kettlebell-hammer-curl-start.webp",
+        "kettlebell-hammer-curl-peak.webp"
+      ]
+    },
+    {
+      "repdbId": "kettlebell-hip-thrust",
+      "nameEn": "Kettlebell Hip Thrust",
+      "poses": [
+        "start",
+        "peak"
+      ],
+      "files": [
+        "kettlebell-hip-thrust-start.webp",
+        "kettlebell-hip-thrust-peak.webp"
+      ]
+    },
+    {
+      "repdbId": "kettlebell-lunge-press",
+      "nameEn": "Kettlebell Lunge Press",
+      "poses": [
+        "start",
+        "peak"
+      ],
+      "files": [
+        "kettlebell-lunge-press-start.webp",
+        "kettlebell-lunge-press-peak.webp"
+      ]
+    },
+    {
+      "repdbId": "kettlebell-offset-reverse-lunge-and-press",
+      "nameEn": "Kettlebell Offset Reverse Lunge and Press",
+      "poses": [
+        "start",
+        "peak"
+      ],
+      "files": [
+        "kettlebell-offset-reverse-lunge-and-press-start.webp",
+        "kettlebell-offset-reverse-lunge-and-press-peak.webp"
+      ]
+    },
+    {
+      "repdbId": "kettlebell-overhead-tricep-extension",
+      "nameEn": "Kettlebell Overhead Tricep Extension",
+      "poses": [
+        "start",
+        "peak"
+      ],
+      "files": [
+        "kettlebell-overhead-tricep-extension-start.webp",
+        "kettlebell-overhead-tricep-extension-peak.webp"
+      ]
+    },
+    {
+      "repdbId": "kettlebell-pistol-squat",
+      "nameEn": "Kettlebell Pistol Squat",
+      "poses": [
+        "start",
+        "peak"
+      ],
+      "files": [
+        "kettlebell-pistol-squat-start.webp",
+        "kettlebell-pistol-squat-peak.webp"
+      ]
+    },
+    {
+      "repdbId": "kettlebell-pullover",
+      "nameEn": "Kettlebell Pullover",
+      "poses": [
+        "start",
+        "peak"
+      ],
+      "files": [
+        "kettlebell-pullover-start.webp",
+        "kettlebell-pullover-peak.webp"
+      ]
+    },
+    {
+      "repdbId": "kettlebell-reverse-lunge",
+      "nameEn": "Kettlebell Reverse Lunge",
+      "poses": [
+        "start",
+        "peak"
+      ],
+      "files": [
+        "kettlebell-reverse-lunge-start.webp",
+        "kettlebell-reverse-lunge-peak.webp"
+      ]
+    },
+    {
+      "repdbId": "kettlebell-rotational-lunge",
+      "nameEn": "Kettlebell Rotational Lunge",
+      "poses": [
+        "start",
+        "peak"
+      ],
+      "files": [
+        "kettlebell-rotational-lunge-start.webp",
+        "kettlebell-rotational-lunge-peak.webp"
+      ]
+    },
+    {
+      "repdbId": "kettlebell-russian-twist",
+      "nameEn": "Kettlebell Russian Twist",
+      "poses": [
+        "start",
+        "peak"
+      ],
+      "files": [
+        "kettlebell-russian-twist-start.webp",
+        "kettlebell-russian-twist-peak.webp"
+      ]
+    },
+    {
+      "repdbId": "kettlebell-shrug",
+      "nameEn": "Kettlebell Shrug",
+      "poses": [
+        "start",
+        "peak"
+      ],
+      "files": [
+        "kettlebell-shrug-start.webp",
+        "kettlebell-shrug-peak.webp"
+      ]
+    },
+    {
+      "repdbId": "kettlebell-single-leg-deadlift",
+      "nameEn": "Kettlebell Single Leg Deadlift",
+      "poses": [
+        "start",
+        "peak"
+      ],
+      "files": [
+        "kettlebell-single-leg-deadlift-start.webp",
+        "kettlebell-single-leg-deadlift-peak.webp"
+      ]
+    },
+    {
+      "repdbId": "kettlebell-skull-crusher",
+      "nameEn": "Kettlebell Skull Crusher",
+      "poses": [
+        "start",
+        "peak"
+      ],
+      "files": [
+        "kettlebell-skull-crusher-start.webp",
+        "kettlebell-skull-crusher-peak.webp"
+      ]
+    },
+    {
+      "repdbId": "kettlebell-sumo-deadlift",
+      "nameEn": "Kettlebell Sumo Deadlift",
+      "poses": [
+        "start",
+        "peak"
+      ],
+      "files": [
+        "kettlebell-sumo-deadlift-start.webp",
+        "kettlebell-sumo-deadlift-peak.webp"
+      ]
+    },
+    {
+      "repdbId": "kettlebell-sumo-high-pull",
+      "nameEn": "Kettlebell Sumo High Pull",
+      "poses": [
+        "start",
+        "peak"
+      ],
+      "files": [
+        "kettlebell-sumo-high-pull-start.webp",
+        "kettlebell-sumo-high-pull-peak.webp"
+      ]
+    },
+    {
+      "repdbId": "kettlebell-swing",
+      "nameEn": "Kettlebell Swing",
+      "poses": [
+        "start",
+        "peak"
+      ],
+      "files": [
+        "kettlebell-swing-start.webp",
+        "kettlebell-swing-peak.webp"
+      ]
+    },
+    {
+      "repdbId": "kettlebell-swing-clean",
+      "nameEn": "Kettlebell Swing Clean",
+      "poses": [
+        "start",
+        "peak"
+      ],
+      "files": [
+        "kettlebell-swing-clean-start.webp",
+        "kettlebell-swing-clean-peak.webp"
+      ]
+    },
+    {
+      "repdbId": "kettlebell-turkish-get-ups",
+      "nameEn": "Kettlebell Turkish Get Ups",
+      "poses": [
+        "start",
+        "peak"
+      ],
+      "files": [
+        "kettlebell-turkish-get-ups-start.webp",
+        "kettlebell-turkish-get-ups-peak.webp"
+      ]
+    },
+    {
+      "repdbId": "kettlebell-windmills",
+      "nameEn": "Kettlebell Windmills",
+      "poses": [
+        "start",
+        "peak"
+      ],
+      "files": [
+        "kettlebell-windmills-start.webp",
+        "kettlebell-windmills-peak.webp"
+      ]
+    },
+    {
+      "repdbId": "knee-push-ups",
+      "nameEn": "Knee Push Ups",
+      "poses": [
+        "start",
+        "peak"
+      ],
+      "files": [
+        "knee-push-ups-start.webp",
+        "knee-push-ups-peak.webp"
+      ]
+    },
+    {
+      "repdbId": "kneeling-cable-row",
+      "nameEn": "Kneeling Cable Row",
+      "poses": [
+        "start",
+        "peak"
+      ],
+      "files": [
+        "kneeling-cable-row-start.webp",
+        "kneeling-cable-row-peak.webp"
+      ]
+    },
+    {
+      "repdbId": "l-sit",
+      "nameEn": "L Sit",
+      "poses": [
+        "main"
+      ],
+      "files": [
+        "l-sit-main.webp"
+      ]
+    },
+    {
+      "repdbId": "landmine-press",
+      "nameEn": "Landmine Press",
+      "poses": [
+        "start",
+        "peak"
+      ],
+      "files": [
+        "landmine-press-start.webp",
+        "landmine-press-peak.webp"
+      ]
+    },
+    {
+      "repdbId": "lat-pulldown",
+      "nameEn": "Lat Pulldown",
+      "poses": [
+        "start",
+        "peak"
+      ],
+      "files": [
+        "lat-pulldown-start.webp",
+        "lat-pulldown-peak.webp"
+      ]
+    },
+    {
+      "repdbId": "lateral-raise",
+      "nameEn": "Dumbbell Lateral Raise",
+      "poses": [
+        "start",
+        "peak"
+      ],
+      "files": [
+        "lateral-raise-start.webp",
+        "lateral-raise-peak.webp"
+      ]
+    },
+    {
+      "repdbId": "leg-curl",
+      "nameEn": "Lying Leg Curl",
+      "poses": [
+        "start",
+        "peak"
+      ],
+      "files": [
+        "leg-curl-start.webp",
+        "leg-curl-peak.webp"
+      ]
+    },
+    {
+      "repdbId": "leg-extension",
+      "nameEn": "Leg Extension",
+      "poses": [
+        "start",
+        "peak"
+      ],
+      "files": [
+        "leg-extension-start.webp",
+        "leg-extension-peak.webp"
+      ]
+    },
+    {
+      "repdbId": "leg-press",
+      "nameEn": "Leg Press",
+      "poses": [
+        "start",
+        "peak"
+      ],
+      "files": [
+        "leg-press-start.webp",
+        "leg-press-peak.webp"
+      ]
+    },
+    {
+      "repdbId": "lunge",
+      "nameEn": "Lunge",
+      "poses": [
+        "start",
+        "peak"
+      ],
+      "files": [
+        "lunge-start.webp",
+        "lunge-peak.webp"
+      ]
+    },
+    {
+      "repdbId": "lying-leg-raise",
+      "nameEn": "Lying Leg Raise",
+      "poses": [
+        "start",
+        "peak"
+      ],
+      "files": [
+        "lying-leg-raise-start.webp",
+        "lying-leg-raise-peak.webp"
+      ]
+    },
+    {
+      "repdbId": "lying-tricep-extension",
+      "nameEn": "Lying Tricep Extension",
+      "poses": [
+        "start",
+        "peak"
+      ],
+      "files": [
+        "lying-tricep-extension-start.webp",
+        "lying-tricep-extension-peak.webp"
+      ]
+    },
+    {
+      "repdbId": "machine-bicep-curl",
+      "nameEn": "Machine Bicep Curl",
+      "poses": [
+        "start",
+        "peak"
+      ],
+      "files": [
+        "machine-bicep-curl-start.webp",
+        "machine-bicep-curl-peak.webp"
+      ]
+    },
+    {
+      "repdbId": "machine-calf-raise",
+      "nameEn": "Machine Calf Raise",
+      "poses": [
+        "start",
+        "peak"
+      ],
+      "files": [
+        "machine-calf-raise-start.webp",
+        "machine-calf-raise-peak.webp"
+      ]
+    },
+    {
+      "repdbId": "machine-preacher-curl",
+      "nameEn": "Machine Preacher Curl",
+      "poses": [
+        "start",
+        "peak"
+      ],
+      "files": [
+        "machine-preacher-curl-start.webp",
+        "machine-preacher-curl-peak.webp"
+      ]
+    },
+    {
+      "repdbId": "machine-shoulder-press",
+      "nameEn": "Machine Shoulder Press",
+      "poses": [
+        "start",
+        "peak"
+      ],
+      "files": [
+        "machine-shoulder-press-start.webp",
+        "machine-shoulder-press-peak.webp"
+      ]
+    },
+    {
+      "repdbId": "medicine-ball-slam",
+      "nameEn": "Medicine Ball Slam",
+      "poses": [
+        "start",
+        "peak"
+      ],
+      "files": [
+        "medicine-ball-slam-start.webp",
+        "medicine-ball-slam-peak.webp"
+      ]
+    },
+    {
+      "repdbId": "mountain-climbers",
+      "nameEn": "Mountain Climbers",
+      "poses": [
+        "start",
+        "peak"
+      ],
+      "files": [
+        "mountain-climbers-start.webp",
+        "mountain-climbers-peak.webp"
+      ]
+    },
+    {
+      "repdbId": "muscle-snatch",
+      "nameEn": "Muscle Snatch",
+      "poses": [
+        "start",
+        "peak"
+      ],
+      "files": [
+        "muscle-snatch-start.webp",
+        "muscle-snatch-peak.webp"
+      ]
+    },
+    {
+      "repdbId": "muscle-ups",
+      "nameEn": "Muscle Ups",
+      "poses": [
+        "start",
+        "peak"
+      ],
+      "files": [
+        "muscle-ups-start.webp",
+        "muscle-ups-peak.webp"
+      ]
+    },
+    {
+      "repdbId": "negative-pull-ups",
+      "nameEn": "Negative Pull Ups",
+      "poses": [
+        "start",
+        "peak"
+      ],
+      "files": [
+        "negative-pull-ups-start.webp",
+        "negative-pull-ups-peak.webp"
+      ]
+    },
+    {
+      "repdbId": "neutral-grip-pull-ups",
+      "nameEn": "Neutral Grip Pull Ups",
+      "poses": [
+        "start",
+        "peak"
+      ],
+      "files": [
+        "neutral-grip-pull-ups-start.webp",
+        "neutral-grip-pull-ups-peak.webp"
+      ]
+    },
+    {
+      "repdbId": "nordic-hamstring-curl",
+      "nameEn": "Nordic Hamstring Curl",
+      "poses": [
+        "start",
+        "peak"
+      ],
+      "files": [
+        "nordic-hamstring-curl-start.webp",
+        "nordic-hamstring-curl-peak.webp"
+      ]
+    },
+    {
+      "repdbId": "ohp",
+      "nameEn": "Barbell Overhead Press",
+      "poses": [
+        "start",
+        "peak"
+      ],
+      "files": [
+        "ohp-start.webp",
+        "ohp-peak.webp"
+      ]
+    },
+    {
+      "repdbId": "one-arm-dumbbell-push-press",
+      "nameEn": "One-Arm Dumbbell Push Press",
+      "poses": [
+        "start",
+        "peak"
+      ],
+      "files": [
+        "one-arm-dumbbell-push-press-start.webp",
+        "one-arm-dumbbell-push-press-peak.webp"
+      ]
+    },
+    {
+      "repdbId": "one-arm-dumbbell-swing",
+      "nameEn": "One-Arm Dumbbell Swing",
+      "poses": [
+        "start",
+        "peak"
+      ],
+      "files": [
+        "one-arm-dumbbell-swing-start.webp",
+        "one-arm-dumbbell-swing-peak.webp"
+      ]
+    },
+    {
+      "repdbId": "one-arm-kettlebell-bicep-curl",
+      "nameEn": "One Arm Kettlebell Bicep Curl",
+      "poses": [
+        "start",
+        "peak"
+      ],
+      "files": [
+        "one-arm-kettlebell-bicep-curl-start.webp",
+        "one-arm-kettlebell-bicep-curl-peak.webp"
+      ]
+    },
+    {
+      "repdbId": "one-arm-kettlebell-bottoms-up-press",
+      "nameEn": "One-Arm Kettlebell Bottoms-Up Press",
+      "poses": [
+        "start",
+        "peak"
+      ],
+      "files": [
+        "one-arm-kettlebell-bottoms-up-press-start.webp",
+        "one-arm-kettlebell-bottoms-up-press-peak.webp"
+      ]
+    },
+    {
+      "repdbId": "one-arm-kettlebell-floor-glute-bridge-press",
+      "nameEn": "One Arm Kettlebell Floor Glute Bridge Press",
+      "poses": [
+        "start",
+        "peak"
+      ],
+      "files": [
+        "one-arm-kettlebell-floor-glute-bridge-press-start.webp",
+        "one-arm-kettlebell-floor-glute-bridge-press-peak.webp"
+      ]
+    },
+    {
+      "repdbId": "one-arm-kettlebell-floor-press",
+      "nameEn": "One Arm Kettlebell Floor Press",
+      "poses": [
+        "start",
+        "peak"
+      ],
+      "files": [
+        "one-arm-kettlebell-floor-press-start.webp",
+        "one-arm-kettlebell-floor-press-peak.webp"
+      ]
+    },
+    {
+      "repdbId": "one-arm-kettlebell-front-squat",
+      "nameEn": "One Arm Kettlebell Front Squat",
+      "poses": [
+        "start",
+        "peak"
+      ],
+      "files": [
+        "one-arm-kettlebell-front-squat-start.webp",
+        "one-arm-kettlebell-front-squat-peak.webp"
+      ]
+    },
+    {
+      "repdbId": "one-arm-kettlebell-push-press",
+      "nameEn": "One Arm Kettlebell Push Press",
+      "poses": [
+        "start",
+        "peak"
+      ],
+      "files": [
+        "one-arm-kettlebell-push-press-start.webp",
+        "one-arm-kettlebell-push-press-peak.webp"
+      ]
+    },
+    {
+      "repdbId": "one-arm-kettlebell-row",
+      "nameEn": "One Arm Kettlebell Row",
+      "poses": [
+        "start",
+        "peak"
+      ],
+      "files": [
+        "one-arm-kettlebell-row-start.webp",
+        "one-arm-kettlebell-row-peak.webp"
+      ]
+    },
+    {
+      "repdbId": "one-arm-kettlebell-shoulder-press",
+      "nameEn": "One Arm Kettlebell Shoulder Press",
+      "poses": [
+        "start",
+        "peak"
+      ],
+      "files": [
+        "one-arm-kettlebell-shoulder-press-start.webp",
+        "one-arm-kettlebell-shoulder-press-peak.webp"
+      ]
+    },
+    {
+      "repdbId": "one-arm-kettlebell-swing",
+      "nameEn": "One Arm Kettlebell Swing",
+      "poses": [
+        "start",
+        "peak"
+      ],
+      "files": [
+        "one-arm-kettlebell-swing-start.webp",
+        "one-arm-kettlebell-swing-peak.webp"
+      ]
+    },
+    {
+      "repdbId": "one-arm-kettlebell-tricep-kickback",
+      "nameEn": "One-Arm Kettlebell Tricep Kickback",
+      "poses": [
+        "start",
+        "peak"
+      ],
+      "files": [
+        "one-arm-kettlebell-tricep-kickback-start.webp",
+        "one-arm-kettlebell-tricep-kickback-peak.webp"
+      ]
+    },
+    {
+      "repdbId": "one-arm-landmine-press",
+      "nameEn": "One-Arm Landmine Press",
+      "poses": [
+        "start",
+        "peak"
+      ],
+      "files": [
+        "one-arm-landmine-press-start.webp",
+        "one-arm-landmine-press-peak.webp"
+      ]
+    },
+    {
+      "repdbId": "one-arm-lat-pulldown",
+      "nameEn": "One-Arm Lat Pulldown",
+      "poses": [
+        "start",
+        "peak"
+      ],
+      "files": [
+        "one-arm-lat-pulldown-start.webp",
+        "one-arm-lat-pulldown-peak.webp"
+      ]
+    },
+    {
+      "repdbId": "one-arm-single-leg-dumbbell-romanian-deadlift",
+      "nameEn": "One-Arm Single-Leg Dumbbell Romanian Deadlift",
+      "poses": [
+        "start",
+        "peak"
+      ],
+      "files": [
+        "one-arm-single-leg-dumbbell-romanian-deadlift-start.webp",
+        "one-arm-single-leg-dumbbell-romanian-deadlift-peak.webp"
+      ]
+    },
+    {
+      "repdbId": "one-arm-single-leg-kettlebell-romanian-deadlift",
+      "nameEn": "One-Arm Single-Leg Kettlebell Romanian Deadlift",
+      "poses": [
+        "start",
+        "peak"
+      ],
+      "files": [
+        "one-arm-single-leg-kettlebell-romanian-deadlift-start.webp",
+        "one-arm-single-leg-kettlebell-romanian-deadlift-peak.webp"
+      ]
+    },
+    {
+      "repdbId": "overhead-squat",
+      "nameEn": "Overhead Squat",
+      "poses": [
+        "start",
+        "peak"
+      ],
+      "files": [
+        "overhead-squat-start.webp",
+        "overhead-squat-peak.webp"
+      ]
+    },
+    {
+      "repdbId": "overhead-tricep-extension",
+      "nameEn": "Overhead Tricep Extension",
+      "poses": [
+        "start",
+        "peak"
+      ],
+      "files": [
+        "overhead-tricep-extension-start.webp",
+        "overhead-tricep-extension-peak.webp"
+      ]
+    },
+    {
+      "repdbId": "pause-deadlift",
+      "nameEn": "Pause Deadlift",
+      "imageAlias": "deadlift",
+      "poses": [
+        "start",
+        "peak"
+      ],
+      "files": [
+        "pause-deadlift-start.webp",
+        "pause-deadlift-peak.webp"
+      ]
+    },
+    {
+      "repdbId": "pause-squat",
+      "nameEn": "Pause Squat",
+      "imageAlias": "squat",
+      "poses": [
+        "start",
+        "peak"
+      ],
+      "files": [
+        "pause-squat-start.webp",
+        "pause-squat-peak.webp"
+      ]
+    },
+    {
+      "repdbId": "paused-bench-press",
+      "nameEn": "Paused Bench Press",
+      "poses": [
+        "start",
+        "peak"
+      ],
+      "files": [
+        "paused-bench-press-start.webp",
+        "paused-bench-press-peak.webp"
+      ]
+    },
+    {
+      "repdbId": "paused-incline-bench-press",
+      "nameEn": "Paused Incline Bench Press",
+      "imageAlias": "incline-bench-press",
+      "poses": [
+        "start",
+        "peak"
+      ],
+      "files": [
+        "paused-incline-bench-press-start.webp",
+        "paused-incline-bench-press-peak.webp"
+      ]
+    },
+    {
+      "repdbId": "pec-deck",
+      "nameEn": "Pec Deck",
+      "poses": [
+        "start",
+        "peak"
+      ],
+      "files": [
+        "pec-deck-start.webp",
+        "pec-deck-peak.webp"
+      ]
+    },
+    {
+      "repdbId": "pendlay-row",
+      "nameEn": "Pendlay Row",
+      "poses": [
+        "start",
+        "peak"
+      ],
+      "files": [
+        "pendlay-row-start.webp",
+        "pendlay-row-peak.webp"
+      ]
+    },
+    {
+      "repdbId": "pike-push-ups",
+      "nameEn": "Pike Push Ups",
+      "poses": [
+        "start",
+        "peak"
+      ],
+      "files": [
+        "pike-push-ups-start.webp",
+        "pike-push-ups-peak.webp"
+      ]
+    },
+    {
+      "repdbId": "pistol-squat",
+      "nameEn": "Pistol Squat",
+      "poses": [
+        "start",
+        "peak"
+      ],
+      "files": [
+        "pistol-squat-start.webp",
+        "pistol-squat-peak.webp"
+      ]
+    },
+    {
+      "repdbId": "planche",
+      "nameEn": "Planche",
+      "poses": [
+        "main"
+      ],
+      "files": [
+        "planche-main.webp"
+      ]
+    },
+    {
+      "repdbId": "plank",
+      "nameEn": "Plank",
+      "poses": [
+        "main"
+      ],
+      "files": [
+        "plank-main.webp"
+      ]
+    },
+    {
+      "repdbId": "plate-pinch",
+      "nameEn": "Plate Pinch",
+      "poses": [
+        "start",
+        "peak"
+      ],
+      "files": [
+        "plate-pinch-start.webp",
+        "plate-pinch-peak.webp"
+      ]
+    },
+    {
+      "repdbId": "preacher-curl",
+      "nameEn": "Preacher Curl",
+      "poses": [
+        "start",
+        "peak"
+      ],
+      "files": [
+        "preacher-curl-start.webp",
+        "preacher-curl-peak.webp"
+      ]
+    },
+    {
+      "repdbId": "pseudo-planche-push-ups",
+      "nameEn": "Pseudo Planche Push Ups",
+      "poses": [
+        "start",
+        "peak"
+      ],
+      "files": [
+        "pseudo-planche-push-ups-start.webp",
+        "pseudo-planche-push-ups-peak.webp"
+      ]
+    },
+    {
+      "repdbId": "pull-up",
+      "nameEn": "Pull-Up",
+      "poses": [
+        "start",
+        "peak"
+      ],
+      "files": [
+        "pull-up-start.webp",
+        "pull-up-peak.webp"
+      ]
+    },
+    {
+      "repdbId": "push-jerk",
+      "nameEn": "Push Jerk",
+      "poses": [
+        "start",
+        "peak"
+      ],
+      "files": [
+        "push-jerk-start.webp",
+        "push-jerk-peak.webp"
+      ]
+    },
+    {
+      "repdbId": "push-press",
+      "nameEn": "Push Press",
+      "poses": [
+        "start",
+        "peak"
+      ],
+      "files": [
+        "push-press-start.webp",
+        "push-press-peak.webp"
+      ]
+    },
+    {
+      "repdbId": "push-up",
+      "nameEn": "Push-Up",
+      "poses": [
+        "start",
+        "peak"
+      ],
+      "files": [
+        "push-up-start.webp",
+        "push-up-peak.webp"
+      ]
+    },
+    {
+      "repdbId": "rack-pull",
+      "nameEn": "Rack Pull",
+      "poses": [
+        "start",
+        "peak"
+      ],
+      "files": [
+        "rack-pull-start.webp",
+        "rack-pull-peak.webp"
+      ]
+    },
+    {
+      "repdbId": "rear-delt-fly",
+      "nameEn": "Rear Delt Fly",
+      "poses": [
+        "start",
+        "peak"
+      ],
+      "files": [
+        "rear-delt-fly-start.webp",
+        "rear-delt-fly-peak.webp"
+      ]
+    },
+    {
+      "repdbId": "reverse-crunches",
+      "nameEn": "Reverse Crunches",
+      "poses": [
+        "start",
+        "peak"
+      ],
+      "files": [
+        "reverse-crunches-start.webp",
+        "reverse-crunches-peak.webp"
+      ]
+    },
+    {
+      "repdbId": "reverse-curl",
+      "nameEn": "Reverse Curl",
+      "poses": [
+        "start",
+        "peak"
+      ],
+      "files": [
+        "reverse-curl-start.webp",
+        "reverse-curl-peak.webp"
+      ]
+    },
+    {
+      "repdbId": "reverse-grip-bent-over-row",
+      "nameEn": "Reverse Grip Bent Over Row",
+      "poses": [
+        "start",
+        "peak"
+      ],
+      "files": [
+        "reverse-grip-bent-over-row-start.webp",
+        "reverse-grip-bent-over-row-peak.webp"
+      ]
+    },
+    {
+      "repdbId": "reverse-lunge",
+      "nameEn": "Reverse Lunge",
+      "poses": [
+        "start",
+        "peak"
+      ],
+      "files": [
+        "reverse-lunge-start.webp",
+        "reverse-lunge-peak.webp"
+      ]
+    },
+    {
+      "repdbId": "reverse-plank",
+      "nameEn": "Reverse Plank",
+      "poses": [
+        "main"
+      ],
+      "files": [
+        "reverse-plank-main.webp"
+      ]
+    },
+    {
+      "repdbId": "ring-dead-hang",
+      "nameEn": "Ring Dead Hang",
+      "poses": [
+        "main"
+      ],
+      "files": [
+        "ring-dead-hang-main.webp"
+      ]
+    },
+    {
+      "repdbId": "ring-dips",
+      "nameEn": "Ring Dips",
+      "poses": [
+        "start",
+        "peak"
+      ],
+      "files": [
+        "ring-dips-start.webp",
+        "ring-dips-peak.webp"
+      ]
+    },
+    {
+      "repdbId": "ring-face-pull",
+      "nameEn": "Ring Face Pull",
+      "poses": [
+        "start",
+        "peak"
+      ],
+      "files": [
+        "ring-face-pull-start.webp",
+        "ring-face-pull-peak.webp"
+      ]
+    },
+    {
+      "repdbId": "rings-inverted-row",
+      "nameEn": "Rings Inverted Row",
+      "poses": [
+        "start",
+        "peak"
+      ],
+      "files": [
+        "rings-inverted-row-start.webp",
+        "rings-inverted-row-peak.webp"
+      ]
+    },
+    {
+      "repdbId": "romanian-deadlift",
+      "nameEn": "Romanian Deadlift",
+      "poses": [
+        "start",
+        "peak"
+      ],
+      "files": [
+        "romanian-deadlift-start.webp",
+        "romanian-deadlift-peak.webp"
+      ]
+    },
+    {
+      "repdbId": "rope-climb",
+      "nameEn": "Rope Climb",
+      "poses": [
+        "main"
+      ],
+      "files": [
+        "rope-climb-main.webp"
+      ]
+    },
+    {
+      "repdbId": "russian-twist",
+      "nameEn": "Russian Twist",
+      "poses": [
+        "start",
+        "peak"
+      ],
+      "files": [
+        "russian-twist-start.webp",
+        "russian-twist-peak.webp"
+      ]
+    },
+    {
+      "repdbId": "scapular-pull-ups",
+      "nameEn": "Scapular Pull Ups",
+      "poses": [
+        "start",
+        "peak"
+      ],
+      "files": [
+        "scapular-pull-ups-start.webp",
+        "scapular-pull-ups-peak.webp"
+      ]
+    },
+    {
+      "repdbId": "seated-barbell-overhead-press",
+      "nameEn": "Seated Barbell Overhead Press",
+      "poses": [
+        "start",
+        "peak"
+      ],
+      "files": [
+        "seated-barbell-overhead-press-start.webp",
+        "seated-barbell-overhead-press-peak.webp"
+      ]
+    },
+    {
+      "repdbId": "seated-calf-raise",
+      "nameEn": "Seated Calf Raise",
+      "poses": [
+        "start",
+        "peak"
+      ],
+      "files": [
+        "seated-calf-raise-start.webp",
+        "seated-calf-raise-peak.webp"
+      ]
+    },
+    {
+      "repdbId": "seated-db-press",
+      "nameEn": "Seated Dumbbell Shoulder Press",
+      "poses": [
+        "start",
+        "peak"
+      ],
+      "files": [
+        "seated-db-press-start.webp",
+        "seated-db-press-peak.webp"
+      ]
+    },
+    {
+      "repdbId": "seated-dumbbell-curl",
+      "nameEn": "Seated Dumbbell Curl",
+      "poses": [
+        "start",
+        "peak"
+      ],
+      "files": [
+        "seated-dumbbell-curl-start.webp",
+        "seated-dumbbell-curl-peak.webp"
+      ]
+    },
+    {
+      "repdbId": "seated-dumbbell-lateral-raise",
+      "nameEn": "Seated Dumbbell Lateral Raise",
+      "poses": [
+        "start",
+        "peak"
+      ],
+      "files": [
+        "seated-dumbbell-lateral-raise-start.webp",
+        "seated-dumbbell-lateral-raise-peak.webp"
+      ]
+    },
+    {
+      "repdbId": "seated-dumbbell-tricep-extension",
+      "nameEn": "Seated Dumbbell Tricep Extension",
+      "poses": [
+        "start",
+        "peak"
+      ],
+      "files": [
+        "seated-dumbbell-tricep-extension-start.webp",
+        "seated-dumbbell-tricep-extension-peak.webp"
+      ]
+    },
+    {
+      "repdbId": "seated-leg-curl",
+      "nameEn": "Seated Leg Curl",
+      "poses": [
+        "start",
+        "peak"
+      ],
+      "files": [
+        "seated-leg-curl-start.webp",
+        "seated-leg-curl-peak.webp"
+      ]
+    },
+    {
+      "repdbId": "seated-smith-machine-shoulder-press",
+      "nameEn": "Seated Smith Machine Shoulder Press",
+      "poses": [
+        "start",
+        "peak"
+      ],
+      "files": [
+        "seated-smith-machine-shoulder-press-start.webp",
+        "seated-smith-machine-shoulder-press-peak.webp"
+      ]
+    },
+    {
+      "repdbId": "shrug",
+      "nameEn": "Barbell Shrug",
+      "poses": [
+        "start",
+        "peak"
+      ],
+      "files": [
+        "shrug-start.webp",
+        "shrug-peak.webp"
+      ]
+    },
+    {
+      "repdbId": "side-lunge",
+      "nameEn": "Side Lunge",
+      "poses": [
+        "start",
+        "peak"
+      ],
+      "files": [
+        "side-lunge-start.webp",
+        "side-lunge-peak.webp"
+      ]
+    },
+    {
+      "repdbId": "side-lying-hip-abduction",
+      "nameEn": "Side-Lying Hip Abduction",
+      "poses": [
+        "start",
+        "peak"
+      ],
+      "files": [
+        "side-lying-hip-abduction-start.webp",
+        "side-lying-hip-abduction-peak.webp"
+      ]
+    },
+    {
+      "repdbId": "side-lying-hip-adduction",
+      "nameEn": "Side Lying Hip Adduction",
+      "poses": [
+        "start",
+        "peak"
+      ],
+      "files": [
+        "side-lying-hip-adduction-start.webp",
+        "side-lying-hip-adduction-peak.webp"
+      ]
+    },
+    {
+      "repdbId": "side-plank",
+      "nameEn": "Side Plank",
+      "poses": [
+        "main"
+      ],
+      "files": [
+        "side-plank-main.webp"
+      ]
+    },
+    {
+      "repdbId": "single-arm-db-row",
+      "nameEn": "Single-Arm Dumbbell Row",
+      "poses": [
+        "start",
+        "peak"
+      ],
+      "files": [
+        "single-arm-db-row-start.webp",
+        "single-arm-db-row-peak.webp"
+      ]
+    },
+    {
+      "repdbId": "single-arm-dumbbell-overhead-tricep-extension",
+      "nameEn": "Single-Arm Dumbbell Overhead Tricep Extension",
+      "poses": [
+        "start",
+        "peak"
+      ],
+      "files": [
+        "single-arm-dumbbell-overhead-tricep-extension-start.webp",
+        "single-arm-dumbbell-overhead-tricep-extension-peak.webp"
+      ]
+    },
+    {
+      "repdbId": "single-leg-glute-bridge",
+      "nameEn": "Single Leg Glute Bridge",
+      "poses": [
+        "start",
+        "peak"
+      ],
+      "files": [
+        "single-leg-glute-bridge-start.webp",
+        "single-leg-glute-bridge-peak.webp"
+      ]
+    },
+    {
+      "repdbId": "single-leg-lying-leg-curl",
+      "nameEn": "Single Leg Lying Leg Curl",
+      "poses": [
+        "start",
+        "peak"
+      ],
+      "files": [
+        "single-leg-lying-leg-curl-start.webp",
+        "single-leg-lying-leg-curl-peak.webp"
+      ]
+    },
+    {
+      "repdbId": "single-leg-romanian-deadlift",
+      "nameEn": "Single Leg Romanian Deadlift",
+      "poses": [
+        "start",
+        "peak"
+      ],
+      "files": [
+        "single-leg-romanian-deadlift-start.webp",
+        "single-leg-romanian-deadlift-peak.webp"
+      ]
+    },
+    {
+      "repdbId": "sit-ups",
+      "nameEn": "Sit-Ups",
+      "poses": [
+        "start",
+        "peak"
+      ],
+      "files": [
+        "sit-ups-start.webp",
+        "sit-ups-peak.webp"
+      ]
+    },
+    {
+      "repdbId": "skull-crusher",
+      "nameEn": "Skull Crusher",
+      "poses": [
+        "start",
+        "peak"
+      ],
+      "files": [
+        "skull-crusher-start.webp",
+        "skull-crusher-peak.webp"
+      ]
+    },
+    {
+      "repdbId": "sled-row",
+      "nameEn": "Sled Row",
+      "poses": [
+        "start",
+        "peak"
+      ],
+      "files": [
+        "sled-row-start.webp",
+        "sled-row-peak.webp"
+      ]
+    },
+    {
+      "repdbId": "smith-machine-bench-press",
+      "nameEn": "Smith Machine Bench Press",
+      "poses": [
+        "start",
+        "peak"
+      ],
+      "files": [
+        "smith-machine-bench-press-start.webp",
+        "smith-machine-bench-press-peak.webp"
+      ]
+    },
+    {
+      "repdbId": "smith-machine-bent-over-row",
+      "nameEn": "Smith Machine Bent Over Row",
+      "poses": [
+        "start",
+        "peak"
+      ],
+      "files": [
+        "smith-machine-bent-over-row-start.webp",
+        "smith-machine-bent-over-row-peak.webp"
+      ]
+    },
+    {
+      "repdbId": "smith-machine-bulgarian-split",
+      "nameEn": "Smith Machine Bulgarian Split Squat",
+      "poses": [
+        "start",
+        "peak"
+      ],
+      "files": [
+        "smith-machine-bulgarian-split-start.webp",
+        "smith-machine-bulgarian-split-peak.webp"
+      ]
+    },
+    {
+      "repdbId": "smith-machine-calf-raise",
+      "nameEn": "Smith Machine Calf Raise",
+      "poses": [
+        "start",
+        "peak"
+      ],
+      "files": [
+        "smith-machine-calf-raise-start.webp",
+        "smith-machine-calf-raise-peak.webp"
+      ]
+    },
+    {
+      "repdbId": "smith-machine-incline-bench-press",
+      "nameEn": "Smith Machine Incline Bench Press",
+      "poses": [
+        "start",
+        "peak"
+      ],
+      "files": [
+        "smith-machine-incline-bench-press-start.webp",
+        "smith-machine-incline-bench-press-peak.webp"
+      ]
+    },
+    {
+      "repdbId": "smith-machine-rdl",
+      "nameEn": "Smith Machine Romanian Deadlift",
+      "poses": [
+        "start",
+        "peak"
+      ],
+      "files": [
+        "smith-machine-rdl-start.webp",
+        "smith-machine-rdl-peak.webp"
+      ]
+    },
+    {
+      "repdbId": "smith-machine-reverse-grip-bent-over-row",
+      "nameEn": "Smith Machine Reverse Grip Bent Over Row",
+      "poses": [
+        "start",
+        "peak"
+      ],
+      "files": [
+        "smith-machine-reverse-grip-bent-over-row-start.webp",
+        "smith-machine-reverse-grip-bent-over-row-peak.webp"
+      ]
+    },
+    {
+      "repdbId": "smith-machine-shoulder-press",
+      "nameEn": "Smith Machine Shoulder Press",
+      "poses": [
+        "start",
+        "peak"
+      ],
+      "files": [
+        "smith-machine-shoulder-press-start.webp",
+        "smith-machine-shoulder-press-peak.webp"
+      ]
+    },
+    {
+      "repdbId": "smith-machine-shrug",
+      "nameEn": "Smith Machine Shrug",
+      "poses": [
+        "start",
+        "peak"
+      ],
+      "files": [
+        "smith-machine-shrug-start.webp",
+        "smith-machine-shrug-peak.webp"
+      ]
+    },
+    {
+      "repdbId": "smith-machine-squat",
+      "nameEn": "Smith Machine Squat",
+      "poses": [
+        "start",
+        "peak"
+      ],
+      "files": [
+        "smith-machine-squat-start.webp",
+        "smith-machine-squat-peak.webp"
+      ]
+    },
+    {
+      "repdbId": "snatch",
+      "nameEn": "Snatch",
+      "poses": [
+        "start",
+        "peak"
+      ],
+      "files": [
+        "snatch-start.webp",
+        "snatch-peak.webp"
+      ]
+    },
+    {
+      "repdbId": "spider-curl",
+      "nameEn": "Spider Curl",
+      "poses": [
+        "start",
+        "peak"
+      ],
+      "files": [
+        "spider-curl-start.webp",
+        "spider-curl-peak.webp"
+      ]
+    },
+    {
+      "repdbId": "split-jerk",
+      "nameEn": "Split Jerk",
+      "poses": [
+        "start",
+        "peak"
+      ],
+      "files": [
+        "split-jerk-start.webp",
+        "split-jerk-peak.webp"
+      ]
+    },
+    {
+      "repdbId": "split-squat",
+      "nameEn": "Split Squat",
+      "poses": [
+        "start",
+        "peak"
+      ],
+      "files": [
+        "split-squat-start.webp",
+        "split-squat-peak.webp"
+      ]
+    },
+    {
+      "repdbId": "spoto-press",
+      "nameEn": "Spoto Press",
+      "poses": [
+        "start",
+        "peak"
+      ],
+      "files": [
+        "spoto-press-start.webp",
+        "spoto-press-peak.webp"
+      ]
+    },
+    {
+      "repdbId": "squat",
+      "nameEn": "Barbell Back Squat",
+      "poses": [
+        "start",
+        "peak"
+      ],
+      "files": [
+        "squat-start.webp",
+        "squat-peak.webp"
+      ]
+    },
+    {
+      "repdbId": "stability-ball-hip-bridge",
+      "nameEn": "Stability Ball Hip Bridge",
+      "poses": [
+        "start",
+        "peak"
+      ],
+      "files": [
+        "stability-ball-hip-bridge-start.webp",
+        "stability-ball-hip-bridge-peak.webp"
+      ]
+    },
+    {
+      "repdbId": "stability-ball-knee-tuck",
+      "nameEn": "Stability Ball Knee Tuck",
+      "poses": [
+        "start",
+        "peak"
+      ],
+      "files": [
+        "stability-ball-knee-tuck-start.webp",
+        "stability-ball-knee-tuck-peak.webp"
+      ]
+    },
+    {
+      "repdbId": "stability-ball-push-up",
+      "nameEn": "Stability Ball Push-Up",
+      "poses": [
+        "start",
+        "peak"
+      ],
+      "files": [
+        "stability-ball-push-up-start.webp",
+        "stability-ball-push-up-peak.webp"
+      ]
+    },
+    {
+      "repdbId": "standing-calf-raise",
+      "nameEn": "Standing Calf Raise",
+      "poses": [
+        "start",
+        "peak"
+      ],
+      "files": [
+        "standing-calf-raise-start.webp",
+        "standing-calf-raise-peak.webp"
+      ]
+    },
+    {
+      "repdbId": "step-ups",
+      "nameEn": "Step Ups",
+      "poses": [
+        "start",
+        "peak"
+      ],
+      "files": [
+        "step-ups-start.webp",
+        "step-ups-peak.webp"
+      ]
+    },
+    {
+      "repdbId": "stiff-leg-deadlift",
+      "nameEn": "Stiff Leg Deadlift",
+      "poses": [
+        "start",
+        "peak"
+      ],
+      "files": [
+        "stiff-leg-deadlift-start.webp",
+        "stiff-leg-deadlift-peak.webp"
+      ]
+    },
+    {
+      "repdbId": "straight-arm-pulldown",
+      "nameEn": "Straight-Arm Pulldown",
+      "poses": [
+        "start",
+        "peak"
+      ],
+      "files": [
+        "straight-arm-pulldown-start.webp",
+        "straight-arm-pulldown-peak.webp"
+      ]
+    },
+    {
+      "repdbId": "sumo-deadlift",
+      "nameEn": "Sumo Deadlift",
+      "poses": [
+        "start",
+        "peak"
+      ],
+      "files": [
+        "sumo-deadlift-start.webp",
+        "sumo-deadlift-peak.webp"
+      ]
+    },
+    {
+      "repdbId": "sumo-squat",
+      "nameEn": "Sumo Squat",
+      "poses": [
+        "start",
+        "peak"
+      ],
+      "files": [
+        "sumo-squat-start.webp",
+        "sumo-squat-peak.webp"
+      ]
+    },
+    {
+      "repdbId": "superman",
+      "nameEn": "Superman",
+      "poses": [
+        "start",
+        "peak"
+      ],
+      "files": [
+        "superman-start.webp",
+        "superman-peak.webp"
+      ]
+    },
+    {
+      "repdbId": "svend-press",
+      "nameEn": "Svend Press",
+      "poses": [
+        "start",
+        "peak"
+      ],
+      "files": [
+        "svend-press-start.webp",
+        "svend-press-peak.webp"
+      ]
+    },
+    {
+      "repdbId": "t-bar-row",
+      "nameEn": "T-Bar Row",
+      "poses": [
+        "start",
+        "peak"
+      ],
+      "files": [
+        "t-bar-row-start.webp",
+        "t-bar-row-peak.webp"
+      ]
+    },
+    {
+      "repdbId": "thoracic-bridge",
+      "nameEn": "Thoracic Bridge",
+      "poses": [
+        "main"
+      ],
+      "files": [
+        "thoracic-bridge-main.webp"
+      ]
+    },
+    {
+      "repdbId": "thruster",
+      "nameEn": "Thruster",
+      "poses": [
+        "start",
+        "peak"
+      ],
+      "files": [
+        "thruster-start.webp",
+        "thruster-peak.webp"
+      ]
+    },
+    {
+      "repdbId": "toes-to-bar",
+      "nameEn": "Toes to Bar",
+      "poses": [
+        "start",
+        "peak"
+      ],
+      "files": [
+        "toes-to-bar-start.webp",
+        "toes-to-bar-peak.webp"
+      ]
+    },
+    {
+      "repdbId": "tricep-kickback",
+      "nameEn": "Dumbbell Tricep Kickback",
+      "poses": [
+        "start",
+        "peak"
+      ],
+      "files": [
+        "tricep-kickback-start.webp",
+        "tricep-kickback-peak.webp"
+      ]
+    },
+    {
+      "repdbId": "tricep-pushdown",
+      "nameEn": "Cable Tricep Pushdown",
+      "poses": [
+        "start",
+        "peak"
+      ],
+      "files": [
+        "tricep-pushdown-start.webp",
+        "tricep-pushdown-peak.webp"
+      ]
+    },
+    {
+      "repdbId": "trx-bicep-curl",
+      "nameEn": "TRX Bicep Curl",
+      "poses": [
+        "start",
+        "peak"
+      ],
+      "files": [
+        "trx-bicep-curl-start.webp",
+        "trx-bicep-curl-peak.webp"
+      ]
+    },
+    {
+      "repdbId": "trx-chest-press",
+      "nameEn": "TRX Chest Press",
+      "poses": [
+        "start",
+        "peak"
+      ],
+      "files": [
+        "trx-chest-press-start.webp",
+        "trx-chest-press-peak.webp"
+      ]
+    },
+    {
+      "repdbId": "trx-face-pull",
+      "nameEn": "TRX Face Pull",
+      "poses": [
+        "start",
+        "peak"
+      ],
+      "files": [
+        "trx-face-pull-start.webp",
+        "trx-face-pull-peak.webp"
+      ]
+    },
+    {
+      "repdbId": "trx-hamstring-curl",
+      "nameEn": "TRX Hamstring Curl",
+      "poses": [
+        "start",
+        "peak"
+      ],
+      "files": [
+        "trx-hamstring-curl-start.webp",
+        "trx-hamstring-curl-peak.webp"
+      ]
+    },
+    {
+      "repdbId": "trx-lunge",
+      "nameEn": "TRX Lunge",
+      "poses": [
+        "start",
+        "peak"
+      ],
+      "files": [
+        "trx-lunge-start.webp",
+        "trx-lunge-peak.webp"
+      ]
+    },
+    {
+      "repdbId": "trx-pistol-squat",
+      "nameEn": "TRX Pistol Squat",
+      "poses": [
+        "start",
+        "peak"
+      ],
+      "files": [
+        "trx-pistol-squat-start.webp",
+        "trx-pistol-squat-peak.webp"
+      ]
+    },
+    {
+      "repdbId": "trx-plank",
+      "nameEn": "TRX Plank",
+      "poses": [
+        "main"
+      ],
+      "files": [
+        "trx-plank-main.webp"
+      ]
+    },
+    {
+      "repdbId": "trx-row",
+      "nameEn": "TRX Row",
+      "poses": [
+        "start",
+        "peak"
+      ],
+      "files": [
+        "trx-row-start.webp",
+        "trx-row-peak.webp"
+      ]
+    },
+    {
+      "repdbId": "trx-side-plank",
+      "nameEn": "TRX Side Plank",
+      "poses": [
+        "main"
+      ],
+      "files": [
+        "trx-side-plank-main.webp"
+      ]
+    },
+    {
+      "repdbId": "trx-squat",
+      "nameEn": "TRX Squat",
+      "poses": [
+        "start",
+        "peak"
+      ],
+      "files": [
+        "trx-squat-start.webp",
+        "trx-squat-peak.webp"
+      ]
+    },
+    {
+      "repdbId": "trx-tricep-extension",
+      "nameEn": "TRX Triceps Extension",
+      "poses": [
+        "start",
+        "peak"
+      ],
+      "files": [
+        "trx-tricep-extension-start.webp",
+        "trx-tricep-extension-peak.webp"
+      ]
+    },
+    {
+      "repdbId": "trx-y-fly",
+      "nameEn": "TRX Y-Fly",
+      "poses": [
+        "start",
+        "peak"
+      ],
+      "files": [
+        "trx-y-fly-start.webp",
+        "trx-y-fly-peak.webp"
+      ]
+    },
+    {
+      "repdbId": "upright-row",
+      "nameEn": "Barbell Upright Row",
+      "poses": [
+        "start",
+        "peak"
+      ],
+      "files": [
+        "upright-row-start.webp",
+        "upright-row-peak.webp"
+      ]
+    },
+    {
+      "repdbId": "v-bar-lat-pulldown",
+      "nameEn": "V-Bar Lat Pulldown",
+      "poses": [
+        "start",
+        "peak"
+      ],
+      "files": [
+        "v-bar-lat-pulldown-start.webp",
+        "v-bar-lat-pulldown-peak.webp"
+      ]
+    },
+    {
+      "repdbId": "v-bar-tricep-pushdown",
+      "nameEn": "V-Bar Tricep Pushdown",
+      "poses": [
+        "start",
+        "peak"
+      ],
+      "files": [
+        "v-bar-tricep-pushdown-start.webp",
+        "v-bar-tricep-pushdown-peak.webp"
+      ]
+    },
+    {
+      "repdbId": "v-sit",
+      "nameEn": "V-Sit",
+      "poses": [
+        "main"
+      ],
+      "files": [
+        "v-sit-main.webp"
+      ]
+    },
+    {
+      "repdbId": "v-ups",
+      "nameEn": "V Ups",
+      "poses": [
+        "start",
+        "peak"
+      ],
+      "files": [
+        "v-ups-start.webp",
+        "v-ups-peak.webp"
+      ]
+    },
+    {
+      "repdbId": "walking-lunge",
+      "nameEn": "Walking Lunge",
+      "poses": [
+        "start",
+        "peak"
+      ],
+      "files": [
+        "walking-lunge-start.webp",
+        "walking-lunge-peak.webp"
+      ]
+    },
+    {
+      "repdbId": "wall-push-ups",
+      "nameEn": "Wall Push Ups",
+      "poses": [
+        "start",
+        "peak"
+      ],
+      "files": [
+        "wall-push-ups-start.webp",
+        "wall-push-ups-peak.webp"
+      ]
+    },
+    {
+      "repdbId": "wall-sit",
+      "nameEn": "Wall Sit",
+      "poses": [
+        "main"
+      ],
+      "files": [
+        "wall-sit-main.webp"
+      ]
+    },
+    {
+      "repdbId": "weighted-wall-crunch",
+      "nameEn": "Weighted Wall Crunch",
+      "poses": [
+        "start",
+        "peak"
+      ],
+      "files": [
+        "weighted-wall-crunch-start.webp",
+        "weighted-wall-crunch-peak.webp"
+      ]
+    },
+    {
+      "repdbId": "wide-grip-bench-press",
+      "nameEn": "Wide-Grip Bench Press",
+      "poses": [
+        "start",
+        "peak"
+      ],
+      "files": [
+        "wide-grip-bench-press-start.webp",
+        "wide-grip-bench-press-peak.webp"
+      ]
+    },
+    {
+      "repdbId": "wide-grip-pull-ups",
+      "nameEn": "Wide Grip Pull Ups",
+      "poses": [
+        "start",
+        "peak"
+      ],
+      "files": [
+        "wide-grip-pull-ups-start.webp",
+        "wide-grip-pull-ups-peak.webp"
+      ]
+    },
+    {
+      "repdbId": "wide-grip-seated-cable-row",
+      "nameEn": "Wide Grip Seated Cable Row",
+      "poses": [
+        "start",
+        "peak"
+      ],
+      "files": [
+        "wide-grip-seated-cable-row-start.webp",
+        "wide-grip-seated-cable-row-peak.webp"
+      ]
+    },
+    {
+      "repdbId": "wrist-roller",
+      "nameEn": "Wrist Roller",
+      "poses": [
+        "main"
+      ],
+      "files": [
+        "wrist-roller-main.webp"
+      ]
+    }
+  ]
+}

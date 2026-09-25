@@ -1,10 +1,10 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import { Search, Plus, Loader2 } from "lucide-react";
+import { Plus, Loader2 } from "lucide-react";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
-import { Input } from "@/components/ui/input";
+import { SearchBar } from "@/components/ui/search-bar";
 import { Skeleton } from "@/components/ui/skeleton";
 import { Dialog, DialogContent, DialogHeader, DialogTitle } from "@/components/ui/dialog";
 import { MUSCLE_LABELS, EQUIPMENT_LABELS } from "@/lib/exercises/taxonomy";
@@ -49,17 +49,14 @@ export function ExercisePickerDialog({
           <DialogTitle>Add Exercise</DialogTitle>
         </DialogHeader>
         <div className="border-b border-border p-3">
-          <div className="relative">
-            <Search className="pointer-events-none absolute left-3 top-1/2 size-4 -translate-y-1/2 text-muted-foreground" aria-hidden />
-            <Input
-              autoFocus
-              type="search"
-              placeholder="Search exercises..."
-              value={query}
-              onChange={(e) => setQuery(e.target.value)}
-              className="pl-9"
-            />
-          </div>
+          <SearchBar
+            autoFocus
+            aria-label="Search exercises"
+            placeholder="Search exercises..."
+            value={query}
+            onChange={(e) => setQuery(e.target.value)}
+            onClear={() => setQuery("")}
+          />
         </div>
         <div className="flex-1 overflow-y-auto p-3">
           {loading ? (

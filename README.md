@@ -57,9 +57,14 @@ Postgres on 5432).
 ### 5. Run migrations and seed data
 
 ```bash
-npm run db:migrate   # applies prisma/migrations
-npm run db:seed      # seeds ~144 exercises + (in development) a demo account
+npm run db:migrate                 # applies prisma/migrations
+npm run db:seed                    # seeds the 144 hand-authored exercises + (in development) a demo account
+npm run db:import-repdb-exercises  # adds 255 more exercises from the RepDB dataset (~400 total)
+npm run db:seed-repdb              # attaches RepDB demonstration images to the hand-authored exercises
 ```
+
+The two RepDB commands download the pinned, checksum-verified RepDB release on first run (cached in
+`.cache/repdb/`) and are safe to re-run.
 
 The seed script always populates the exercise catalog. In non-production environments it also
 creates a demo account for local testing:
@@ -90,6 +95,7 @@ Visit `http://localhost:3000`.
 | `AUTH_APPLE_ID` / `AUTH_APPLE_SECRET` | No | Reserved for Apple sign-in (not wired up - see Known limitations) |
 | `MEDIA_BASE_URL` | No | Base URL for a CDN/object-store serving exercise demo videos/images. When unset, exercise pages show a graceful "coming soon" placeholder instead of fake media. |
 | `ANALYTICS_WRITE_KEY` | No | Where a real analytics provider (Segment/PostHog/etc.) would be wired in. When unset, product events are only logged server-side (see `src/app/api/analytics/events/route.ts`). |
+| `NEXT_PUBLIC_SPLINE_EXERCISE_SCENE_URL` | No | A published Spline (spline.design) scene's `.splinecode` URL for the exercise detail page's 3D muscle viewer. When unset, that viewer falls back to the built-in three.js mannequin (`MuscleViewer3D.tsx`) - no scene is faked. |
 
 Never commit `.env` - it's git-ignored. `.env.example` is the template.
 
@@ -106,6 +112,8 @@ Never commit `.env` - it's git-ignored. `.env.example` is the template.
 | `npm run test:e2e` | Playwright E2E tests (builds and boots the app itself) |
 | `npm run db:migrate` | `prisma migrate dev` |
 | `npm run db:seed` | Seed the exercise catalog (+ demo user outside production) |
+| `npm run db:seed-repdb` | Idempotently upsert RepDB exercise demonstration images (see Credits) |
+| `npm run db:import-repdb-exercises` | Idempotently import the 255 extra RepDB exercises with their coaching text (`-- --check` validates without touching the DB) |
 | `npm run db:studio` | Prisma Studio, for browsing the database |
 
 ## Architecture
@@ -126,8 +134,11 @@ src/
   middleware -> proxy.ts # route protection (guests can browse; private routes require auth)
 prisma/
   schema.prisma         # full data model
-  seed-data/             # the 144-exercise seed dataset, grouped by muscle
+  seed-data/             # the 144 hand-authored exercises, grouped by muscle
   seed.ts
+data/
+  repdb-exercise-coaching/ # coaching text for the 255 RepDB-imported exercises, one file per muscle area
+scripts/                # RepDB image import, name mapping, and exercise import (see Credits)
 e2e/                    # Playwright specs (guest browsing, full core loop, mobile layout)
 tests/integration/       # API route integration tests against a real Postgres instance
 ```
@@ -162,10 +173,13 @@ Set logging, session start, and session completion all go through `src/lib/offli
 
 ## Known limitations / remaining configuration
 
-- **Exercise media**: no CDN/object storage is configured, so exercise pages show a clear
-  "demonstration video coming soon" placeholder instead of fake video. The `ExerciseMedia` table
-  and `MEDIA_BASE_URL` env var are in place - wiring a real asset pipeline just means populating
-  that table and setting the env var; no domain-model changes needed.
+- **Exercise media**: 365 of the 399 exercises have a real demonstration image (start/peak or a
+  single still) from the RepDB free exercise dataset: all 255 imported exercises, plus 110 of the
+  144 hand-authored ones. See Credits below and `npm run db:seed-repdb`. No demo *video* is
+  configured yet (no CDN/object storage; RepDB's looping animations are paid-tier only), so the
+  remaining 34 exercises (and video generally) still show the "demonstration video coming soon"
+  placeholder. The `ExerciseMedia` table and `MEDIA_BASE_URL` env var support wiring a real video
+  pipeline the same way; no domain-model changes needed.
 - **Apple sign-in**: env vars are documented and the provider list in `src/lib/auth.ts` is
   structured to add it the same way Google was added, but it isn't wired up (Apple's OAuth setup
   requires a paid developer account and a JWT-based client secret that couldn't be provisioned
@@ -173,17 +187,38 @@ Set logging, session start, and session completion all go through `src/lib/offli
 - **Analytics**: events are captured and logged server-side (see the events list in
   `src/lib/analytics/events.ts`), but no third-party analytics provider is connected - wire one
   in behind `ANALYTICS_WRITE_KEY` when you have one.
-- **Muscle visualization** uses a data-driven custom SVG diagram (front/back body with
-  per-muscle-group regions), not licensed anatomical art or a 3D model - AGENT.md explicitly
-  allows this as an interim media contract; swapping in real anatomical art later doesn't require
-  any changes to the `Exercise` domain model.
-- **Seed catalog size**: 144 real, fully classified exercises across every muscle group /
-  equipment type / PPL category (PRD's target range is ~150-300). The architecture (and admin
-  CRUD) supports growing this to thousands without changes.
+- **Muscle visualization** layers three views, each gracefully optional: a data-driven flat SVG
+  diagram (front/back body with per-muscle-group regions, always available), an optional per-
+  exercise photorealistic illustration (admin-uploaded), and an interactive 3D mannequin built
+  from primitives with `three.js`/`@react-three/fiber` (`MuscleViewer3D.tsx`, no downloaded
+  asset). A published Spline (spline.design) scene can replace the 3D layer when
+  `NEXT_PUBLIC_SPLINE_EXERCISE_SCENE_URL` is set - none of this is licensed anatomical art, and
+  AGENT.md explicitly allows that as an interim media contract; swapping in real anatomical
+  art/scenes later doesn't require any changes to the `Exercise` domain model.
+- **Catalog size**: 399 exercises - 144 hand-authored in `prisma/seed-data` plus 255 imported
+  from RepDB by `scripts/import-repdb-exercises.ts`. The import skips RepDB records that duplicate
+  an existing exercise, plus stretches and cardio, which don't fit sets x reps x weight logging;
+  every skip and its reason is listed in `scripts/repdb-exercise-mapping.ts`.
+- **AI-drafted coaching text**: RepDB provides names, descriptions, instructions, muscles, and
+  equipment, but not breathing cues, common mistakes, safety notes, or "Why this exercise?". For
+  the 255 imported exercises those were drafted with AI assistance, based on each exercise's
+  RepDB data. They are stored in `data/repdb-exercise-coaching/`, validated by the import, and
+  marked `contentOrigin = AI_DRAFTED`. Admins can filter them with "Needs review" at
+  `/admin/exercises`; saving an exercise in the editor marks it `CURATED`, and later imports never
+  overwrite curated text. RepDB's adductor work is grouped under Quads, and erector-spinae emphasis
+  isn't shown, since the muscle taxonomy has no adductor or lower-back group.
 - A few `npm audit` findings exist in `prisma`'s CLI tooling dependency chain
   (`@prisma/config` → `deepmerge-ts`, dev-time only, not shipped to the browser or server
   runtime). No fix is currently available without a breaking Prisma downgrade; monitor for an
   upstream patch.
+
+## Credits
+
+Exercise data by [RepDB](https://repdb.co/free-exercise-dataset), used in-app only under the
+RepDB Free Tier License v1.0 (release `free-400-2026-07`, pinned in `scripts/repdb-shared.ts`).
+Also shown in-app at `/about`. See `data/repdb-import-manifest.json` for the full import audit
+trail and `data/repdb-mapping-review.md` for which exercises are matched vs. still pending
+human review.
 
 ## Testing
 

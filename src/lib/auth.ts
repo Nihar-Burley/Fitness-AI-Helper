@@ -6,6 +6,7 @@ import { PrismaAdapter } from "@auth/prisma-adapter";
 import bcrypt from "bcryptjs";
 import { prisma } from "@/lib/prisma";
 import { loginSchema } from "@/lib/validation/auth";
+import { rateLimit, getClientIp } from "@/lib/security/rateLimit";
 
 const providers: NextAuthConfig["providers"] = [
   Credentials({
@@ -14,9 +15,13 @@ const providers: NextAuthConfig["providers"] = [
       email: { label: "Email", type: "email" },
       password: { label: "Password", type: "password" },
     },
-    authorize: async (credentials) => {
+    authorize: async (credentials, request) => {
       const parsed = loginSchema.safeParse(credentials);
       if (!parsed.success) return null;
+
+      const ip = getClientIp(request);
+      const limit = rateLimit(`login:${ip}:${parsed.data.email}`, 8, 15 * 60 * 1000);
+      if (!limit.allowed) return null;
 
       const user = await prisma.user.findUnique({
         where: { email: parsed.data.email },
@@ -49,6 +54,7 @@ if (process.env.AUTH_GOOGLE_ID && process.env.AUTH_GOOGLE_SECRET) {
 export const { handlers, signIn, signOut, auth } = NextAuth({
   adapter: PrismaAdapter(prisma),
   session: { strategy: "jwt" },
+  trustHost: true,
   pages: {
     signIn: "/login",
   },

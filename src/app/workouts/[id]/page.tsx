@@ -1,7 +1,21 @@
 import { notFound } from "next/navigation";
+import type { Metadata } from "next";
 import { auth } from "@/lib/auth";
 import { prisma } from "@/lib/prisma";
 import { WorkoutBuilder } from "@/components/workout/WorkoutBuilder";
+
+export async function generateMetadata({
+  params,
+}: {
+  params: Promise<{ id: string }>;
+}): Promise<Metadata> {
+  const { id } = await params;
+  const workout = await prisma.workout.findUnique({ where: { id }, select: { name: true } });
+  return {
+    title: workout?.name ?? "Workout",
+    robots: { index: false, follow: false },
+  };
+}
 
 export default async function WorkoutBuilderPage({ params }: { params: Promise<{ id: string }> }) {
   const { id } = await params;
@@ -26,6 +40,7 @@ export default async function WorkoutBuilderPage({ params }: { params: Promise<{
       initialName={workout.name}
       initialDescription={workout.description}
       initialExercises={workout.exercises}
+      initialScheduledWeekdays={workout.scheduledWeekdays}
     />
   );
 }

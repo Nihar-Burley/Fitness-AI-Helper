@@ -33,8 +33,8 @@ export function FeatureHighlights() {
   return (
     <section className="mt-20">
       <Reveal className="text-center">
-        <p className="text-xs font-semibold uppercase tracking-[0.2em] text-primary">Why this app</p>
-        <h2 className="mt-2 text-2xl font-bold tracking-tight text-foreground sm:text-3xl">
+        <p className="text-xs font-bold uppercase tracking-[0.25em] text-highlight">Why this app</p>
+        <h2 className="mt-2 text-3xl font-black uppercase tracking-tight text-foreground sm:text-4xl">
           Built for the gym, not the couch
         </h2>
       </Reveal>
@@ -42,9 +42,9 @@ export function FeatureHighlights() {
       <div className="mt-8 grid grid-cols-1 gap-4 sm:grid-cols-2">
         {FEATURES.map((feature, i) => (
           <Reveal key={feature.title} delay={i * 0.08}>
-            <Card className="h-full p-5">
+            <Card className="card-interactive group h-full p-5">
               <CardContent className="flex flex-col gap-3 p-0">
-                <span className="flex size-11 items-center justify-center rounded-xl bg-primary/10 text-primary">
+                <span className="flex size-11 items-center justify-center rounded-xl bg-primary/10 text-primary transition-transform duration-300 group-hover:scale-110">
                   <feature.icon className="size-5.5" aria-hidden />
                 </span>
                 <h3 className="font-semibold text-foreground">{feature.title}</h3>

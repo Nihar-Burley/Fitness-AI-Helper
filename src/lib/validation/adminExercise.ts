@@ -5,7 +5,7 @@ const muscleEnum = z.enum([
   "BICEPS", "TRICEPS", "FOREARMS", "ABS_CORE", "GLUTES", "QUADS", "HAMSTRINGS", "CALVES",
 ]);
 const equipmentEnum = z.enum([
-  "BARBELL", "DUMBBELL", "CABLE", "MACHINE", "SMITH_MACHINE", "BODYWEIGHT", "RESISTANCE_BAND", "BENCH", "OTHER",
+  "BARBELL", "DUMBBELL", "CABLE", "MACHINE", "SMITH_MACHINE", "BODYWEIGHT", "RESISTANCE_BAND", "BENCH", "KETTLEBELL", "EZ_BAR", "TRAP_BAR", "SUSPENSION_TRAINER", "OTHER",
 ]);
 
 export const adminExerciseSchema = z.object({
@@ -30,6 +30,9 @@ export const adminExerciseSchema = z.object({
   whyUseIt: z.array(z.string().trim().min(1)).default([]),
   programmingContext: z.string().trim().max(200).nullable().optional(),
   status: z.enum(["DRAFT", "PUBLISHED", "ARCHIVED"]).default("DRAFT"),
+  // Externally-hosted (licensed) illustration image, stored as an ExerciseMedia row rather
+  // than an Exercise column - "" clears/removes the illustration, omitted leaves it untouched.
+  muscleIllustrationUrl: z.union([z.string().trim().url(), z.literal("")]).optional(),
 });
 
 export type AdminExerciseInput = z.infer<typeof adminExerciseSchema>;

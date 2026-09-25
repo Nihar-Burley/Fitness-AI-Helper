@@ -11,6 +11,7 @@ import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Card, CardContent, CardHeader, CardTitle, CardDescription } from "@/components/ui/card";
+import { Magnetic } from "@/components/ui/magnetic";
 
 export function LoginForm({ googleEnabled }: { googleEnabled: boolean }) {
   const router = useRouter();
@@ -68,7 +69,15 @@ export function LoginForm({ googleEnabled }: { googleEnabled: boolean }) {
                 />
               </div>
               <div className="grid gap-1.5">
-                <Label htmlFor="password">Password</Label>
+                <div className="flex items-center justify-between">
+                  <Label htmlFor="password">Password</Label>
+                  <Link
+                    href="/forgot-password"
+                    className="text-xs font-medium text-primary hover:underline"
+                  >
+                    Forgot password?
+                  </Link>
+                </div>
                 <Input
                   id="password"
                   type="password"
@@ -85,10 +94,12 @@ export function LoginForm({ googleEnabled }: { googleEnabled: boolean }) {
                 </p>
               )}
 
-              <Button type="submit" disabled={loading} className="mt-1 w-full">
-                {loading && <Loader2 className="animate-spin" />}
-                {loading ? "Signing in..." : "Sign in"}
-              </Button>
+              <Magnetic className="mt-1 w-full">
+                <Button type="submit" disabled={loading} className="w-full">
+                  {loading && <Loader2 className="animate-spin" />}
+                  {loading ? "Signing in..." : "Sign in"}
+                </Button>
+              </Magnetic>
             </form>
 
             {googleEnabled && (

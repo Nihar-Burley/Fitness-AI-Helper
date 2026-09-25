@@ -1,5 +1,6 @@
 import Link from "next/link";
-import { format } from "date-fns";
+import type { Metadata } from "next";
+import { format, startOfWeek, subWeeks } from "date-fns";
 import { History as HistoryIcon, XCircle } from "lucide-react";
 import { auth } from "@/lib/auth";
 import { prisma } from "@/lib/prisma";
@@ -7,6 +8,43 @@ import { calculateVolume } from "@/lib/progress/calculations";
 import { EmptyState } from "@/components/ui/empty-state";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
+import { TiltCard } from "@/components/ui/tilt-card";
+
+type HistorySession = {
+  id: string;
+  workoutName: string;
+  status: string;
+  completedAt: Date | null;
+  durationSeconds: number | null;
+  exercises: { setLogs: { weight: number; reps: number }[] }[];
+};
+
+function groupLabel(completedAt: Date | null, thisWeekStart: Date, lastWeekStart: Date): string {
+  if (!completedAt) return "Earlier";
+  if (completedAt >= thisWeekStart) return "This week";
+  if (completedAt >= lastWeekStart) return "Last week";
+  return "Earlier";
+}
+
+function groupSessions(sessions: HistorySession[]): { label: string; items: HistorySession[] }[] {
+  const now = new Date();
+  const thisWeekStart = startOfWeek(now, { weekStartsOn: 1 });
+  const lastWeekStart = subWeeks(thisWeekStart, 1);
+
+  const groups: { label: string; items: HistorySession[] }[] = [];
+  for (const session of sessions) {
+    const label = groupLabel(session.completedAt, thisWeekStart, lastWeekStart);
+    const current = groups[groups.length - 1];
+    if (current && current.label === label) current.items.push(session);
+    else groups.push({ label, items: [session] });
+  }
+  return groups;
+}
+
+export const metadata: Metadata = {
+  title: "Workout History",
+  robots: { index: false, follow: false },
+};
 
 export default async function HistoryPage() {
   const session = await auth();
@@ -18,9 +56,11 @@ export default async function HistoryPage() {
     take: 50,
     include: { exercises: { include: { setLogs: true } } },
   });
+  const groups = groupSessions(sessions);
+  const staggerIndexById = new Map(sessions.map((s, i) => [s.id, i]));
 
   return (
-    <div>
+    <div className="mx-auto max-w-3xl">
       <h1 className="mb-5 text-2xl font-bold tracking-tight text-foreground sm:text-3xl">Workout History</h1>
 
       {sessions.length === 0 ? (
@@ -35,40 +75,50 @@ export default async function HistoryPage() {
           }
         />
       ) : (
-        <ul className="flex flex-col gap-3">
-          {sessions.map((s, i) => {
-            const volume = calculateVolume(s.exercises.flatMap((e) => e.setLogs));
-            return (
-              <li
-                key={s.id}
-                className="animate-in fade-in-0 slide-in-from-bottom-1 fill-mode-backwards"
-                style={{ animationDelay: `${Math.min(i, 12) * 30}ms`, animationDuration: "260ms" }}
-              >
-                <Link
-                  href={`/history/${s.id}`}
-                  className="flex items-center justify-between rounded-xl border border-border bg-card p-4 transition-all hover:-translate-y-0.5 hover:border-primary/30 hover:shadow-md"
-                >
-                  <div>
-                    <div className="flex items-center gap-2">
-                      <p className="font-semibold text-foreground">{s.workoutName}</p>
-                      {s.status === "ABANDONED" && (
-                        <Badge variant="secondary" className="text-muted-foreground">
-                          <XCircle className="size-3" /> Abandoned
-                        </Badge>
-                      )}
-                    </div>
-                    <p className="text-sm text-muted-foreground">
-                      {s.completedAt ? format(s.completedAt, "d MMM yyyy") : "-"} &middot;{" "}
-                      {s.durationSeconds ? `${Math.round(s.durationSeconds / 60)} min` : "-"} &middot;{" "}
-                      {s.exercises.length} exercises
-                    </p>
-                  </div>
-                  <p className="text-sm font-semibold text-foreground">{volume.toLocaleString()} kg</p>
-                </Link>
-              </li>
-            );
-          })}
-        </ul>
+        groups.map((group) => (
+          <section key={group.label} className="mb-6">
+            <h2 className="mb-2 text-xs font-semibold uppercase tracking-wide text-muted-foreground">
+              {group.label}
+            </h2>
+            <ul className="flex flex-col gap-3">
+              {group.items.map((s) => {
+                const volume = calculateVolume(s.exercises.flatMap((e) => e.setLogs));
+                const delay = Math.min(staggerIndexById.get(s.id) ?? 0, 12) * 30;
+                return (
+                  <li
+                    key={s.id}
+                    className="animate-in fade-in-0 slide-in-from-bottom-1 fill-mode-backwards"
+                    style={{ animationDelay: `${delay}ms`, animationDuration: "260ms" }}
+                  >
+                    <TiltCard maxTilt={3}>
+                      <Link
+                        href={`/history/${s.id}`}
+                        className="card-interactive flex items-center justify-between rounded-xl border border-border bg-card p-4"
+                      >
+                        <div>
+                          <div className="flex items-center gap-2">
+                            <p className="font-semibold text-foreground">{s.workoutName}</p>
+                            {s.status === "ABANDONED" && (
+                              <Badge variant="secondary" className="text-muted-foreground">
+                                <XCircle className="size-3" /> Abandoned
+                              </Badge>
+                            )}
+                          </div>
+                          <p className="text-sm text-muted-foreground">
+                            {s.completedAt ? format(s.completedAt, "d MMM yyyy") : "-"} &middot;{" "}
+                            {s.durationSeconds ? `${Math.round(s.durationSeconds / 60)} min` : "-"} &middot;{" "}
+                            {s.exercises.length} exercises
+                          </p>
+                        </div>
+                        <p className="text-sm font-semibold text-foreground">{volume.toLocaleString()} kg</p>
+                      </Link>
+                    </TiltCard>
+                  </li>
+                );
+              })}
+            </ul>
+          </section>
+        ))
       )}
     </div>
   );

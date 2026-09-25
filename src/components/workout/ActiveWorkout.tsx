@@ -1,23 +1,38 @@
 "use client";
 
-import { useEffect, useMemo, useRef, useState } from "react";
+import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { useRouter } from "next/navigation";
 import Link from "next/link";
 import { motion, AnimatePresence } from "motion/react";
 import { ChevronLeft, ChevronRight, SkipForward, Pencil, ArrowLeftRight, CheckCheck, Trophy, Loader2 } from "lucide-react";
+import { toast } from "sonner";
 import { MuscleMap } from "@/components/muscle-map/MuscleMap";
 import { PreviousPerformanceCard, type PreviousPerformanceData } from "./PreviousPerformanceCard";
 import { RestTimer } from "./RestTimer";
 import { EditPrescriptionSheet, type Prescription } from "./EditPrescriptionSheet";
 import { PrCelebration } from "./PrCelebration";
 import { Button } from "@/components/ui/button";
-import { Input } from "@/components/ui/input";
-import { Label } from "@/components/ui/label";
+import { NumberStepper } from "./NumberStepper";
+import {
+  AlertDialog,
+  AlertDialogAction,
+  AlertDialogCancel,
+  AlertDialogContent,
+  AlertDialogDescription,
+  AlertDialogFooter,
+  AlertDialogHeader,
+  AlertDialogTitle,
+} from "@/components/ui/alert-dialog";
 import { enqueueOp } from "@/lib/offline/queue";
 import { syncManager } from "@/lib/offline/syncManager";
 import { track } from "@/lib/analytics/track";
 import { SyncStatusBadge } from "@/components/offline/SyncStatusBadge";
+import { cn } from "@/lib/utils";
 import type { MuscleGroup } from "@prisma/client";
+
+/** Distinguishes a real server-side rejection (bad payload, auth, 5xx) from an actual
+ * connectivity failure - only the latter should go into the offline retry queue silently. */
+class ServerRejectedError extends Error {}
 
 export interface ActiveSetLog {
   id: string;
@@ -46,14 +61,32 @@ export interface ActiveSessionExercise {
   previousPerformance: PreviousPerformanceData | null;
 }
 
+export interface UnseenPr {
+  id: string;
+  exerciseName: string;
+  weight: number;
+  reps: number;
+}
+
+interface PrQueueItem {
+  id: string;
+  message: string;
+}
+
+function formatPrMessage(exerciseName: string, weight: number, reps: number) {
+  return `New PR! ${exerciseName}: ${weight}kg × ${reps}`;
+}
+
 export function ActiveWorkout({
   sessionId,
   workoutName,
   initialExercises,
+  initialPrQueue = [],
 }: {
   sessionId: string;
   workoutName: string;
   initialExercises: ActiveSessionExercise[];
+  initialPrQueue?: UnseenPr[];
 }) {
   const router = useRouter();
 
@@ -64,9 +97,30 @@ export function ActiveWorkout({
   });
   const [weight, setWeight] = useState("");
   const [reps, setReps] = useState("");
+  const [repsInvalid, setRepsInvalid] = useState(false);
   const [editingPrescription, setEditingPrescription] = useState(false);
-  const [prToast, setPrToast] = useState<string | null>(null);
+  // Queued, not a single slot - multiple PRs achieved in quick succession (e.g. two exercises
+  // in a row) play one at a time instead of the later one clobbering the earlier one's animation
+  // and its "seen" write. Seeded from PRs the server knows are unseen for this session, so a
+  // refresh that interrupts the celebration before it finishes still gets to show it once more -
+  // only a PR that actually finished its animation (and got marked seen below) is gone for good.
+  const [prQueue, setPrQueue] = useState<PrQueueItem[]>(() =>
+    initialPrQueue.map((pr) => ({ id: pr.id, message: formatPrMessage(pr.exerciseName, pr.weight, pr.reps) }))
+  );
+  // Stable across renders (unlike an inline arrow) - the rest timer re-renders this component
+  // every second, and PrCelebration's animation effect used to depend on this identity, so it
+  // was getting torn down and restarted every tick and could never reach its own onComplete.
+  const handlePrDone = useCallback(() => {
+    setPrQueue((prev) => {
+      const [dismissed, ...rest] = prev;
+      if (dismissed) {
+        fetch(`/api/personal-records/${dismissed.id}/seen`, { method: "PATCH" }).catch(() => {});
+      }
+      return rest;
+    });
+  }, []);
   const [completing, setCompleting] = useState(false);
+  const [confirmEarlyFinish, setConfirmEarlyFinish] = useState(false);
 
   const [timer, setTimer] = useState<{ total: number; remaining: number; paused: boolean } | null>(null);
   const timerRef = useRef<ReturnType<typeof setInterval> | null>(null);
@@ -87,6 +141,7 @@ export function ActiveWorkout({
     const defaultReps = lastLogged?.reps ?? current.previousPerformance?.sets[0]?.reps ?? current.targetRepMin;
     setWeight(defaultWeight != null ? String(defaultWeight) : "");
     setReps(nextSet <= current.targetSets ? String(defaultReps) : "");
+    setRepsInvalid(false);
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [currentIndex]);
 
@@ -106,12 +161,28 @@ export function ActiveWorkout({
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [timer?.paused, timer?.total]);
 
+  useEffect(() => {
+    if (!timer || timer.remaining > 0) return;
+    // Rest hit zero (by countdown or Skip) - a one-handed, standing-at-the-rack screen needs more
+    // than a visual "0:00" cue, and the card shouldn't linger forever once rest is over.
+    if (typeof navigator !== "undefined" && "vibrate" in navigator) navigator.vibrate([120, 80, 120]);
+    const dismiss = setTimeout(() => setTimer((t) => (t && t.remaining <= 0 ? null : t)), 4000);
+    return () => clearTimeout(dismiss);
+    // Deliberately keyed on `timer?.remaining` alone (not the whole `timer` object) - this should
+    // fire exactly once when remaining reaches zero, not on every `paused`/`total` change.
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [timer?.remaining]);
+
   const allDone = useMemo(() => exercises.every((e) => e.setLogs.length >= e.targetSets), [exercises]);
 
   const handleCompleteSet = async () => {
     const weightNum = Number(weight) || 0;
     const repsNum = Number(reps) || 0;
-    if (repsNum <= 0) return;
+    if (repsNum <= 0) {
+      setRepsInvalid(true);
+      return;
+    }
+    setRepsInvalid(false);
 
     const clientId = crypto.randomUUID();
     const setNumber = current.setLogs.length + 1;
@@ -138,7 +209,10 @@ export function ActiveWorkout({
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify(payload),
       });
-      if (!response.ok) throw new Error("request-failed");
+      if (!response.ok) {
+        const data = await response.json().catch(() => ({}));
+        throw new ServerRejectedError(data.error ?? "Could not save this set");
+      }
       const data = await response.json();
       setExercises((prev) =>
         prev.map((e) =>
@@ -148,11 +222,22 @@ export function ActiveWorkout({
         )
       );
       track("set_completed", { exerciseId: current.exercise.id });
-      if (data.isNewPr) {
-        setPrToast(`New PR! ${current.exercise.name}: ${weightNum}kg × ${repsNum}`);
+      if (data.isNewPr && data.personalRecordId) {
+        const message = formatPrMessage(current.exercise.name, weightNum, repsNum);
+        setPrQueue((prev) => [...prev, { id: data.personalRecordId as string, message }]);
         track("pr_achieved", { exerciseId: current.exercise.id });
       }
-    } catch {
+    } catch (error) {
+      if (error instanceof ServerRejectedError) {
+        // A real rejection (bad payload, auth, 5xx) - retrying it unchanged would just fail the
+        // same way every sync cycle, so surface it now and roll back the optimistic set instead
+        // of silently queuing it forever.
+        setExercises((prev) =>
+          prev.map((e) => (e.id === current.id ? { ...e, setLogs: e.setLogs.filter((s) => s.id !== clientId) } : e))
+        );
+        toast.error(error.message);
+        return;
+      }
       await enqueueOp("log-set", payload, clientId);
     }
   };
@@ -164,28 +249,50 @@ export function ActiveWorkout({
   const handleSavePrescription = async (value: Prescription) => {
     setExercises((prev) => prev.map((e) => (e.id === current.id ? { ...e, ...value } : e)));
     setEditingPrescription(false);
-    await fetch(`/api/sessions/${sessionId}/exercises/${current.id}`, {
-      method: "PATCH",
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify(value),
-    });
+    try {
+      const response = await fetch(`/api/sessions/${sessionId}/exercises/${current.id}`, {
+        method: "PATCH",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(value),
+      });
+      if (!response.ok) throw new Error("request-failed");
+    } catch {
+      toast.error("Could not save the updated targets - try again");
+    }
   };
 
   const handleCompleteWorkout = async () => {
+    setConfirmEarlyFinish(false);
     setCompleting(true);
     let completedLive = false;
     try {
       if (!navigator.onLine) throw new Error("offline");
       const response = await fetch(`/api/sessions/${sessionId}/complete`, { method: "POST" });
-      if (!response.ok) throw new Error("request-failed");
+      if (!response.ok) {
+        const data = await response.json().catch(() => ({}));
+        throw new ServerRejectedError(data.error ?? "Could not finish this workout");
+      }
       completedLive = true;
-    } catch {
+    } catch (error) {
+      if (error instanceof ServerRejectedError) {
+        setCompleting(false);
+        toast.error(error.message);
+        return;
+      }
       await enqueueOp("complete-session", { sessionId }, `complete-${sessionId}`);
     }
     track("workout_completed", { sessionId });
     // If completion is only queued (offline), the session record isn't COMPLETED yet -
     // send the user to the list rather than a detail page that would show stale status.
     router.push(completedLive ? `/history/${sessionId}` : "/history");
+  };
+
+  const handleFinishTapped = () => {
+    if (!allDone) {
+      setConfirmEarlyFinish(true);
+      return;
+    }
+    void handleCompleteWorkout();
   };
 
   useEffect(() => {
@@ -215,22 +322,39 @@ export function ActiveWorkout({
       <div className="mb-2 flex justify-end">
         <SyncStatusBadge />
       </div>
-      <div className="mb-3 flex items-center justify-between">
-        <div>
+      <div className="mb-3">
+        <div className="flex items-center justify-between">
           <p className="text-xs text-muted-foreground">{workoutName}</p>
-          <p className="text-xs text-muted-foreground">
+          <Button
+            variant="outline"
+            size="icon-sm"
+            onClick={() => setEditingPrescription(true)}
+            aria-label="Edit this exercise's targets"
+            className="rounded-full"
+          >
+            <Pencil className="size-4" aria-hidden />
+          </Button>
+        </div>
+        <div className="mt-2 flex items-center gap-2">
+          <div className="flex flex-1 gap-1" aria-hidden>
+            {exercises.map((e, i) => (
+              <span
+                key={e.id}
+                className={cn(
+                  "h-1.5 flex-1 rounded-full transition-colors",
+                  e.setLogs.length >= e.targetSets
+                    ? "bg-success"
+                    : i === currentIndex
+                      ? "bg-primary"
+                      : "bg-muted"
+                )}
+              />
+            ))}
+          </div>
+          <p className="shrink-0 text-xs font-medium text-muted-foreground">
             Exercise {currentIndex + 1} of {exercises.length}
           </p>
         </div>
-        <Button
-          variant="outline"
-          size="icon-sm"
-          onClick={() => setEditingPrescription(true)}
-          aria-label="Edit this exercise's targets"
-          className="rounded-full"
-        >
-          <Pencil className="size-4" aria-hidden />
-        </Button>
       </div>
 
       <AnimatePresence mode="wait">
@@ -290,36 +414,33 @@ export function ActiveWorkout({
             <div className="mt-4 rounded-xl bg-card p-4">
               <p className="mb-2 text-sm font-semibold text-foreground/90">Set {current.setLogs.length + 1}</p>
               <div className="flex gap-3">
-                <div className="flex-1">
-                  <Label htmlFor="active-weight" className="mb-1 text-xs text-muted-foreground">
-                    Weight (kg)
-                  </Label>
-                  <Input
-                    id="active-weight"
-                    type="number"
-                    inputMode="decimal"
-                    step={0.5}
-                    min={0}
-                    value={weight}
-                    onChange={(e) => setWeight(e.target.value)}
-                    className="h-12 text-lg"
-                  />
-                </div>
-                <div className="flex-1">
-                  <Label htmlFor="active-reps" className="mb-1 text-xs text-muted-foreground">
-                    Reps
-                  </Label>
-                  <Input
-                    id="active-reps"
-                    type="number"
-                    inputMode="numeric"
-                    min={0}
-                    value={reps}
-                    onChange={(e) => setReps(e.target.value)}
-                    className="h-12 text-lg"
-                  />
-                </div>
+                <NumberStepper
+                  id="active-weight"
+                  label="Weight (kg)"
+                  value={weight}
+                  onChange={setWeight}
+                  step={2.5}
+                  decimals={2}
+                  className="flex-1"
+                />
+                <NumberStepper
+                  id="active-reps"
+                  label="Reps"
+                  value={reps}
+                  onChange={(value) => {
+                    setReps(value);
+                    setRepsInvalid(false);
+                  }}
+                  step={1}
+                  decimals={0}
+                  className="flex-1"
+                />
               </div>
+              {repsInvalid && (
+                <p role="alert" className="mt-2 text-sm font-medium text-destructive">
+                  Enter reps to complete this set
+                </p>
+              )}
               <Button size="lg" className="mt-3 w-full" onClick={handleCompleteSet}>
                 Complete Set
               </Button>
@@ -347,7 +468,7 @@ export function ActiveWorkout({
 
       <div className="mt-4 flex gap-2">
         <Button asChild variant="outline" className="flex-1">
-          <Link href={`/exercises/${current.exercise.slug}`}>
+          <Link href={`/exercises/${current.exercise.slug}?tab=alternatives`}>
             <ArrowLeftRight />
             Substitute
           </Link>
@@ -379,7 +500,7 @@ export function ActiveWorkout({
             <ChevronRight />
           </Button>
         ) : (
-          <Button onClick={handleCompleteWorkout} disabled={completing}>
+          <Button onClick={handleFinishTapped} disabled={completing}>
             {completing ? <Loader2 className="animate-spin" /> : <Trophy />}
             {completing ? "Finishing..." : "Finish Workout"}
           </Button>
@@ -396,7 +517,25 @@ export function ActiveWorkout({
         </button>
       )}
 
-      {prToast && <PrCelebration message={prToast} onDone={() => setPrToast(null)} />}
+      {prQueue[0] && <PrCelebration key={prQueue[0].id} message={prQueue[0].message} onDone={handlePrDone} />}
+
+      <AlertDialog open={confirmEarlyFinish} onOpenChange={setConfirmEarlyFinish}>
+        <AlertDialogContent container={gymRoot}>
+          <AlertDialogHeader>
+            <AlertDialogTitle>Finish with sets remaining?</AlertDialogTitle>
+            <AlertDialogDescription>
+              Not every exercise has all its sets logged yet. You can go back and finish them, or
+              end the workout now with what you&apos;ve logged so far.
+            </AlertDialogDescription>
+          </AlertDialogHeader>
+          <AlertDialogFooter>
+            <AlertDialogCancel>Keep going</AlertDialogCancel>
+            <AlertDialogAction onClick={handleCompleteWorkout} disabled={completing}>
+              Finish anyway
+            </AlertDialogAction>
+          </AlertDialogFooter>
+        </AlertDialogContent>
+      </AlertDialog>
 
       {editingPrescription && (
         <EditPrescriptionSheet

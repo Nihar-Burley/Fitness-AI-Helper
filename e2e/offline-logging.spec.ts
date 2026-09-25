@@ -28,8 +28,8 @@ test("a set logged while offline is queued, synced on reconnect, and never lost"
   // Go offline and log a set - it must be accepted locally, not lost.
   await context.setOffline(true);
 
-  await page.getByLabel("Weight (kg)").fill("30");
-  await page.getByLabel("Reps").fill("10");
+  await page.getByRole("spinbutton", { name: "Weight (kg)" }).fill("30");
+  await page.getByRole("spinbutton", { name: "Reps" }).fill("10");
   await page.getByRole("button", { name: "Complete Set" }).click();
 
   await expect(page.getByText("Pending sync")).toBeVisible();
@@ -41,6 +41,8 @@ test("a set logged while offline is queued, synced on reconnect, and never lost"
 
   // Finish the workout and confirm the set survived the offline round-trip.
   await page.getByRole("button", { name: "Finish Workout" }).click();
+  // Only 1 of the exercise's 3 target sets was logged, so this opens the "finish early" confirm.
+  await page.getByRole("button", { name: "Finish anyway" }).click();
   await expect(page).toHaveURL(/\/history\//);
   await expect(page.getByText("30 kg × 10")).toBeVisible();
 });

@@ -28,8 +28,8 @@ export function HowItWorks() {
   return (
     <section className="mt-20">
       <Reveal className="text-center">
-        <p className="text-xs font-semibold uppercase tracking-[0.2em] text-primary">The loop</p>
-        <h2 className="mt-2 text-2xl font-bold tracking-tight text-foreground sm:text-3xl">
+        <p className="text-xs font-bold uppercase tracking-[0.25em] text-highlight">The loop</p>
+        <h2 className="mt-2 text-3xl font-black uppercase tracking-tight text-foreground sm:text-4xl">
           Discover it. Plan it. Train it. Track it.
         </h2>
       </Reveal>

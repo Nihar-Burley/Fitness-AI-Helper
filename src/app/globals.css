@@ -5,92 +5,113 @@
 @custom-variant gym (&:where(.gym, .gym *));
 
 :root {
-  --radius: 0.75rem;
+  /* "Iron & Chalk" - see layout.tsx for the type half of this direction. Dialed down from
+     the previous 0.625rem: a more grounded, less "bubbly SaaS card" feel. */
+  --radius: 0.5rem;
 
-  --background: oklch(0.995 0.003 280);
-  --foreground: oklch(0.17 0.03 280);
+  /* Neutral surfaces use a warm-gray hue (75 - the same hue Gym Mode's amber accent
+     lives on) instead of tinting toward the primary's hue, so structural chrome reads as
+     genuinely neutral rather than tinting the whole app. Background/card are warm chalk,
+     not clinical white. */
+  --background: oklch(0.97 0.008 75);
+  --foreground: oklch(0.17 0.02 75);
 
-  --card: oklch(1 0 0);
-  --card-foreground: oklch(0.17 0.03 280);
-  --popover: oklch(1 0 0);
-  --popover-foreground: oklch(0.17 0.03 280);
+  --card: oklch(0.995 0.004 75);
+  --card-foreground: oklch(0.17 0.02 75);
+  --popover: oklch(0.995 0.004 75);
+  --popover-foreground: oklch(0.17 0.02 75);
 
-  --primary: oklch(0.53 0.23 280);
-  --primary-foreground: oklch(0.99 0.01 280);
+  /* Iron - a deep oxide red-orange, standing in for the barbell/power-rack red of a gym
+     floor instead of a generic indigo SaaS accent. Hue 42 is deliberately well clear of
+     --destructive's hue 18 so "brand" and "danger" don't read as the same red. */
+  --primary: oklch(0.48 0.17 42);
+  --primary-foreground: oklch(0.98 0.01 42);
 
-  --secondary: oklch(0.96 0.008 280);
-  --secondary-foreground: oklch(0.22 0.03 280);
+  --secondary: oklch(0.96 0.006 75);
+  --secondary-foreground: oklch(0.22 0.02 75);
 
-  --muted: oklch(0.96 0.008 280);
-  --muted-foreground: oklch(0.5 0.02 280);
+  --muted: oklch(0.96 0.006 75);
+  --muted-foreground: oklch(0.5 0.015 75);
 
-  --accent: oklch(0.95 0.025 280);
-  --accent-foreground: oklch(0.3 0.1 280);
+  --accent: oklch(0.95 0.012 75);
+  --accent-foreground: oklch(0.3 0.05 75);
 
-  /* Energy accent - coral, used sparingly for PR/streak moments and landing-page highlights.
-     Deliberately not the same token as --accent (that stays the neutral hover surface used
-     across ~50 components). */
-  --highlight: oklch(0.66 0.19 35);
-  --highlight-foreground: oklch(0.18 0.03 35);
+  /* Plate Yellow - a bumper-plate gold, used sparingly for PR/streak moments and
+     landing-page highlights. Deliberately not the same token as --accent (that stays the
+     neutral hover surface used across ~50 components), and a different hue from --primary
+     so the two brand accents (strength/red, energy/yellow) stay visually distinct. */
+  --highlight: oklch(0.78 0.15 95);
+  --highlight-foreground: oklch(0.22 0.05 95);
 
-  --destructive: oklch(0.58 0.22 27);
+  --destructive: oklch(0.55 0.2 18);
   --destructive-foreground: oklch(0.99 0.01 90);
 
   --success: oklch(0.6 0.14 155);
   --success-foreground: oklch(0.99 0.01 90);
 
-  --border: oklch(0.91 0.008 280);
-  --input: oklch(0.91 0.008 280);
-  --ring: oklch(0.53 0.23 280);
+  --warning: oklch(0.75 0.16 80);
+  --warning-foreground: oklch(0.32 0.12 80);
 
-  --chart-1: oklch(0.53 0.23 280);
-  --chart-2: oklch(0.66 0.19 35);
-  --chart-3: oklch(0.6 0.12 200);
-  --chart-4: oklch(0.75 0.15 85);
-  --chart-5: oklch(0.6 0.18 330);
+  --border: oklch(0.89 0.007 75);
+  --input: oklch(0.89 0.007 75);
+  --ring: oklch(0.48 0.17 42);
 
-  --shadow-color: 280 30% 10%;
+  /* Categorical chart/data colors follow the real IWF bumper-plate color code (25kg red /
+     20kg blue / 15kg yellow / 10kg green), so a data series or category maps to something
+     lifters already recognize instead of an arbitrary rainbow order. --chart-5 (5kg plates
+     are silver/chrome, not a fifth hue) uses a cool steel gray instead of inventing a color
+     the code doesn't have. */
+  --chart-1: oklch(0.55 0.19 25);
+  --chart-2: oklch(0.55 0.13 235);
+  --chart-3: oklch(0.78 0.15 95);
+  --chart-4: oklch(0.62 0.15 145);
+  --chart-5: oklch(0.56 0.02 240);
+
+  --shadow-color: 75 10% 10%;
 }
 
 .dark {
-  --background: oklch(0.16 0.02 280);
-  --foreground: oklch(0.96 0.008 280);
+  --background: oklch(0.16 0.012 75);
+  --foreground: oklch(0.96 0.006 75);
 
-  --card: oklch(0.21 0.022 280);
-  --card-foreground: oklch(0.96 0.008 280);
-  --popover: oklch(0.21 0.022 280);
-  --popover-foreground: oklch(0.96 0.008 280);
+  --card: oklch(0.21 0.014 75);
+  --card-foreground: oklch(0.96 0.006 75);
+  --popover: oklch(0.21 0.014 75);
+  --popover-foreground: oklch(0.96 0.006 75);
 
-  --primary: oklch(0.68 0.19 280);
-  --primary-foreground: oklch(0.15 0.03 280);
+  --primary: oklch(0.62 0.17 42);
+  --primary-foreground: oklch(0.14 0.02 42);
 
-  --secondary: oklch(0.27 0.02 280);
-  --secondary-foreground: oklch(0.92 0.008 280);
+  --secondary: oklch(0.27 0.012 75);
+  --secondary-foreground: oklch(0.92 0.006 75);
 
-  --muted: oklch(0.27 0.02 280);
-  --muted-foreground: oklch(0.68 0.02 280);
+  --muted: oklch(0.27 0.012 75);
+  --muted-foreground: oklch(0.68 0.015 75);
 
-  --accent: oklch(0.32 0.045 280);
-  --accent-foreground: oklch(0.92 0.03 280);
+  --accent: oklch(0.32 0.025 75);
+  --accent-foreground: oklch(0.92 0.02 75);
 
-  --highlight: oklch(0.72 0.18 35);
-  --highlight-foreground: oklch(0.16 0.03 35);
+  --highlight: oklch(0.8 0.14 95);
+  --highlight-foreground: oklch(0.18 0.04 95);
 
-  --destructive: oklch(0.66 0.2 25);
+  --destructive: oklch(0.58 0.2 18);
   --destructive-foreground: oklch(0.99 0.01 90);
 
   --success: oklch(0.68 0.15 155);
   --success-foreground: oklch(0.12 0.02 155);
 
+  --warning: oklch(0.78 0.15 80);
+  --warning-foreground: oklch(0.85 0.12 80);
+
   --border: oklch(1 0 0 / 16%);
   --input: oklch(1 0 0 / 22%);
-  --ring: oklch(0.68 0.19 280);
+  --ring: oklch(0.62 0.17 42);
 
-  --chart-1: oklch(0.68 0.19 280);
-  --chart-2: oklch(0.72 0.18 35);
-  --chart-3: oklch(0.7 0.12 200);
-  --chart-4: oklch(0.78 0.15 85);
-  --chart-5: oklch(0.7 0.17 330);
+  --chart-1: oklch(0.62 0.19 25);
+  --chart-2: oklch(0.65 0.13 235);
+  --chart-3: oklch(0.8 0.14 95);
+  --chart-4: oklch(0.68 0.15 145);
+  --chart-5: oklch(0.65 0.02 240);
 }
 
 /* Gym Mode: ultra-high-contrast, pure-black focus theme for the active workout screen. */
@@ -121,6 +142,9 @@
   --success: oklch(0.72 0.15 155);
   --success-foreground: oklch(0.1 0 0);
 
+  --warning: oklch(0.75 0.18 45);
+  --warning-foreground: oklch(0.85 0.15 45);
+
   --border: oklch(1 0 0 / 22%);
   --input: oklch(1 0 0 / 28%);
   --ring: oklch(0.83 0.16 75);
@@ -149,6 +173,8 @@
   --color-destructive-foreground: var(--destructive-foreground);
   --color-success: var(--success);
   --color-success-foreground: var(--success-foreground);
+  --color-warning: var(--warning);
+  --color-warning-foreground: var(--warning-foreground);
   --color-border: var(--border);
   --color-input: var(--input);
   --color-ring: var(--ring);
@@ -164,8 +190,7 @@
   --radius-xl: calc(var(--radius) + 4px);
   --radius-2xl: calc(var(--radius) + 12px);
 
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --font-sans: var(--font-app-sans);
 
   --animate-in: enter 0.2s ease-out;
   --animate-out: exit 0.2s ease-in;
@@ -241,4 +266,59 @@ body {
   -webkit-background-clip: text;
   background-clip: text;
   color: transparent;
+}
+
+/*
+ * Signature hover treatment for clickable/interactive card surfaces: a soft two-tone
+ * (primary + highlight) glow and lift, plus a diagonal light sweep across the surface -
+ * distinct from a plain "add a shadow" hover, still restrained enough to use everywhere.
+ */
+.card-interactive {
+  position: relative;
+  overflow: hidden;
+  transition:
+    transform 0.35s cubic-bezier(0.22, 1, 0.36, 1),
+    border-color 0.35s ease,
+    box-shadow 0.35s ease;
+}
+
+.card-interactive::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+  background: linear-gradient(
+    115deg,
+    transparent 30%,
+    color-mix(in oklch, var(--foreground) 8%, transparent) 48%,
+    color-mix(in oklch, var(--foreground) 8%, transparent) 52%,
+    transparent 70%
+  );
+  transform: translateX(-130%);
+  transition: transform 0.75s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.card-interactive:hover,
+.card-interactive:focus-within {
+  transform: translateY(-4px);
+  border-color: color-mix(in oklch, var(--primary) 45%, var(--border));
+  box-shadow:
+    0 18px 40px -16px color-mix(in oklch, var(--primary) 35%, transparent),
+    0 6px 16px -6px color-mix(in oklch, var(--highlight) 25%, transparent);
+}
+
+.card-interactive:hover::before,
+.card-interactive:focus-within::before {
+  transform: translateX(130%);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .card-interactive,
+  .card-interactive::before {
+    transition: none;
+  }
+  .card-interactive:hover {
+    transform: none;
+  }
 }

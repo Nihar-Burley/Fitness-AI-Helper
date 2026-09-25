@@ -46,6 +46,7 @@ export interface ExerciseFormValue {
   whyUseIt: string[];
   programmingContext: string;
   status: ExerciseStatus;
+  muscleIllustrationUrl: string;
 }
 
 export const BLANK_EXERCISE: ExerciseFormValue = {
@@ -67,6 +68,7 @@ export const BLANK_EXERCISE: ExerciseFormValue = {
   whyUseIt: [],
   programmingContext: "",
   status: "DRAFT",
+  muscleIllustrationUrl: "",
 };
 
 const linesToArray = (text: string) => text.split("\n").map((l) => l.trim()).filter(Boolean);
@@ -288,6 +290,33 @@ export function ExerciseForm({
           <Label htmlFor="ex-context">Programming context</Label>
           <Input id="ex-context" value={value.programmingContext} onChange={(e) => set("programmingContext", e.target.value)} />
         </div>
+      </div>
+
+      <div className="grid gap-1.5">
+        <Label htmlFor="ex-illustration">Muscle illustration image URL</Label>
+        <Input
+          id="ex-illustration"
+          type="url"
+          placeholder="https://your-cdn.example.com/exercises/incline-bench-press.jpg"
+          value={value.muscleIllustrationUrl}
+          onChange={(e) => set("muscleIllustrationUrl", e.target.value)}
+        />
+        <p className="text-xs text-muted-foreground">
+          Optional. A licensed illustration showing the exercise with muscles highlighted, hosted
+          externally (e.g. your media CDN). Leave blank to fall back to the built-in muscle
+          diagram. Clear the field and save to remove an existing illustration.
+        </p>
+        {value.muscleIllustrationUrl && (
+          // eslint-disable-next-line @next/next/no-img-element -- admin-only preview of an arbitrary external URL
+          <img
+            src={value.muscleIllustrationUrl}
+            alt="Muscle illustration preview"
+            className="mt-1 h-40 w-full max-w-xs rounded-lg border border-border object-cover"
+            onError={(e) => {
+              e.currentTarget.style.display = "none";
+            }}
+          />
+        )}
       </div>
 
       <div className="max-w-xs">

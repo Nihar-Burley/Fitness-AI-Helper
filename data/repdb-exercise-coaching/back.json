@@ -1,0 +1,672 @@
+{
+  "archer-pull-ups": {
+    "quickCue": "Wide grip → Pull toward one hand → Lower → Switch",
+    "breathing": "Exhale as you pull up toward the working hand, inhale as you lower.",
+    "commonMistakes": [
+      "Bending the assisting arm so it does the work.",
+      "Kipping or swinging.",
+      "Not lowering to a full hang."
+    ],
+    "safetyNotes": [
+      "Only attempt once you can do 10+ strict pull-ups - the working arm takes most of your bodyweight."
+    ],
+    "bestFor": "One-arm pull-up progression",
+    "whyUseIt": [
+      "Loads one lat far more than a pull-up",
+      "Builds toward the one-arm pull-up",
+      "Exposes imbalances"
+    ],
+    "programmingContext": "Pull Day → Back (bodyweight strength)"
+  },
+  "band-assisted-pull-ups": {
+    "quickCue": "Knee in band → Pull chin over bar → Lower slow",
+    "breathing": "Exhale as you pull up, inhale as you lower.",
+    "commonMistakes": [
+      "Bouncing out of the bottom using the band's stretch.",
+      "Stopping reps before the chin clears the bar.",
+      "Using the same band forever instead of progressing."
+    ],
+    "safetyNotes": [
+      "Check the band is secured to the bar and step out of it carefully."
+    ],
+    "bestFor": "Building up to full pull-ups",
+    "whyUseIt": [
+      "Lets beginners train the full pull-up range",
+      "Progress by switching to lighter bands",
+      "Builds lat and biceps strength"
+    ],
+    "programmingContext": "Pull Day → Back (vertical pull)"
+  },
+  "barbell-pullover": {
+    "quickCue": "Arms extended → Arc bar behind head → Pull back over chest",
+    "breathing": "Inhale deeply as the bar goes back, exhale as you pull it over.",
+    "commonMistakes": [
+      "Bending the elbows more as the bar lowers.",
+      "Lowering beyond your shoulder mobility.",
+      "Arching the lower back."
+    ],
+    "safetyNotes": [
+      "Use a light bar and stop the stretch before any shoulder discomfort."
+    ],
+    "bestFor": "Lat and chest stretch under load",
+    "whyUseIt": [
+      "Trains the lats with straight arms",
+      "Stretches the chest and lats",
+      "Classic upper-body accessory"
+    ],
+    "programmingContext": "Pull Day → Back (accessory)"
+  },
+  "behind-the-neck-lat-pulldown": {
+    "quickCue": "Lean slightly forward → Pull bar to base of neck → Control up",
+    "breathing": "Exhale as you pull down, inhale as the bar rises.",
+    "commonMistakes": [
+      "Craning the neck forward excessively.",
+      "Pulling too low down the neck.",
+      "Using heavy loads with poor shoulder mobility."
+    ],
+    "safetyNotes": [
+      "Use only with good shoulder mobility and moderate loads - the front pulldown is safer for most people."
+    ],
+    "bestFor": "Upper back and lats for mobile lifters",
+    "whyUseIt": [
+      "Emphasizes the upper back",
+      "Variety for advanced lifters",
+      "Works the rear delts too"
+    ],
+    "programmingContext": "Pull Day → Back"
+  },
+  "bench-pull": {
+    "quickCue": "Lie face down → Pull bar to bench → Lower",
+    "breathing": "Exhale as you pull, inhale as you lower.",
+    "commonMistakes": [
+      "Lifting the chest off the bench.",
+      "Short range at the top.",
+      "Jerking the bar up."
+    ],
+    "safetyNotes": [
+      "Make sure the bench is high enough that the plates clear the floor."
+    ],
+    "bestFor": "Strict upper back rowing",
+    "whyUseIt": [
+      "The bench removes all momentum",
+      "No lower back strain",
+      "Heavy strict rowing"
+    ],
+    "programmingContext": "Pull Day → Back"
+  },
+  "bent-arm-barbell-pullover": {
+    "quickCue": "Elbows bent → Lower bar behind head → Pull over chest",
+    "breathing": "Inhale as the bar lowers behind your head, exhale as you pull it back.",
+    "commonMistakes": [
+      "Changing the elbow angle during the rep.",
+      "Arching the lower back as the bar goes back.",
+      "Lowering deeper than your shoulders allow."
+    ],
+    "safetyNotes": [
+      "Lower only as far as your shoulders comfortably allow."
+    ],
+    "bestFor": "Lats and chest",
+    "whyUseIt": [
+      "Bent arms let you handle heavier loads",
+      "Trains the lats and chest together",
+      "Loads the lats in a deep stretch"
+    ],
+    "programmingContext": "Pull Day → Back (accessory)"
+  },
+  "bent-arm-ez-bar-pullover": {
+    "quickCue": "Elbows fixed → Arc bar back → Pull over",
+    "breathing": "Inhale as the bar lowers, exhale as you pull it over.",
+    "commonMistakes": [
+      "Turning it into a triceps extension.",
+      "Arching the lower back as the bar goes back.",
+      "Lowering deeper than your shoulders allow."
+    ],
+    "safetyNotes": [
+      "Keep the elbow angle fixed so the stress stays on the lats."
+    ],
+    "bestFor": "Lats and chest with a wrist-friendly grip",
+    "whyUseIt": [
+      "The EZ grip is comfortable on the wrists",
+      "Loads the lats in a stretched position",
+      "Useful accessory after rows and pulldowns"
+    ],
+    "programmingContext": "Pull Day → Back (accessory)"
+  },
+  "bent-over-db-row": {
+    "quickCue": "Hinge 45° → Row to hips → Squeeze → Lower",
+    "breathing": "Exhale as you row, inhale as you lower.",
+    "commonMistakes": [
+      "Standing up as the set goes on.",
+      "Shrugging instead of rowing.",
+      "Rounding the back."
+    ],
+    "safetyNotes": [
+      "Keep your back flat and brace your core throughout."
+    ],
+    "bestFor": "Upper back and lat thickness",
+    "whyUseIt": [
+      "Each arm moves freely",
+      "Large range of motion",
+      "Builds back thickness"
+    ],
+    "programmingContext": "Pull Day → Back"
+  },
+  "bent-over-ez-bar-row": {
+    "quickCue": "Hinge → Row bar to lower ribs → Lower",
+    "breathing": "Exhale as you row, inhale as you lower.",
+    "commonMistakes": [
+      "Standing more upright with each rep.",
+      "Jerking the bar up with the hips.",
+      "Rounding the back under the load."
+    ],
+    "safetyNotes": [
+      "Maintain a flat back and brace your core."
+    ],
+    "bestFor": "Back thickness",
+    "whyUseIt": [
+      "The EZ-bar is easier on the wrists",
+      "Heavy compound row",
+      "Builds the lats and rhomboids"
+    ],
+    "programmingContext": "Pull Day → Back"
+  },
+  "cable-bent-over-row": {
+    "quickCue": "Hinge at low cable → Row to belly → Control back",
+    "breathing": "Exhale as you row, inhale as you return.",
+    "commonMistakes": [
+      "Standing up more as the set goes on.",
+      "Rounding the back to reach the handle.",
+      "Pulling with the arms instead of driving the elbows back."
+    ],
+    "safetyNotes": [
+      "Stand far enough back to keep tension while keeping your back flat."
+    ],
+    "bestFor": "Constant-tension back rowing",
+    "whyUseIt": [
+      "Cables keep tension throughout the row",
+      "Smooth resistance is easy on the joints",
+      "Works well for higher-rep back sets"
+    ],
+    "programmingContext": "Pull Day → Back"
+  },
+  "chest-supported-kettlebell-row": {
+    "quickCue": "Chest on incline → Row bells → Squeeze",
+    "breathing": "Exhale as you row, inhale as you lower.",
+    "commonMistakes": [
+      "Lifting the chest off the pad.",
+      "Shrugging the bells up instead of rowing.",
+      "Stopping short of the full squeeze at the top."
+    ],
+    "safetyNotes": [
+      "Keep your chest in contact with the pad throughout."
+    ],
+    "bestFor": "Strict back rowing",
+    "whyUseIt": [
+      "The chest support removes lower back stress",
+      "No momentum - the back does all the work",
+      "Easy for beginners to learn"
+    ],
+    "programmingContext": "Pull Day → Back"
+  },
+  "close-grip-pull-ups": {
+    "quickCue": "Narrow grip → Pull chin over → Lower fully",
+    "breathing": "Exhale as you pull up, inhale as you lower.",
+    "commonMistakes": [
+      "Kipping or swinging to get over the bar.",
+      "Stopping reps before the chin clears the bar.",
+      "Shrugging the shoulders at the top."
+    ],
+    "safetyNotes": [
+      "Lower all the way to a full hang under control."
+    ],
+    "bestFor": "Lats and biceps",
+    "whyUseIt": [
+      "The narrow grip increases biceps work",
+      "Builds lat strength and size",
+      "Needs nothing but a pull-up bar"
+    ],
+    "programmingContext": "Pull Day → Back (vertical pull)"
+  },
+  "db-pullover": {
+    "quickCue": "Dumbbell over chest → Arc behind head → Pull back",
+    "breathing": "Inhale as the dumbbell goes back, exhale as you pull it over.",
+    "commonMistakes": [
+      "Bending the elbows more during the lowering.",
+      "Lowering deeper than your shoulders allow.",
+      "Arching the lower back off the bench."
+    ],
+    "safetyNotes": [
+      "Grip the dumbbell securely by the inside of the top plate."
+    ],
+    "bestFor": "Lats and chest",
+    "whyUseIt": [
+      "Stretches the lats and chest under load",
+      "A classic accessory for the upper body",
+      "Needs just one dumbbell and a bench"
+    ],
+    "programmingContext": "Pull Day → Back (accessory)"
+  },
+  "double-kettlebell-row": {
+    "quickCue": "Hinge → Row both bells → Lower",
+    "breathing": "Exhale as you row, inhale as you lower.",
+    "commonMistakes": [
+      "Standing up more as the set goes on.",
+      "Rounding the back under the load.",
+      "Jerking the bells up with the hips."
+    ],
+    "safetyNotes": [
+      "Keep a flat back and braced core."
+    ],
+    "bestFor": "Back thickness",
+    "whyUseIt": [
+      "Trains both sides of the back at once",
+      "A solid compound row with kettlebells",
+      "Builds grip strength as a bonus"
+    ],
+    "programmingContext": "Pull Day → Back"
+  },
+  "dumbbell-bench-pull": {
+    "quickCue": "Chest on bench → Arms hang → Row → Squeeze",
+    "breathing": "Exhale as you row, inhale as you lower.",
+    "commonMistakes": [
+      "Lifting the chest off the bench.",
+      "Rowing through a short range.",
+      "Shrugging instead of driving the elbows back."
+    ],
+    "safetyNotes": [
+      "Set up with the dumbbells in reach before lying down."
+    ],
+    "bestFor": "Strict upper back rowing",
+    "whyUseIt": [
+      "The bench takes all stress off the lower back",
+      "No momentum - strict rowing every rep",
+      "Each arm moves freely through its natural path"
+    ],
+    "programmingContext": "Pull Day → Back"
+  },
+  "ez-bar-pullover": {
+    "quickCue": "Bar over chest → Arc behind head → Pull back",
+    "breathing": "Inhale as the bar goes back, exhale as you pull it over.",
+    "commonMistakes": [
+      "Bending the elbows more as the bar lowers.",
+      "Lowering deeper than your shoulders allow.",
+      "Arching the lower back off the bench."
+    ],
+    "safetyNotes": [
+      "Stop the stretch before any shoulder discomfort."
+    ],
+    "bestFor": "Lats and chest",
+    "whyUseIt": [
+      "The EZ grip is comfortable on the wrists",
+      "Loads the lats in a deep stretch",
+      "Useful accessory after rows and pulldowns"
+    ],
+    "programmingContext": "Pull Day → Back (accessory)"
+  },
+  "ez-bar-reverse-grip-row": {
+    "quickCue": "Underhand grip → Hinge → Row to belly",
+    "breathing": "Exhale as you row, inhale as you lower.",
+    "commonMistakes": [
+      "Curling the bar instead of rowing it.",
+      "Standing more upright with each rep.",
+      "Rounding the back under the load."
+    ],
+    "safetyNotes": [
+      "The underhand grip loads the biceps tendon - keep it smooth, don't jerk."
+    ],
+    "bestFor": "Lower lats",
+    "whyUseIt": [
+      "The underhand grip targets the lower lats",
+      "Also works the biceps",
+      "Wrist-friendly EZ grip"
+    ],
+    "programmingContext": "Pull Day → Back",
+    "setupStepCount": 3
+  },
+  "floor-kettlebell-pullover": {
+    "quickCue": "Lie on floor → Arc bell behind head → Pull back",
+    "breathing": "Inhale as the bell goes back, exhale as you pull it over.",
+    "commonMistakes": [
+      "Bending the elbows as the bell goes back.",
+      "Arching the lower back off the floor.",
+      "Letting the bell hit the floor hard."
+    ],
+    "safetyNotes": [
+      "The floor limits range - touch lightly and return."
+    ],
+    "bestFor": "Beginner lat work",
+    "whyUseIt": [
+      "The floor limits the range for safety",
+      "Needs no bench - just a kettlebell",
+      "A good beginner introduction to pullovers"
+    ],
+    "programmingContext": "Pull Day → Back (accessory)"
+  },
+  "front-lever": {
+    "quickCue": "Hang → Straight arms → Lift body horizontal → Hold",
+    "breathing": "Breathe shallowly and steadily - don't hold your breath.",
+    "commonMistakes": [
+      "Bending the arms to make the hold easier.",
+      "Letting the hips drop below the line.",
+      "Not depressing the shoulder blades."
+    ],
+    "safetyNotes": [
+      "Progress through tuck and advanced tuck holds before straightening the legs."
+    ],
+    "bestFor": "Elite lat and core strength",
+    "whyUseIt": [
+      "Builds massive straight-arm pulling strength",
+      "Trains the core intensely",
+      "Calisthenics skill goal"
+    ],
+    "programmingContext": "Pull Day → Back (calisthenics skill)"
+  },
+  "kettlebell-pullover": {
+    "quickCue": "Bell over chest → Arc behind head → Pull back",
+    "breathing": "Inhale as the bell goes back, exhale as you pull it over.",
+    "commonMistakes": [
+      "Bending the elbows as the bell goes back.",
+      "Lowering deeper than your shoulders allow.",
+      "Arching the lower back off the bench."
+    ],
+    "safetyNotes": [
+      "Hold the bell firmly by the horns."
+    ],
+    "bestFor": "Lats and chest",
+    "whyUseIt": [
+      "The kettlebell is easy to hold by the horns",
+      "Stretches the lats under load",
+      "Useful accessory after rows and pulldowns"
+    ],
+    "programmingContext": "Pull Day → Back (accessory)"
+  },
+  "kneeling-cable-row": {
+    "quickCue": "Kneel → Row handle to sternum → Squeeze",
+    "breathing": "Exhale as you row, inhale as you return.",
+    "commonMistakes": [
+      "Leaning back to move more weight.",
+      "Shrugging the shoulders toward the ears.",
+      "Letting the handle pull you forward."
+    ],
+    "safetyNotes": [
+      "Kneel on a pad to protect your knees."
+    ],
+    "bestFor": "Upper back and lats",
+    "whyUseIt": [
+      "Kneeling takes the legs out of the lift",
+      "Trains core stability at the same time",
+      "The cable keeps tension throughout"
+    ],
+    "programmingContext": "Pull Day → Back"
+  },
+  "muscle-ups": {
+    "quickCue": "False grip → Explosive pull → Transition → Press to lockout",
+    "breathing": "Exhale on the explosive pull, inhale at the top before lowering.",
+    "commonMistakes": [
+      "Chicken-winging one arm over first.",
+      "Not pulling high enough.",
+      "Kipping too wildly."
+    ],
+    "safetyNotes": [
+      "Build strict pull-up and dip strength first and learn the transition on a low bar."
+    ],
+    "bestFor": "Advanced calisthenics pulling and pushing strength",
+    "whyUseIt": [
+      "Combines pulling and pushing strength",
+      "Builds explosive power",
+      "A calisthenics milestone"
+    ],
+    "programmingContext": "Pull Day → Back (calisthenics skill)"
+  },
+  "negative-pull-ups": {
+    "quickCue": "Start at top → Lower over 3-5s → Reset",
+    "breathing": "Breathe out slowly as you lower.",
+    "commonMistakes": [
+      "Dropping quickly instead of lowering slowly.",
+      "Not starting from full chin-over-bar.",
+      "Doing too many reps once the lowering speeds up."
+    ],
+    "safetyNotes": [
+      "Use a sturdy box to get to the top position."
+    ],
+    "bestFor": "Building the first pull-up",
+    "whyUseIt": [
+      "Slow lowering builds pulling strength quickly",
+      "Beginners can do it before their first pull-up",
+      "Builds grip strength as a bonus"
+    ],
+    "programmingContext": "Pull Day → Back (beginner)"
+  },
+  "neutral-grip-pull-ups": {
+    "quickCue": "Palms facing → Pull chin over → Lower fully",
+    "breathing": "Exhale as you pull up, inhale as you lower.",
+    "commonMistakes": [
+      "Kipping or swinging to get over the bar.",
+      "Stopping reps before the chin clears the bar.",
+      "Shrugging the shoulders at the top."
+    ],
+    "safetyNotes": [
+      "Lower all the way to a full hang under control."
+    ],
+    "bestFor": "Shoulder-friendly vertical pulling",
+    "whyUseIt": [
+      "The neutral grip is easy on the shoulders",
+      "Builds lats and brachialis",
+      "Often stronger than other grips"
+    ],
+    "programmingContext": "Pull Day → Back (vertical pull)"
+  },
+  "one-arm-kettlebell-row": {
+    "quickCue": "Hand and knee on bench → Row bell to hip → Lower",
+    "breathing": "Exhale as you row, inhale as you lower.",
+    "commonMistakes": [
+      "Twisting the torso to lift the bell.",
+      "Rowing to the chest instead of the hip.",
+      "Shrugging instead of driving the elbow back."
+    ],
+    "safetyNotes": [
+      "Keep your back flat and parallel to the floor."
+    ],
+    "bestFor": "Unilateral lat work",
+    "whyUseIt": [
+      "Trains one side of the back at a time",
+      "Allows a large range of motion",
+      "Exposes and fixes left-right imbalances"
+    ],
+    "programmingContext": "Pull Day → Back"
+  },
+  "one-arm-lat-pulldown": {
+    "quickCue": "Single handle → Pull elbow to hip → Control up",
+    "breathing": "Exhale as you pull down, inhale as you return.",
+    "commonMistakes": [
+      "Twisting the torso to pull the handle down.",
+      "Pulling with the biceps instead of the lat.",
+      "Stopping short of a full stretch at the top."
+    ],
+    "safetyNotes": [
+      "Keep the weight light enough to control."
+    ],
+    "bestFor": "Unilateral lat work",
+    "whyUseIt": [
+      "Gives a deep stretch on each lat",
+      "Exposes and fixes left-right imbalances",
+      "Makes it easier to feel the lat working"
+    ],
+    "programmingContext": "Pull Day → Back (vertical pull)"
+  },
+  "reverse-grip-bent-over-row": {
+    "quickCue": "Underhand grip → Hinge → Row to belly",
+    "breathing": "Exhale as you row, inhale as you lower.",
+    "commonMistakes": [
+      "Standing more upright with each rep.",
+      "Curling the bar instead of rowing it.",
+      "Rounding the back under the load."
+    ],
+    "safetyNotes": [
+      "Use a controlled tempo - the underhand grip stresses the biceps tendon."
+    ],
+    "bestFor": "Lower lats",
+    "whyUseIt": [
+      "Targets the lower lats",
+      "Heavy compound row",
+      "Also trains the biceps"
+    ],
+    "programmingContext": "Pull Day → Back",
+    "setupStepCount": 3
+  },
+  "rings-inverted-row": {
+    "quickCue": "Body straight → Pull chest to rings → Lower",
+    "breathing": "Exhale as you pull, inhale as you lower.",
+    "commonMistakes": [
+      "Letting the hips sag toward the floor.",
+      "Stopping short of the rings at the top.",
+      "Flaring the elbows out wide."
+    ],
+    "safetyNotes": [
+      "Check the ring straps before starting."
+    ],
+    "bestFor": "Scalable bodyweight rowing",
+    "whyUseIt": [
+      "Adjust difficulty with your body angle",
+      "The rings let the wrists rotate naturally",
+      "Great for beginners"
+    ],
+    "programmingContext": "Pull Day → Back",
+    "setupStepCount": 3
+  },
+  "rope-climb": {
+    "quickCue": "Grip high → Pull + lock feet → Reach again",
+    "breathing": "Breathe rhythmically with each pull.",
+    "commonMistakes": [
+      "Using only the arms without a foot lock.",
+      "Sliding down the rope.",
+      "Climbing when too tired."
+    ],
+    "safetyNotes": [
+      "Always climb down hand over hand - never slide down.",
+      "Use a mat under the rope."
+    ],
+    "bestFor": "Grip and pulling strength",
+    "whyUseIt": [
+      "Builds huge grip and lat strength",
+      "Full-body coordination",
+      "Functional strength"
+    ],
+    "programmingContext": "Pull Day → Back (functional)"
+  },
+  "scapular-pull-ups": {
+    "quickCue": "Dead hang → Pull shoulders down → Hold → Relax",
+    "breathing": "Exhale as you depress the shoulders, inhale as you release.",
+    "commonMistakes": [
+      "Bending the elbows to help lift.",
+      "Moving too fast to feel the shoulder blades.",
+      "Moving through only a tiny range."
+    ],
+    "safetyNotes": [
+      "Keep your arms straight throughout."
+    ],
+    "bestFor": "Scapular control and pull-up prep",
+    "whyUseIt": [
+      "Teaches the first part of the pull-up",
+      "Strengthens the muscles that keep the shoulders healthy",
+      "A good warm-up before pulling work"
+    ],
+    "programmingContext": "Pull Day → Back (warm-up)"
+  },
+  "sled-row": {
+    "quickCue": "Lean back → Row sled toward you → Walk back",
+    "breathing": "Exhale on each row.",
+    "commonMistakes": [
+      "Rounding the back as you pull.",
+      "Pulling with the arms instead of the back.",
+      "Loading the sled so heavy that form breaks down."
+    ],
+    "safetyNotes": [
+      "Make sure the sled path is clear."
+    ],
+    "bestFor": "Back conditioning",
+    "whyUseIt": [
+      "No lowering phase, so it causes little soreness",
+      "Builds strength and conditioning together",
+      "A full-body effort that finishes a session well"
+    ],
+    "programmingContext": "Pull Day → Back (conditioning finisher)"
+  },
+  "smith-machine-bent-over-row": {
+    "quickCue": "Hinge 45° → Row bar to lower chest → Lower",
+    "breathing": "Exhale as you row, inhale as you lower.",
+    "commonMistakes": [
+      "Standing more upright with each rep.",
+      "Rounding the back under the load.",
+      "Jerking the bar up with the hips."
+    ],
+    "safetyNotes": [
+      "Set the safety stops at a height you can reach from the hinge."
+    ],
+    "bestFor": "Stable back rowing",
+    "whyUseIt": [
+      "The fixed path makes the row easy to learn",
+      "Keeps the form strict rep after rep",
+      "Easy to load in small increments"
+    ],
+    "programmingContext": "Pull Day → Back",
+    "setupStepCount": 3
+  },
+  "smith-machine-reverse-grip-bent-over-row": {
+    "quickCue": "Underhand grip → Hinge → Row to belly",
+    "breathing": "Exhale as you row, inhale as you lower.",
+    "commonMistakes": [
+      "Standing more upright with each rep.",
+      "Curling the bar instead of rowing it.",
+      "Rounding the back under the load."
+    ],
+    "safetyNotes": [
+      "Keep a flat back throughout."
+    ],
+    "bestFor": "Lower lats",
+    "whyUseIt": [
+      "The fixed path helps you learn the pattern",
+      "The underhand grip targets the lower lats",
+      "Easy to load in small increments"
+    ],
+    "programmingContext": "Pull Day → Back"
+  },
+  "trx-row": {
+    "quickCue": "Lean back → Pull chest to hands → Lower",
+    "breathing": "Exhale as you pull, inhale as you lower.",
+    "commonMistakes": [
+      "Letting the hips sag toward the floor.",
+      "Shrugging instead of driving the elbows back.",
+      "Stopping short of the handles at the top."
+    ],
+    "safetyNotes": [
+      "Check the anchor is secure before leaning back."
+    ],
+    "bestFor": "Bodyweight rowing",
+    "whyUseIt": [
+      "Scale difficulty by changing your body angle",
+      "Portable - works anywhere you can anchor straps",
+      "Beginner-friendly back training"
+    ],
+    "programmingContext": "Pull Day → Back"
+  },
+  "wide-grip-pull-ups": {
+    "quickCue": "Wide grip → Pull chest to bar → Lower",
+    "breathing": "Exhale as you pull up, inhale as you lower.",
+    "commonMistakes": [
+      "Gripping so wide that the shoulders hurt.",
+      "Kipping or swinging to get over the bar.",
+      "Stopping reps before the chin clears the bar."
+    ],
+    "safetyNotes": [
+      "Use a grip about 1.5x shoulder width - wider strains the shoulders."
+    ],
+    "bestFor": "Lat width and a V-taper",
+    "whyUseIt": [
+      "Emphasizes the outer lats",
+      "Builds the width of a V-taper",
+      "Needs nothing but a pull-up bar"
+    ],
+    "programmingContext": "Pull Day → Back (vertical pull)"
+  }
+}

@@ -1,0 +1,767 @@
+{
+  "banded-squat": {
+    "quickCue": "Band above knees → Push knees out → Squat → Stand",
+    "breathing": "Inhale as you squat down, exhale as you stand up.",
+    "commonMistakes": [
+      "Letting the knees cave in against the band.",
+      "Only squatting halfway down.",
+      "Lifting the heels off the floor."
+    ],
+    "safetyNotes": [
+      "Use a band light enough that you can keep your knees tracking over your toes."
+    ],
+    "bestFor": "Squat pattern and glute activation",
+    "whyUseIt": [
+      "The band teaches you to push the knees out",
+      "Activates the glutes before heavy squats",
+      "Works anywhere with just a band"
+    ],
+    "programmingContext": "Leg Day → Quads (warm-up)"
+  },
+  "banded-standing-hip-adduction": {
+    "quickCue": "Band at ankle → Sweep leg across body → Control back",
+    "breathing": "Exhale as you pull the leg in, inhale as it returns.",
+    "commonMistakes": [
+      "Leaning the torso to swing the leg.",
+      "Letting the band snap the leg back out.",
+      "Bending the working knee."
+    ],
+    "safetyNotes": [
+      "Hold onto a support for balance so you can focus on the working leg."
+    ],
+    "bestFor": "Inner-thigh (adductor) strength",
+    "whyUseIt": [
+      "Trains the adductors, which most programs neglect",
+      "Supports knee and hip stability",
+      "Needs nothing but a loop band"
+    ],
+    "programmingContext": "Leg Day → Adductors (accessory)",
+    "setupStepCount": 3
+  },
+  "barbell-calf-raise": {
+    "quickCue": "Bar on back → Rise onto toes → Pause → Lower slow",
+    "breathing": "Exhale as you rise, inhale as you lower.",
+    "commonMistakes": [
+      "Bouncing through the bottom of each rep.",
+      "Moving through only a small range.",
+      "Bending the knees to push the weight up."
+    ],
+    "safetyNotes": [
+      "Stand on a stable surface and set up in a rack so you can re-rack the bar safely."
+    ],
+    "bestFor": "Calf strength with heavy loads",
+    "whyUseIt": [
+      "Easy to load heavily without a machine",
+      "Trains the calves and balance",
+      "Standing position targets the gastrocnemius"
+    ],
+    "programmingContext": "Leg Day → Calves"
+  },
+  "barbell-lunge": {
+    "quickCue": "Bar on back → Long step forward → Knee down → Push back",
+    "breathing": "Inhale as you step and lower, exhale as you push back up.",
+    "commonMistakes": [
+      "Taking too short a step so the front knee shoots forward.",
+      "Letting the front knee cave inward.",
+      "Leaning the torso forward."
+    ],
+    "safetyNotes": [
+      "Master dumbbell lunges first - balance is harder with the bar on your back."
+    ],
+    "bestFor": "Quads, glutes, and single-leg strength",
+    "whyUseIt": [
+      "Heavy single-leg loading",
+      "Builds balance and stability",
+      "Fixes left-right imbalances"
+    ],
+    "programmingContext": "Leg Day → Quads/Glutes"
+  },
+  "barbell-reverse-lunge": {
+    "quickCue": "Bar on back → Step back → Knee down → Drive up",
+    "breathing": "Inhale as you step back and lower, exhale as you drive up.",
+    "commonMistakes": [
+      "Stepping back too short.",
+      "Letting the torso lean forward.",
+      "Pushing off the back leg instead of the front."
+    ],
+    "safetyNotes": [
+      "Lower the back knee gently - don't let it slam into the floor."
+    ],
+    "bestFor": "Knee-friendly single-leg strength",
+    "whyUseIt": [
+      "Stepping back is easier on the knees than stepping forward",
+      "Heavy single-leg work",
+      "Builds glutes and quads"
+    ],
+    "programmingContext": "Leg Day → Quads/Glutes"
+  },
+  "bodyweight-calf-raise": {
+    "quickCue": "Stand tall → Rise onto toes → Squeeze → Lower slow",
+    "breathing": "Exhale as you rise, inhale as you lower.",
+    "commonMistakes": [
+      "Bouncing through reps.",
+      "Rolling onto the outside of the feet.",
+      "Rushing the tempo."
+    ],
+    "safetyNotes": [
+      "Hold a wall or rail for balance if needed."
+    ],
+    "bestFor": "Beginner calf work",
+    "whyUseIt": [
+      "No equipment needed",
+      "Good warm-up for the ankles",
+      "Do it on a step for more range"
+    ],
+    "programmingContext": "Leg Day → Calves"
+  },
+  "bodyweight-squat": {
+    "quickCue": "Feet shoulder-width → Sit back and down → Stand up",
+    "breathing": "Inhale as you squat, exhale as you stand.",
+    "commonMistakes": [
+      "Lifting the heels off the floor.",
+      "Letting the knees cave in.",
+      "Rounding the lower back at the bottom."
+    ],
+    "safetyNotes": [
+      "Squat only as deep as you can keep your back neutral and heels down."
+    ],
+    "bestFor": "Learning the squat pattern",
+    "whyUseIt": [
+      "Teaches the basic squat pattern",
+      "Needs no equipment - just floor space",
+      "A great warm-up before loaded squats"
+    ],
+    "programmingContext": "Leg Day → Quads (warm-up/beginner)"
+  },
+  "box-jump": {
+    "quickCue": "Arms back → Jump onto box → Land soft → Step down",
+    "breathing": "Inhale as you load, exhale as you jump.",
+    "commonMistakes": [
+      "Using a box that's too high and landing in a deep squat.",
+      "Landing with stiff legs.",
+      "Jumping back down instead of stepping."
+    ],
+    "safetyNotes": [
+      "Step down after each rep to protect your Achilles tendons.",
+      "Start with a low box and only raise it once your landings are quiet and controlled."
+    ],
+    "bestFor": "Lower-body explosive power",
+    "whyUseIt": [
+      "Builds explosive leg power",
+      "Low impact compared to other jumps because you land on the box",
+      "Good primer before heavy squats"
+    ],
+    "programmingContext": "Leg Day → Power (before main lifts)"
+  },
+  "box-squat": {
+    "quickCue": "Sit back onto box → Pause → Drive up",
+    "breathing": "Brace before the descent, hold on the box, exhale as you drive up.",
+    "commonMistakes": [
+      "Dropping onto the box.",
+      "Rocking back on the box to get momentum.",
+      "Relaxing completely while seated."
+    ],
+    "safetyNotes": [
+      "Sit onto the box under control - never crash down with a loaded bar."
+    ],
+    "bestFor": "Squat depth consistency and hip strength",
+    "whyUseIt": [
+      "Teaches consistent depth",
+      "Builds strength from a dead stop",
+      "Often easier on the knees"
+    ],
+    "programmingContext": "Leg Day → Quads (squat variation)"
+  },
+  "db-lunge": {
+    "quickCue": "Dumbbells at sides → Step forward → Knee down → Push back",
+    "breathing": "Inhale as you step and lower, exhale as you push back.",
+    "commonMistakes": [
+      "Taking too short a step so the front knee shoots forward.",
+      "Letting the front knee cave inward.",
+      "Leaning the torso forward over the front leg."
+    ],
+    "safetyNotes": [
+      "Use lighter weights until your balance is solid."
+    ],
+    "bestFor": "Quads, glutes, and balance",
+    "whyUseIt": [
+      "Builds single-leg strength for quads and glutes",
+      "Dumbbells are easy to set down if you lose balance",
+      "Exposes and fixes left-right imbalances"
+    ],
+    "programmingContext": "Leg Day → Quads/Glutes"
+  },
+  "dumbbell-front-squat": {
+    "quickCue": "Dumbbells on shoulders → Elbows high → Squat → Stand",
+    "breathing": "Inhale as you squat, exhale as you stand.",
+    "commonMistakes": [
+      "Letting the elbows drop and the torso fall forward.",
+      "Lifting the heels.",
+      "Only squatting halfway down."
+    ],
+    "safetyNotes": [
+      "Keep the dumbbells secure on your shoulders throughout."
+    ],
+    "bestFor": "Quad-focused squatting without a barbell",
+    "whyUseIt": [
+      "The front load keeps the torso upright",
+      "Needs no squat rack",
+      "Puts the emphasis on the quads"
+    ],
+    "programmingContext": "Leg Day → Quads"
+  },
+  "dumbbell-pistol-squat": {
+    "quickCue": "Dumbbell at chest → Leg out front → Sit down on one leg → Stand",
+    "breathing": "Inhale as you lower, exhale as you stand.",
+    "commonMistakes": [
+      "Letting the working knee cave inward.",
+      "Lifting the heel off the floor.",
+      "Collapsing into the bottom position."
+    ],
+    "safetyNotes": [
+      "Master bodyweight pistol squats before adding a dumbbell."
+    ],
+    "bestFor": "Advanced single-leg strength",
+    "whyUseIt": [
+      "The hardest single-leg squat",
+      "The dumbbell acts as a counterbalance",
+      "Builds strength and mobility"
+    ],
+    "programmingContext": "Leg Day → Quads (advanced)"
+  },
+  "dumbbell-split-squat": {
+    "quickCue": "Staggered stance → Drop back knee → Drive up",
+    "breathing": "Inhale as you lower, exhale as you drive up.",
+    "commonMistakes": [
+      "Stance too narrow, which hurts balance.",
+      "Letting the front knee cave in.",
+      "Pushing off the back leg."
+    ],
+    "safetyNotes": [
+      "Keep your stance hip-width, like standing on train tracks, for balance."
+    ],
+    "bestFor": "Single-leg quad and glute strength",
+    "whyUseIt": [
+      "A stable way to train one leg at a time",
+      "Easy to load with heavier dumbbells",
+      "Exposes and fixes left-right imbalances"
+    ],
+    "programmingContext": "Leg Day → Quads/Glutes"
+  },
+  "hack-squat-calf-raise": {
+    "quickCue": "Balls of feet on platform → Lower heels → Rise high",
+    "breathing": "Exhale as you rise, inhale as you lower.",
+    "commonMistakes": [
+      "Bouncing at the bottom.",
+      "Bending the knees.",
+      "Moving through a small range."
+    ],
+    "safetyNotes": [
+      "Keep the machine's safety handles engaged."
+    ],
+    "bestFor": "Heavy calf loading",
+    "whyUseIt": [
+      "The machine lets you load the calves heavily",
+      "The shoulder pads give a stable setup",
+      "Allows a full stretch and full rise"
+    ],
+    "programmingContext": "Leg Day → Calves"
+  },
+  "heel-elevated-squat": {
+    "quickCue": "Heels on plates → Upright torso → Deep squat → Stand",
+    "breathing": "Brace before descending, exhale as you stand.",
+    "commonMistakes": [
+      "Letting the knees cave inward.",
+      "Leaning the torso forward.",
+      "Using a heel wedge that slides or wobbles."
+    ],
+    "safetyNotes": [
+      "Use a stable wedge or plates that won't slide."
+    ],
+    "bestFor": "Quad emphasis and squat depth",
+    "whyUseIt": [
+      "Raised heels let you squat deeper and more upright",
+      "Shifts emphasis to the quads",
+      "Helps if ankle mobility is limited"
+    ],
+    "programmingContext": "Leg Day → Quads"
+  },
+  "hip-adduction": {
+    "quickCue": "Sit tall → Squeeze legs together → Control out",
+    "breathing": "Exhale as you squeeze in, inhale as you return.",
+    "commonMistakes": [
+      "Letting the pads slam back open.",
+      "Using too much weight and shortening the range.",
+      "Leaning forward to squeeze the pads together."
+    ],
+    "safetyNotes": [
+      "Start with a range you can control - the stretched position strains the groin."
+    ],
+    "bestFor": "Inner-thigh (adductor) strength",
+    "whyUseIt": [
+      "Directly trains the adductors",
+      "Helps knee and hip stability",
+      "Pairs with the hip abduction machine"
+    ],
+    "programmingContext": "Leg Day → Adductors (accessory)"
+  },
+  "horizontal-leg-press": {
+    "quickCue": "Feet on platform → Bend knees → Press away",
+    "breathing": "Inhale as you bend, exhale as you press.",
+    "commonMistakes": [
+      "Locking the knees hard at the top.",
+      "Letting the lower back lift off the pad.",
+      "Moving through partial range."
+    ],
+    "safetyNotes": [
+      "Keep a soft bend in the knees at the top of each rep."
+    ],
+    "bestFor": "Beginner leg strength",
+    "whyUseIt": [
+      "Easy for beginners to learn",
+      "Puts very little load on the spine",
+      "Safe to push close to failure"
+    ],
+    "programmingContext": "Leg Day → Quads"
+  },
+  "jump-squat": {
+    "quickCue": "Squat down → Explode up → Land soft",
+    "breathing": "Inhale as you squat, exhale as you jump.",
+    "commonMistakes": [
+      "Landing with stiff legs.",
+      "Letting the knees cave in on landing.",
+      "Doing reps while tired."
+    ],
+    "safetyNotes": [
+      "Land softly and absorb through your hips and knees."
+    ],
+    "bestFor": "Explosive leg power",
+    "whyUseIt": [
+      "Builds explosive power in the legs",
+      "Needs no equipment - just floor space",
+      "Doubles as a conditioning exercise"
+    ],
+    "programmingContext": "Leg Day → Power"
+  },
+  "kettlebell-bulgarian-split-squat": {
+    "quickCue": "Rear foot on bench → Bell at chest or sides → Drop → Drive",
+    "breathing": "Inhale as you lower, exhale as you drive up.",
+    "commonMistakes": [
+      "Standing too close to the bench.",
+      "Letting the front knee cave in.",
+      "Pushing off the back foot."
+    ],
+    "safetyNotes": [
+      "Find a stable foot position before adding weight."
+    ],
+    "bestFor": "Single-leg quad and glute strength",
+    "whyUseIt": [
+      "Loads one leg heavily without a barbell",
+      "Gives a deep stretch through the hip and quad",
+      "Exposes and fixes left-right imbalances"
+    ],
+    "programmingContext": "Leg Day → Quads/Glutes"
+  },
+  "kettlebell-goblet-lunge": {
+    "quickCue": "Bell at chest → Step → Knee down → Push back",
+    "breathing": "Inhale as you lower, exhale as you push back.",
+    "commonMistakes": [
+      "Letting the bell pull you forward.",
+      "Taking too short a step.",
+      "Letting the knee cave in."
+    ],
+    "safetyNotes": [
+      "Keep the bell tight to your chest."
+    ],
+    "bestFor": "Beginner lunges",
+    "whyUseIt": [
+      "The front load keeps you upright",
+      "Easy for beginners to learn",
+      "The core works to hold the bell steady"
+    ],
+    "programmingContext": "Leg Day → Quads/Glutes"
+  },
+  "kettlebell-lunge-press": {
+    "quickCue": "Bell at shoulder → Lunge → Press overhead → Return",
+    "breathing": "Inhale as you lunge, exhale as you press.",
+    "commonMistakes": [
+      "Losing balance during the press.",
+      "Leaning to the side.",
+      "Taking too short a step."
+    ],
+    "safetyNotes": [
+      "Only press once you are stable in the lunge."
+    ],
+    "bestFor": "Full-body strength and conditioning",
+    "whyUseIt": [
+      "Trains the legs and shoulders together",
+      "Builds coordination between upper and lower body",
+      "An efficient full-body exercise"
+    ],
+    "programmingContext": "Leg Day → Full body"
+  },
+  "kettlebell-offset-reverse-lunge-and-press": {
+    "quickCue": "Bell on one side → Reverse lunge → Press → Stand",
+    "breathing": "Inhale as you lunge back, exhale as you press.",
+    "commonMistakes": [
+      "Leaning toward the side holding the bell.",
+      "Losing balance at the bottom of the lunge.",
+      "Rushing the press before you are stable."
+    ],
+    "safetyNotes": [
+      "Brace your core to resist the uneven load."
+    ],
+    "bestFor": "Full-body stability",
+    "whyUseIt": [
+      "The offset load challenges the core",
+      "Trains the legs and shoulders together",
+      "Builds coordination and balance"
+    ],
+    "programmingContext": "Leg Day → Full body"
+  },
+  "kettlebell-pistol-squat": {
+    "quickCue": "Bell at chest → One leg out → Squat → Stand",
+    "breathing": "Inhale as you lower, exhale as you stand.",
+    "commonMistakes": [
+      "Letting the working knee cave inward.",
+      "Lifting the heel off the floor.",
+      "Collapsing into the bottom position."
+    ],
+    "safetyNotes": [
+      "Master bodyweight pistol squats first."
+    ],
+    "bestFor": "Advanced single-leg strength",
+    "whyUseIt": [
+      "The bell acts as a counterweight for balance",
+      "Builds single-leg strength and mobility",
+      "A very demanding advanced progression"
+    ],
+    "programmingContext": "Leg Day → Quads (advanced)"
+  },
+  "kettlebell-reverse-lunge": {
+    "quickCue": "Bell in hand → Step back → Knee down → Drive up",
+    "breathing": "Inhale as you step back, exhale as you drive up.",
+    "commonMistakes": [
+      "Leaning toward the bell.",
+      "Stepping too short.",
+      "Letting the knee slam down."
+    ],
+    "safetyNotes": [
+      "Lower the back knee gently."
+    ],
+    "bestFor": "Knee-friendly single-leg work",
+    "whyUseIt": [
+      "Stepping back is easy on the knees",
+      "The core works to resist the offset load",
+      "Beginner-friendly single-leg exercise"
+    ],
+    "programmingContext": "Leg Day → Quads/Glutes"
+  },
+  "kettlebell-rotational-lunge": {
+    "quickCue": "Bell at chest → Side lunge → Rotate to knee → Push back",
+    "breathing": "Inhale as you lunge and rotate, exhale as you push back.",
+    "commonMistakes": [
+      "Rotating too fast to control the bell.",
+      "Rounding the back as you reach down.",
+      "Letting the lunging knee cave inward."
+    ],
+    "safetyNotes": [
+      "Use a light bell until the pattern feels smooth."
+    ],
+    "bestFor": "Legs and obliques",
+    "whyUseIt": [
+      "Trains side-to-side and rotational movement",
+      "Legs and core together",
+      "Athletic carryover"
+    ],
+    "programmingContext": "Leg Day → Full body"
+  },
+  "lunge": {
+    "quickCue": "Step forward → Back knee down → Push back",
+    "breathing": "Inhale as you lower, exhale as you push back.",
+    "commonMistakes": [
+      "Taking too short a step.",
+      "Letting the front knee cave inward.",
+      "Leaning the torso forward over the front leg."
+    ],
+    "safetyNotes": [
+      "Keep your front knee tracking over your toes."
+    ],
+    "bestFor": "Beginner single-leg strength",
+    "whyUseIt": [
+      "Needs no equipment - just floor space",
+      "Builds balance and coordination",
+      "A good warm-up before loaded leg work"
+    ],
+    "programmingContext": "Leg Day → Quads/Glutes"
+  },
+  "one-arm-kettlebell-front-squat": {
+    "quickCue": "Bell racked → Brace → Squat → Stand",
+    "breathing": "Brace before descending, exhale as you stand.",
+    "commonMistakes": [
+      "Leaning toward the side holding the bell.",
+      "Letting the racked elbow drop.",
+      "Letting the heels lift off the floor."
+    ],
+    "safetyNotes": [
+      "Brace hard to keep your torso square against the offset load."
+    ],
+    "bestFor": "Squat and core stability",
+    "whyUseIt": [
+      "The offset load trains the obliques",
+      "The front rack keeps the torso upright",
+      "Needs only a single kettlebell"
+    ],
+    "programmingContext": "Leg Day → Quads"
+  },
+  "overhead-squat": {
+    "quickCue": "Bar locked overhead → Squat deep → Stand",
+    "breathing": "Brace before descending, exhale as you stand.",
+    "commonMistakes": [
+      "Letting the bar drift forward of the midfoot.",
+      "Bending the arms under the bar.",
+      "Leaning the torso forward."
+    ],
+    "safetyNotes": [
+      "Start with a PVC pipe or empty bar.",
+      "Learn to dump the bar behind you safely."
+    ],
+    "bestFor": "Mobility, stability, and snatch technique",
+    "whyUseIt": [
+      "Demands full-body mobility",
+      "Builds overhead stability",
+      "Carries over to the snatch"
+    ],
+    "programmingContext": "Leg Day → Quads (Olympic accessory)"
+  },
+  "pause-squat": {
+    "quickCue": "Squat → Pause 2s at bottom → Drive up",
+    "breathing": "Brace before descending, hold through the pause, exhale as you drive up.",
+    "commonMistakes": [
+      "Relaxing into the bottom of the squat.",
+      "Losing upper back and core tightness in the pause.",
+      "Cutting the pause short."
+    ],
+    "safetyNotes": [
+      "Use safety pins set just below your pause depth."
+    ],
+    "bestFor": "Strength out of the hole",
+    "whyUseIt": [
+      "Removes the bounce out of the bottom",
+      "Builds strength in the deepest position",
+      "Improves control and positioning"
+    ],
+    "programmingContext": "Leg Day → Quads (squat variation)",
+    "setupStepCount": 2
+  },
+  "reverse-lunge": {
+    "quickCue": "Dumbbells at sides → Step back → Knee down → Drive",
+    "breathing": "Inhale as you step back, exhale as you drive up.",
+    "commonMistakes": [
+      "Taking too short a step back.",
+      "Leaning the torso forward.",
+      "Pushing off the back foot instead of the front."
+    ],
+    "safetyNotes": [
+      "Lower the back knee gently."
+    ],
+    "bestFor": "Knee-friendly single-leg strength",
+    "whyUseIt": [
+      "Stepping back is easy on the knees",
+      "More stable than a forward lunge",
+      "Easy to load with heavier dumbbells"
+    ],
+    "programmingContext": "Leg Day → Quads/Glutes"
+  },
+  "side-lunge": {
+    "quickCue": "Wide step → Sit into one hip → Push back",
+    "breathing": "Inhale as you lunge, exhale as you push back.",
+    "commonMistakes": [
+      "Letting the bent knee cave inward.",
+      "Rounding the back as you sit into the hip.",
+      "Lifting the heel of the bent leg."
+    ],
+    "safetyNotes": [
+      "Only go as deep as your adductors allow."
+    ],
+    "bestFor": "Lateral leg strength and mobility",
+    "whyUseIt": [
+      "Trains side-to-side movement",
+      "Stretches the adductors",
+      "Athletic carryover"
+    ],
+    "programmingContext": "Leg Day → Quads/Glutes"
+  },
+  "side-lying-hip-adduction": {
+    "quickCue": "Lie on side → Lift bottom leg → Lower slowly",
+    "breathing": "Exhale as you lift, inhale as you lower.",
+    "commonMistakes": [
+      "Rolling the hips backward.",
+      "Swinging the leg up with momentum.",
+      "Moving through only a tiny range."
+    ],
+    "safetyNotes": [
+      "Keep the movement slow and controlled."
+    ],
+    "bestFor": "Inner-thigh (adductor) activation",
+    "whyUseIt": [
+      "Needs no equipment - just floor space",
+      "Targets the often-neglected adductors",
+      "A good rehab and warm-up exercise"
+    ],
+    "programmingContext": "Leg Day → Adductors (accessory)"
+  },
+  "smith-machine-bulgarian-split": {
+    "quickCue": "Rear foot on bench → Drop back knee → Drive",
+    "breathing": "Inhale as you lower, exhale as you drive up.",
+    "commonMistakes": [
+      "Setting the front foot too close to the bench.",
+      "Letting the front knee cave inward.",
+      "Pushing off the back foot instead of the front."
+    ],
+    "safetyNotes": [
+      "Set the Smith machine safety stops just below your lowest position."
+    ],
+    "bestFor": "Stable single-leg strength",
+    "whyUseIt": [
+      "The fixed bar path helps with balance",
+      "Allows heavy single-leg loading",
+      "Exposes and fixes left-right imbalances"
+    ],
+    "programmingContext": "Leg Day → Quads/Glutes"
+  },
+  "split-squat": {
+    "quickCue": "Staggered stance → Drop back knee → Drive up",
+    "breathing": "Inhale as you lower, exhale as you drive up.",
+    "commonMistakes": [
+      "Using a narrow stance that hurts balance.",
+      "Letting the front knee cave inward.",
+      "Leaning the torso forward."
+    ],
+    "safetyNotes": [
+      "Use hip-width stance for balance."
+    ],
+    "bestFor": "Beginner single-leg strength",
+    "whyUseIt": [
+      "A stable way to train one leg at a time",
+      "Needs no equipment - just floor space",
+      "Easy to progress by adding dumbbells"
+    ],
+    "programmingContext": "Leg Day → Quads/Glutes"
+  },
+  "sumo-squat": {
+    "quickCue": "Wide stance, toes out → Squat → Stand",
+    "breathing": "Brace before descending, exhale as you stand.",
+    "commonMistakes": [
+      "Letting the knees cave inward.",
+      "Leaning the torso forward.",
+      "Taking a stance wider than your hips allow."
+    ],
+    "safetyNotes": [
+      "Keep your knees tracking over your toes."
+    ],
+    "bestFor": "Inner thighs and glutes",
+    "whyUseIt": [
+      "The wide stance works the adductors",
+      "Keeps the torso more upright",
+      "Adds variety to squat training"
+    ],
+    "programmingContext": "Leg Day → Quads/Glutes"
+  },
+  "thruster": {
+    "quickCue": "Front squat → Drive up → Press overhead in one motion",
+    "breathing": "Inhale at the top, exhale as you drive out of the squat into the press.",
+    "commonMistakes": [
+      "Pausing between the squat and the press.",
+      "Letting the elbows drop in the squat.",
+      "Pressing the bar forward instead of straight up."
+    ],
+    "safetyNotes": [
+      "Use a manageable weight - thrusters get very tiring very quickly."
+    ],
+    "bestFor": "Full-body conditioning",
+    "whyUseIt": [
+      "Trains the legs and shoulders in one movement",
+      "Gives a brutal conditioning effect",
+      "An efficient full-body exercise"
+    ],
+    "programmingContext": "Leg Day → Full body (conditioning)"
+  },
+  "trx-lunge": {
+    "quickCue": "Hold straps → Step back → Lower → Stand",
+    "breathing": "Inhale as you lower, exhale as you stand.",
+    "commonMistakes": [
+      "Pulling yourself up with the arms.",
+      "Letting the front knee cave inward.",
+      "Taking too short a step."
+    ],
+    "safetyNotes": [
+      "Use the straps for balance, not to pull yourself up."
+    ],
+    "bestFor": "Assisted lunges",
+    "whyUseIt": [
+      "The straps help you balance",
+      "Beginner-friendly way to learn lunges",
+      "Portable - works anywhere you can anchor straps"
+    ],
+    "programmingContext": "Leg Day → Quads/Glutes"
+  },
+  "trx-pistol-squat": {
+    "quickCue": "Hold straps → One leg out → Squat down → Stand",
+    "breathing": "Inhale as you lower, exhale as you stand.",
+    "commonMistakes": [
+      "Pulling too hard with the arms.",
+      "Letting the working knee cave inward.",
+      "Lifting the heel off the floor."
+    ],
+    "safetyNotes": [
+      "Use the straps as little as you need."
+    ],
+    "bestFor": "Pistol squat progression",
+    "whyUseIt": [
+      "Lets you practice the single-leg squat with support",
+      "Builds toward unassisted pistol squats",
+      "Improves hip and ankle mobility"
+    ],
+    "programmingContext": "Leg Day → Quads"
+  },
+  "trx-squat": {
+    "quickCue": "Hold straps → Sit back → Stand",
+    "breathing": "Inhale as you squat, exhale as you stand.",
+    "commonMistakes": [
+      "Pulling yourself up with the arms.",
+      "Letting the heels lift off the floor.",
+      "Squatting only partway down."
+    ],
+    "safetyNotes": [
+      "Keep light tension on the straps."
+    ],
+    "bestFor": "Assisted squat",
+    "whyUseIt": [
+      "Helps beginners reach full depth",
+      "The straps give balance support",
+      "Portable - works anywhere you can anchor straps"
+    ],
+    "programmingContext": "Leg Day → Quads (beginner)"
+  },
+  "wall-sit": {
+    "quickCue": "Back on wall → Thighs parallel → Hold",
+    "breathing": "Breathe steadily while holding.",
+    "commonMistakes": [
+      "Sliding only partway down the wall.",
+      "Letting the knees drift past the toes.",
+      "Holding the breath during the hold."
+    ],
+    "safetyNotes": [
+      "Keep your knees over your ankles."
+    ],
+    "bestFor": "Quad endurance",
+    "whyUseIt": [
+      "Needs no equipment - just a wall",
+      "Builds isometric quad strength",
+      "Easy on the knees and hips"
+    ],
+    "programmingContext": "Leg Day → Quads (finisher)",
+    "setupStepCount": 1
+  }
+}

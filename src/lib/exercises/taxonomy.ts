@@ -40,6 +40,10 @@ export const EQUIPMENT_LABELS: Record<Equipment, string> = {
   BODYWEIGHT: "Bodyweight",
   RESISTANCE_BAND: "Resistance Band",
   BENCH: "Bench",
+  KETTLEBELL: "Kettlebell",
+  EZ_BAR: "EZ Bar",
+  TRAP_BAR: "Trap Bar",
+  SUSPENSION_TRAINER: "Suspension Trainer",
   OTHER: "Other",
 };
 
@@ -59,6 +63,13 @@ export const DIFFICULTY_LABELS: Record<Difficulty, string> = {
   BEGINNER: "Beginner",
   INTERMEDIATE: "Intermediate",
   ADVANCED: "Advanced",
+};
+
+/** Traffic-light-style badge coloring for difficulty, e.g. on the exercise detail page. */
+export const DIFFICULTY_BADGE_VARIANT: Record<Difficulty, "success" | "warning" | "destructive"> = {
+  BEGINNER: "success",
+  INTERMEDIATE: "warning",
+  ADVANCED: "destructive",
 };
 
 /** Which muscle groups fall under each PPL category, for the "Quick Exercise" home shortcuts. */

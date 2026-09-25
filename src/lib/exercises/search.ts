@@ -84,6 +84,9 @@ function tokenToCondition(token: string): Prisma.ExerciseWhereInput {
   return { OR: [...textMatch, ...facetMatches] };
 }
 
+export const SORT_OPTIONS = ["name-asc", "name-desc", "difficulty-asc", "difficulty-desc"] as const;
+export type ExerciseSort = (typeof SORT_OPTIONS)[number];
+
 export interface ExerciseFilters {
   q: string;
   muscle: MuscleGroup[];
@@ -92,8 +95,41 @@ export interface ExerciseFilters {
   pattern: MovementPattern[];
   difficulty: Difficulty[];
   equipmentOwnedOnly: boolean;
+  sort: ExerciseSort;
+  /**
+   * Rank a text search by how well the name matches instead of alphabetically - set when the
+   * user searched without explicitly choosing a sort, so "Kettlebell Swing" beats
+   * "Double Kettlebell Swing Snatch".
+   */
+  relevance?: boolean;
   page: number;
   pageSize: number;
+}
+
+function normalizeForMatch(value: string): string {
+  return value.toLowerCase().replace(/[^a-z0-9]+/g, " ").trim();
+}
+
+/**
+ * Orders search hits by name relevance: exact name, then names starting with the query, then
+ * names containing it at a word boundary, then names containing every query word, then hits that
+ * only matched on description/muscle/equipment. Ties go to the shorter (more specific) name.
+ */
+export function rankByRelevance<T extends { name: string }>(items: readonly T[], query: string): T[] {
+  const q = normalizeForMatch(query);
+  const words = q.split(" ").filter(Boolean);
+  const tier = (name: string) => {
+    const n = normalizeForMatch(name);
+    if (n === q) return 0;
+    if (n.startsWith(q)) return 1;
+    if (` ${n}`.includes(` ${q}`)) return 2;
+    if (words.every((word) => n.includes(word))) return 3;
+    return 4;
+  };
+  return items
+    .map((item) => ({ item, tier: tier(item.name) }))
+    .sort((a, b) => a.tier - b.tier || a.item.name.length - b.item.name.length || a.item.name.localeCompare(b.item.name))
+    .map(({ item }) => item);
 }
 
 const MULTI_ENUM_PARAM = (sp: URLSearchParams, key: string) => sp.getAll(key).filter(Boolean);
@@ -101,15 +137,23 @@ const MULTI_ENUM_PARAM = (sp: URLSearchParams, key: string) => sp.getAll(key).fi
 export function parseExerciseFilters(sp: URLSearchParams): ExerciseFilters {
   const page = Math.max(1, Number(sp.get("page") ?? "1") || 1);
   const pageSize = Math.min(60, Math.max(1, Number(sp.get("pageSize") ?? "24") || 24));
+  const rawSort = sp.get("sort");
+  const sort = (SORT_OPTIONS as readonly string[]).includes(rawSort ?? "")
+    ? (rawSort as ExerciseSort)
+    : "name-asc";
+
+  const q = sp.get("q")?.trim() ?? "";
 
   return {
-    q: sp.get("q")?.trim() ?? "",
+    q,
+    relevance: q.length > 0 && !rawSort,
     muscle: MULTI_ENUM_PARAM(sp, "muscle") as MuscleGroup[],
     equipment: MULTI_ENUM_PARAM(sp, "equipment") as Equipment[],
     split: (sp.get("split") as SplitCategory | null) ?? undefined,
     pattern: MULTI_ENUM_PARAM(sp, "pattern") as MovementPattern[],
     difficulty: MULTI_ENUM_PARAM(sp, "difficulty") as Difficulty[],
     equipmentOwnedOnly: sp.get("owned") === "1",
+    sort,
     page,
     pageSize,
   };

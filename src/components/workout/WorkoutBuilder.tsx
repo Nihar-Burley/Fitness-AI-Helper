@@ -12,11 +12,12 @@ import {
   type DragEndEvent,
 } from "@dnd-kit/core";
 import { SortableContext, verticalListSortingStrategy, arrayMove, sortableKeyboardCoordinates } from "@dnd-kit/sortable";
-import { Plus, Play, Loader2, Dumbbell } from "lucide-react";
+import { Plus, Play, Loader2, Dumbbell, Check } from "lucide-react";
 import { toast } from "sonner";
 
 import { Button } from "@/components/ui/button";
 import { EmptyState } from "@/components/ui/empty-state";
+import { Magnetic } from "@/components/ui/magnetic";
 import {
   AlertDialog,
   AlertDialogAction,
@@ -30,15 +31,23 @@ import {
 import { WorkoutExerciseRow, type WorkoutExerciseRowData } from "./WorkoutExerciseRow";
 import { EditPrescriptionSheet, type Prescription } from "./EditPrescriptionSheet";
 import { ExercisePickerDialog } from "./ExercisePickerDialog";
+import { ScheduleWeekdaysPicker } from "./ScheduleWeekdaysPicker";
 
 interface WorkoutBuilderProps {
   workoutId: string;
   initialName: string;
   initialDescription: string | null;
   initialExercises: WorkoutExerciseRowData[];
+  initialScheduledWeekdays: number[];
 }
 
-export function WorkoutBuilder({ workoutId, initialName, initialDescription, initialExercises }: WorkoutBuilderProps) {
+export function WorkoutBuilder({
+  workoutId,
+  initialName,
+  initialDescription,
+  initialExercises,
+  initialScheduledWeekdays,
+}: WorkoutBuilderProps) {
   const router = useRouter();
   const [name, setName] = useState(initialName);
   const [description, setDescription] = useState(initialDescription ?? "");
@@ -200,7 +209,23 @@ export function WorkoutBuilder({ workoutId, initialName, initialDescription, ini
           aria-label="Workout description"
           className="rounded-lg border border-transparent bg-transparent px-1 text-sm text-muted-foreground transition-colors hover:border-border focus:border-primary focus:bg-card focus:outline-none"
         />
-        <p className="px-1 text-xs text-muted-foreground/70">{saved ? "All changes saved" : "Saving..."}</p>
+        <p className="flex items-center gap-1 px-1 text-xs font-medium text-muted-foreground">
+          {saved ? (
+            <>
+              <Check className="size-3.5 text-success" aria-hidden />
+              All changes saved
+            </>
+          ) : (
+            <>
+              <Loader2 className="size-3.5 animate-spin" aria-hidden />
+              Saving...
+            </>
+          )}
+        </p>
+      </div>
+
+      <div className="mb-5">
+        <ScheduleWeekdaysPicker workoutId={workoutId} initialWeekdays={initialScheduledWeekdays} />
       </div>
 
       {exercises.length === 0 ? (
@@ -248,10 +273,12 @@ export function WorkoutBuilder({ workoutId, initialName, initialDescription, ini
 
       {exercises.length > 0 && (
         <div className="fixed inset-x-0 bottom-16 z-30 border-t border-border bg-background/95 p-3 backdrop-blur-lg md:static md:mt-6 md:border-0 md:bg-transparent md:p-0 md:backdrop-blur-none">
-          <Button size="lg" className="mx-auto flex w-full max-w-2xl" onClick={handleStart} disabled={starting}>
-            {starting ? <Loader2 className="animate-spin" /> : <Play />}
-            {starting ? "Starting..." : "Start Workout"}
-          </Button>
+          <Magnetic className="mx-auto w-full max-w-2xl">
+            <Button size="lg" className="w-full" onClick={handleStart} disabled={starting}>
+              {starting ? <Loader2 className="animate-spin" /> : <Play />}
+              {starting ? "Starting..." : "Start Workout"}
+            </Button>
+          </Magnetic>
         </div>
       )}
 
