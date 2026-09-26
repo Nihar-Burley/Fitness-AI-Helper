@@ -17,14 +17,17 @@ import {
   ALL_MOVEMENT_PATTERNS,
   ALL_DIFFICULTIES,
   ALL_SPLITS,
+  ALL_CATEGORIES,
+  CATEGORY_LABELS,
   MUSCLE_LABELS,
   EQUIPMENT_LABELS,
   MOVEMENT_PATTERN_LABELS,
   DIFFICULTY_LABELS,
   SPLIT_LABELS,
 } from "@/lib/exercises/taxonomy";
+import { ALL_TRACKING_TYPES, TRACKING_TYPE_DESCRIPTIONS, TRACKING_TYPE_LABELS } from "@/lib/exercises/trackingType";
 import type {
-  Difficulty, Equipment, ExerciseStatus, MovementPattern, MuscleGroup, SplitCategory,
+  Difficulty, Equipment, ExerciseCategory, ExerciseStatus, MovementPattern, MuscleGroup, SplitCategory, TrackingType,
 } from "@prisma/client";
 
 export interface ExerciseFormValue {
@@ -33,8 +36,10 @@ export interface ExerciseFormValue {
   primaryMuscle: MuscleGroup;
   secondaryMuscles: MuscleGroup[];
   splitCategory: SplitCategory;
+  category: ExerciseCategory;
   movementPattern: MovementPattern;
   equipment: Equipment[];
+  trackingType: TrackingType;
   difficulty: Difficulty;
   quickCue: string;
   setupSteps: string[];
@@ -55,8 +60,10 @@ export const BLANK_EXERCISE: ExerciseFormValue = {
   primaryMuscle: "CHEST",
   secondaryMuscles: [],
   splitCategory: "PUSH",
+  category: "STRENGTH",
   movementPattern: "HORIZONTAL_PUSH",
   equipment: [],
+  trackingType: "WEIGHT_REPS",
   difficulty: "BEGINNER",
   quickCue: "",
   setupSteps: [],
@@ -233,6 +240,28 @@ export function ExerciseForm({
           labels={DIFFICULTY_LABELS}
           onChange={(v) => set("difficulty", v)}
         />
+      </div>
+
+      <SelectField
+        label="Section"
+        value={value.category}
+        options={ALL_CATEGORIES}
+        labels={CATEGORY_LABELS}
+        onChange={(v) => set("category", v)}
+      />
+
+      <div className="grid gap-1.5">
+        <SelectField
+          label="Tracked by"
+          value={value.trackingType}
+          options={ALL_TRACKING_TYPES}
+          labels={TRACKING_TYPE_LABELS}
+          onChange={(v) => set("trackingType", v)}
+        />
+        <p className="text-xs text-muted-foreground">
+          {TRACKING_TYPE_DESCRIPTIONS[value.trackingType]} Changing this doesn&apos;t convert sets people have
+          already logged.
+        </p>
       </div>
 
       <MultiSelect

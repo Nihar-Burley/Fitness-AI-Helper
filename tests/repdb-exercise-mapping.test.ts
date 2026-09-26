@@ -14,6 +14,7 @@ import {
   mapStructure,
   splitInstructions,
   trimSecondaries,
+  deriveCategory,
   type RepdbFullRecord,
 } from "../scripts/repdb-exercise-mapping";
 
@@ -106,12 +107,10 @@ describe("importDecision", () => {
     expect(importDecision(record({ id: "pec-deck" }), mapped)).toMatchObject({ kind: "skip" });
   });
 
-  it("skips stretching and cardio but keeps the loaded kettlebell carry", () => {
-    expect(importDecision(record({ category: "stretching" }), mapped).kind).toBe("skip");
-    expect(importDecision(record({ variation_group: "cardio" }), mapped).kind).toBe("skip");
-    expect(importDecision(record({ id: "kettlebell-farmers-walk", category: "strongman", variation_group: "cardio" }), mapped).kind).toBe(
-      "import"
-    );
+  it("imports stretching and cardio, and still skips the neck rehab drills", () => {
+    expect(importDecision(record({ category: "stretching" }), mapped).kind).toBe("import");
+    expect(importDecision(record({ category: "cardio" }), mapped).kind).toBe("import");
+    expect(importDecision(record({ id: "chin-tuck-hold" }), mapped).kind).toBe("skip");
   });
 
   it("imports ordinary strength records", () => {
@@ -128,7 +127,9 @@ describe("mapStructure / mapRecord", () => {
       splitCategory: "PULL",
       movementPattern: "HORIZONTAL_PULL",
       equipment: ["DUMBBELL"],
+      trackingType: "WEIGHT_REPS",
       difficulty: "INTERMEDIATE",
+      category: "STRENGTH",
     });
   });
 
@@ -148,6 +149,42 @@ describe("mapStructure / mapRecord", () => {
     expect(mapped.setupSteps).toHaveLength(2);
     expect(mapped.breathing).toBe(coaching.breathing);
     expect(mapped.whyUseIt).toEqual(coaching.whyUseIt);
+  });
+});
+
+describe("deriveCategory / mapStructure for mobility and cardio", () => {
+  it("files stretches under Mobility, held for time, outside Push/Pull/Legs", () => {
+    const stretch = record({
+      id: "banded-chest-stretch",
+      name_en: "Banded Chest Stretch",
+      category: "stretching",
+      variation_group: undefined,
+      primary_muscles: ["pectoralis_major"],
+      secondary_muscles: ["anterior_deltoid"],
+      equipment: "resistance_band",
+    });
+    expect(deriveCategory(stretch)).toBe("MOBILITY");
+    expect(mapStructure(stretch)).toMatchObject({
+      category: "MOBILITY",
+      movementPattern: "MOBILITY",
+      splitCategory: "OTHER",
+      trackingType: "DURATION",
+      primaryMuscle: "CHEST",
+    });
+  });
+
+  it("files RepDB cardio - and the air bike it groups there - under Cardio", () => {
+    expect(deriveCategory(record({ category: "cardio" }))).toBe("CARDIO");
+    const airBike = record({ id: "air-bike", name_en: "Air Bike", category: "strength", variation_group: "cardio", equipment: "air_bike" });
+    expect(mapStructure(airBike)).toMatchObject({ category: "CARDIO", movementPattern: "CARDIO", trackingType: "TIME_DISTANCE" });
+  });
+
+  it("keeps the kettlebell farmer's walk a strength carry despite RepDB's cardio group", () => {
+    expect(deriveCategory(record({ id: "kettlebell-farmers-walk", category: "strongman", variation_group: "cardio" }))).toBe("STRENGTH");
+  });
+
+  it("honors the Thoracic Bridge move to Mobility, so a re-import can't undo it", () => {
+    expect(deriveCategory(record({ id: "thoracic-bridge" }))).toBe("MOBILITY");
   });
 });
 

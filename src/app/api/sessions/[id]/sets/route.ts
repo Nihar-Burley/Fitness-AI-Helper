@@ -5,6 +5,7 @@ import { getOwnedSessionOrThrow, getOwnedSessionExerciseOrThrow } from "@/lib/wo
 import { logSetSchema } from "@/lib/validation/sessions";
 import { checkPersonalRecord } from "@/lib/progress/calculations";
 import { getAllTimeBestSet } from "@/lib/progress/bestPerformance";
+import { validateSetForType } from "@/lib/exercises/trackingType";
 
 export async function POST(request: Request, { params }: { params: Promise<{ id: string }> }) {
   try {
@@ -32,16 +33,27 @@ export async function POST(request: Request, { params }: { params: Promise<{ id:
     }
 
     const sessionExercise = await getOwnedSessionExerciseOrThrow(userId, id, sessionExerciseId);
+    const { trackingType } = sessionExercise.exercise;
 
-    const previousBest = await getAllTimeBestSet(userId, sessionExercise.exerciseId);
-    const prCheck = checkPersonalRecord({ weight: data.weight, reps: data.reps }, previousBest);
+    const measurement = {
+      weight: data.weight,
+      reps: data.reps,
+      durationSeconds: data.durationSeconds ?? null,
+      distanceMeters: data.distanceMeters ?? null,
+    };
+    const invalid = validateSetForType(measurement, trackingType);
+    if (invalid) {
+      return NextResponse.json({ error: invalid }, { status: 400 });
+    }
+
+    const previousBest = await getAllTimeBestSet(userId, sessionExercise.exerciseId, trackingType);
+    const prCheck = checkPersonalRecord(measurement, previousBest, trackingType);
 
     const set = await prisma.setLog.create({
       data: {
         sessionExerciseId,
         setNumber: data.setNumber,
-        weight: data.weight,
-        reps: data.reps,
+        ...measurement,
         rpe: data.rpe ?? undefined,
         notes: data.notes ?? undefined,
         completedAt: data.completedAt ? new Date(data.completedAt) : new Date(),
@@ -58,6 +70,8 @@ export async function POST(request: Request, { params }: { params: Promise<{ id:
           setLogId: set.id,
           weight: set.weight,
           reps: set.reps,
+          durationSeconds: set.durationSeconds,
+          distanceMeters: set.distanceMeters,
           estimated1RM: prCheck.estimated1RM,
           achievedAt: set.completedAt,
         },

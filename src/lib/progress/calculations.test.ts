@@ -65,3 +65,31 @@ describe("checkPersonalRecord", () => {
     expect(result.isNewPr).toBe(false);
   });
 });
+
+describe("checkPersonalRecord by tracking type", () => {
+  it("gives bodyweight exercises PRs on reps (previously impossible at 0 kg)", () => {
+    expect(checkPersonalRecord({ weight: 0, reps: 12 }, { weight: 0, reps: 10 }, "BODYWEIGHT_REPS").isNewPr).toBe(true);
+    expect(checkPersonalRecord({ weight: 0, reps: 10 }, { weight: 0, reps: 10 }, "BODYWEIGHT_REPS").isNewPr).toBe(false);
+    expect(checkPersonalRecord({ weight: 0, reps: 8 }, null, "BODYWEIGHT_REPS").isNewPr).toBe(true);
+  });
+
+  it("gives holds PRs on time", () => {
+    const prev = { weight: 0, reps: 0, durationSeconds: 60 };
+    expect(checkPersonalRecord({ weight: 0, reps: 0, durationSeconds: 75 }, prev, "DURATION").isNewPr).toBe(true);
+    expect(checkPersonalRecord({ weight: 0, reps: 0, durationSeconds: 50 }, prev, "DURATION").isNewPr).toBe(false);
+  });
+
+  it("rewards less assistance, never more", () => {
+    const prev = { weight: 30, reps: 8 };
+    expect(checkPersonalRecord({ weight: 20, reps: 8 }, prev, "ASSISTED_BODYWEIGHT").isNewPr).toBe(true);
+    expect(checkPersonalRecord({ weight: 40, reps: 8 }, prev, "ASSISTED_BODYWEIGHT").isNewPr).toBe(false);
+  });
+
+  it("reports no estimated 1RM for non weight-and-reps types", () => {
+    expect(checkPersonalRecord({ weight: 10, reps: 8 }, null, "BODYWEIGHT_REPS").estimated1RM).toBe(0);
+  });
+
+  it("never records an empty set", () => {
+    expect(checkPersonalRecord({ weight: 0, reps: 0, durationSeconds: 0 }, null, "DURATION").isNewPr).toBe(false);
+  });
+});

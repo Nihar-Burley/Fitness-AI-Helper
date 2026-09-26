@@ -65,7 +65,8 @@ This applies everything in `prisma/migrations/` and generates the Prisma client.
 npm run db:seed
 ```
 
-This populates the 144 hand-authored exercises. To grow the catalog to ~400 exercises with
+This populates the 153 hand-authored exercises. To grow the catalog to 435 exercises (strength,
+mobility & stretching, and cardio) with
 demonstration images, also run:
 
 ```bash

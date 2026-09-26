@@ -37,6 +37,8 @@ import {
   MOVEMENT_PATTERN_LABELS,
   SPLIT_LABELS,
 } from "@/lib/exercises/taxonomy";
+import { TRACKING_TYPE_LABELS } from "@/lib/exercises/trackingType";
+import { CATEGORY_LABELS } from "@/lib/exercises/taxonomy";
 import { cn } from "@/lib/utils";
 
 // Same display face as the exercise cards, so the catalog and this page read as one product.
@@ -160,10 +162,14 @@ export default async function ExerciseDetailPage({
   const defaultTab = wantsAlternativesTab && hasAlternatives ? "alternatives" : "overview";
 
   const quickStats: { label: string; value: string }[] = [
-    { label: "Category", value: SPLIT_LABELS[exercise.splitCategory] },
+    {
+      label: "Category",
+      value: exercise.category === "STRENGTH" ? SPLIT_LABELS[exercise.splitCategory] : CATEGORY_LABELS[exercise.category],
+    },
     { label: "Equipment", value: exercise.equipment.map((e) => EQUIPMENT_LABELS[e]).join(", ") },
     { label: "Difficulty", value: DIFFICULTY_LABELS[exercise.difficulty] },
     { label: "Movement", value: MOVEMENT_PATTERN_LABELS[exercise.movementPattern] },
+    { label: "Tracked by", value: TRACKING_TYPE_LABELS[exercise.trackingType] },
     { label: "Primary muscle", value: MUSCLE_LABELS[exercise.primaryMuscle] },
     ...(exercise.secondaryMuscles.length > 0
       ? [{ label: "Secondary muscles", value: exercise.secondaryMuscles.map((m) => MUSCLE_LABELS[m]).join(", ") }]

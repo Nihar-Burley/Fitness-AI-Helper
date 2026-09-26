@@ -65,6 +65,27 @@ describe("buildExerciseWhere", () => {
   });
 });
 
+describe("categories", () => {
+  it("reads the category param and ignores unknown values", () => {
+    expect(parseExerciseFilters(new URLSearchParams("category=MOBILITY")).category).toBe("MOBILITY");
+    expect(parseExerciseFilters(new URLSearchParams("category=NOPE")).category).toBeUndefined();
+  });
+
+  it("filters by category", () => {
+    const where = buildExerciseWhere(parseExerciseFilters(new URLSearchParams("category=CARDIO")));
+    expect(JSON.stringify(where)).toContain('"category":"CARDIO"');
+  });
+
+  it("maps search words like 'stretch' and 'cardio' to their section", () => {
+    expect(JSON.stringify(buildExerciseWhere(parseExerciseFilters(new URLSearchParams("q=stretch"))))).toContain(
+      '"category":"MOBILITY"'
+    );
+    expect(JSON.stringify(buildExerciseWhere(parseExerciseFilters(new URLSearchParams("q=cardio"))))).toContain(
+      '"category":"CARDIO"'
+    );
+  });
+});
+
 describe("relevance ranking", () => {
   it("is on for a text search without an explicit sort, off otherwise", () => {
     expect(parseExerciseFilters(new URLSearchParams("q=swing")).relevance).toBe(true);

@@ -195,6 +195,46 @@ const PATTERN_TEMPLATES: Record<MovementPattern, PatternTemplate> = {
     ],
     safetyNotes: ["Stop if you feel lower-back strain rather than abdominal fatigue."],
   },
+  MOBILITY: {
+    setupSteps: (eq) => [
+      eq === "Bodyweight"
+        ? "Get into the starting position on a mat or open floor."
+        : `Set up with the ${eq.toLowerCase()} so it supports the stretch.`,
+      "Start in a relaxed, upright position with your spine neutral.",
+    ],
+    executionSteps: () => [
+      "Ease slowly into the stretch until you feel mild tension, not pain.",
+      "Hold the position and let the muscle relax a little further with each breath.",
+      "Come out of the stretch slowly and switch sides if it is one-sided.",
+    ],
+    breathing: "Breathe slowly and deeply through the hold - relax further on each exhale.",
+    commonMistakes: [
+      "Bouncing in and out of the stretch instead of holding it.",
+      "Forcing the range until it hurts.",
+      "Holding the breath during the stretch.",
+    ],
+    safetyNotes: ["Stretch to mild tension only - sharp or pinching pain means ease off."],
+  },
+  CARDIO: {
+    setupSteps: (eq) => [
+      eq === "Machine"
+        ? "Adjust the machine to your height and start at an easy setting."
+        : "Clear enough space to move freely and start at an easy pace.",
+      "Warm up for a few minutes before building the intensity.",
+    ],
+    executionSteps: () => [
+      "Build to your working pace and hold it steadily.",
+      "Keep your posture tall and your breathing rhythmic.",
+      "Ease the pace down for the last few minutes to cool down.",
+    ],
+    breathing: "Breathe rhythmically - at a moderate pace you should still be able to speak in short sentences.",
+    commonMistakes: [
+      "Starting too fast and fading halfway through.",
+      "Hunching over or leaning on the handles.",
+      "Skipping the warm-up and cool-down.",
+    ],
+    safetyNotes: ["Stop and rest if you feel dizzy, faint, or have chest pain."],
+  },
 };
 
 export function generateInstructions(

@@ -7,8 +7,9 @@ import {
   EQUIPMENT_LABELS,
   DIFFICULTY_LABELS,
   SPLIT_LABELS,
+  CATEGORY_SHORT_LABELS,
 } from "@/lib/exercises/taxonomy";
-import type { Difficulty, Equipment, MuscleGroup, SplitCategory } from "@prisma/client";
+import type { Difficulty, Equipment, ExerciseCategory, MuscleGroup, SplitCategory } from "@prisma/client";
 import { cn } from "@/lib/utils";
 
 // Self-hosted via next/font (no runtime request, no layout shift). Called once at module
@@ -23,6 +24,8 @@ export interface ExerciseCardData {
   equipment: Equipment[];
   difficulty: Difficulty;
   splitCategory: SplitCategory;
+  /** Catalog section; Strength when omitted. */
+  category?: ExerciseCategory;
   quickCue: string;
   media?: { url: string }[];
 }
@@ -40,27 +43,39 @@ const DIFFICULTY_DOT_CLASS: Record<Difficulty, string> = {
   ADVANCED: "bg-destructive",
 };
 
-/** Colored dot + small-caps label, using the --chart-N split accent. Used in list view, where
- * there's no room for the filled badge the grid card uses over its thumbnail. */
-function CategoryTag({ split }: { split: SplitCategory }) {
-  const accent = SPLIT_CHART_VAR[split];
+/** Strength exercises are labelled by their Push/Pull/Legs split; mobility and cardio by their
+ * section, since their split is always "Other" and says nothing useful. */
+function sectionTag(exercise: Pick<ExerciseCardData, "splitCategory" | "category">): { label: string; accent: string } {
+  if (exercise.category && exercise.category !== "STRENGTH") {
+    return {
+      label: CATEGORY_SHORT_LABELS[exercise.category],
+      accent: exercise.category === "MOBILITY" ? "var(--chart-4)" : "var(--chart-5)",
+    };
+  }
+  return { label: SPLIT_LABELS[exercise.splitCategory], accent: SPLIT_CHART_VAR[exercise.splitCategory] };
+}
+
+/** Colored dot + small-caps label, using the --chart-N accent. Used in list view, where there's
+ * no room for the filled badge the grid card uses over its thumbnail. */
+function CategoryTag({ exercise }: { exercise: Pick<ExerciseCardData, "splitCategory" | "category"> }) {
+  const { label, accent } = sectionTag(exercise);
   return (
     <span className="inline-flex items-center gap-1.5 text-[11px] font-semibold uppercase tracking-wide" style={{ color: accent }}>
       <span className="size-1.5 shrink-0 rounded-full" style={{ background: accent }} aria-hidden />
-      {SPLIT_LABELS[split]}
+      {label}
     </span>
   );
 }
 
-/** Filled version of the same category tag, for the badge row under the grid card's thumbnail. */
-function CategoryBadge({ split }: { split: SplitCategory }) {
-  const accent = SPLIT_CHART_VAR[split];
+/** Filled version of the same tag, for the badge row under the grid card's thumbnail. */
+function CategoryBadge({ exercise }: { exercise: Pick<ExerciseCardData, "splitCategory" | "category"> }) {
+  const { label, accent } = sectionTag(exercise);
   return (
     <span
       className="inline-flex items-center rounded-md px-2 py-1 text-[11px] font-semibold"
       style={{ color: accent, background: `color-mix(in oklch, ${accent} 16%, transparent)` }}
     >
-      {SPLIT_LABELS[split]}
+      {label}
     </span>
   );
 }
@@ -89,7 +104,7 @@ export function ExerciseCard({
   exercise: ExerciseCardData;
   view?: "grid" | "list";
 }) {
-  const accent = SPLIT_CHART_VAR[exercise.splitCategory];
+  const { accent } = sectionTag(exercise);
   const imageUrl = exercise.media?.[0]?.url;
 
   if (view === "list") {
@@ -99,7 +114,7 @@ export function ExerciseCard({
         className="card-interactive group flex items-center gap-4 rounded-xl bg-card px-4 py-3.5 transition-colors hover:bg-accent"
       >
         <div className="flex min-w-0 flex-1 flex-col gap-1">
-          <CategoryTag split={exercise.splitCategory} />
+          <CategoryTag exercise={exercise} />
           <h3 className={cn(display.className, "truncate text-foreground transition-colors group-hover:text-primary")}>
             {exercise.name}
           </h3>
@@ -156,7 +171,7 @@ export function ExerciseCard({
       </div>
       <div className="flex flex-1 flex-col gap-2 p-3.5">
         <div className="flex flex-wrap items-center gap-1.5">
-          <CategoryBadge split={exercise.splitCategory} />
+          <CategoryBadge exercise={exercise} />
           <span className="rounded-md bg-secondary px-2 py-1 text-[11px] font-medium text-secondary-foreground">
             {EQUIPMENT_LABELS[exercise.equipment[0] ?? "OTHER"]}
           </span>

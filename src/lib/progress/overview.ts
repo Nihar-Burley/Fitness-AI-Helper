@@ -1,6 +1,7 @@
 import { startOfWeek, subWeeks, format } from "date-fns";
 import { prisma } from "@/lib/prisma";
-import { calculateVolume } from "./calculations";
+import type { TrackingType } from "@prisma/client";
+import { volumeOfExercises } from "@/lib/exercises/trackingType";
 
 export interface WeeklyPoint {
   weekLabel: string;
@@ -17,14 +18,28 @@ export interface ProgressOverview {
     id: string;
     exerciseName: string;
     exerciseSlug: string;
+    trackingType: TrackingType;
     weight: number;
     reps: number;
+    durationSeconds: number | null;
+    distanceMeters: number | null;
     estimated1RM: number;
     achievedAt: Date;
   }[];
 }
 
 const WEEKS_TO_SHOW = 8;
+
+// Volume only counts real external load, which depends on each exercise's tracking type.
+const SESSION_VOLUME_INCLUDE = {
+  exercises: { include: { setLogs: true, exercise: { select: { trackingType: true } } } },
+} as const;
+
+function toVolumeInput(session: {
+  exercises: { setLogs: { weight: number; reps: number }[]; exercise: { trackingType: TrackingType } }[];
+}) {
+  return session.exercises.map((e) => ({ trackingType: e.exercise.trackingType, setLogs: e.setLogs }));
+}
 
 export async function getProgressOverview(userId: string): Promise<ProgressOverview> {
   const now = new Date();
@@ -37,21 +52,21 @@ export async function getProgressOverview(userId: string): Promise<ProgressOverv
     }),
     prisma.workoutSession.findMany({
       where: { userId, status: "COMPLETED", completedAt: { gte: rangeStart } },
-      include: { exercises: { include: { setLogs: true } } },
+      include: SESSION_VOLUME_INCLUDE,
     }),
     prisma.workoutSession.findMany({
       where: { userId, status: "COMPLETED" },
-      include: { exercises: { include: { setLogs: true } } },
+      include: SESSION_VOLUME_INCLUDE,
     }),
     prisma.personalRecord.findMany({
       where: { userId },
       orderBy: { achievedAt: "desc" },
       take: 5,
-      include: { exercise: { select: { name: true, slug: true } } },
+      include: { exercise: { select: { name: true, slug: true, trackingType: true } } },
     }),
   ]);
 
-  const totalVolumeAllTime = calculateVolume(allSessions.flatMap((s) => s.exercises.flatMap((e) => e.setLogs)));
+  const totalVolumeAllTime = volumeOfExercises(allSessions.flatMap(toVolumeInput));
 
   const weeklyPoints: WeeklyPoint[] = Array.from({ length: WEEKS_TO_SHOW }, (_, i) => {
     const weekStart = startOfWeek(subWeeks(now, WEEKS_TO_SHOW - 1 - i), { weekStartsOn: 1 });
@@ -61,7 +76,7 @@ export async function getProgressOverview(userId: string): Promise<ProgressOverv
     );
     return {
       weekLabel: format(weekStart, "d MMM"),
-      volume: Math.round(calculateVolume(sessionsThisWeek.flatMap((s) => s.exercises.flatMap((e) => e.setLogs)))),
+      volume: Math.round(volumeOfExercises(sessionsThisWeek.flatMap(toVolumeInput))),
       workouts: sessionsThisWeek.length,
     };
   });
@@ -75,8 +90,11 @@ export async function getProgressOverview(userId: string): Promise<ProgressOverv
       id: pr.id,
       exerciseName: pr.exercise.name,
       exerciseSlug: pr.exercise.slug,
+      trackingType: pr.exercise.trackingType,
       weight: pr.weight,
       reps: pr.reps,
+      durationSeconds: pr.durationSeconds,
+      distanceMeters: pr.distanceMeters,
       estimated1RM: Math.round(pr.estimated1RM * 10) / 10,
       achievedAt: pr.achievedAt,
     })),

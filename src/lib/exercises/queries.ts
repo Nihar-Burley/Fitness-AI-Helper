@@ -13,6 +13,7 @@ const CARD_SELECT = {
   equipment: true,
   difficulty: true,
   movementPattern: true,
+  category: true,
   quickCue: true,
   media: {
     where: { source: "REPDB" },

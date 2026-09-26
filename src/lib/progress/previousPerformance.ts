@@ -2,7 +2,13 @@ import { prisma } from "@/lib/prisma";
 
 export interface PreviousPerformance {
   performedAt: Date;
-  sets: { setNumber: number; weight: number; reps: number }[];
+  sets: {
+    setNumber: number;
+    weight: number;
+    reps: number;
+    durationSeconds: number | null;
+    distanceMeters: number | null;
+  }[];
 }
 
 export async function getPreviousPerformance(
@@ -34,6 +40,8 @@ export async function getPreviousPerformance(
       setNumber: s.setNumber,
       weight: s.weight,
       reps: s.reps,
+      durationSeconds: s.durationSeconds,
+      distanceMeters: s.distanceMeters,
     })),
   };
 }

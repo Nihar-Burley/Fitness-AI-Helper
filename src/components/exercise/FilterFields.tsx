@@ -16,7 +16,7 @@ import {
   DIFFICULTY_LABELS,
   SPLIT_LABELS,
 } from "@/lib/exercises/taxonomy";
-import type { Difficulty, Equipment, MovementPattern, MuscleGroup, SplitCategory } from "@prisma/client";
+import type { Difficulty, Equipment, ExerciseCategory, MovementPattern, MuscleGroup, SplitCategory } from "@prisma/client";
 import { Switch } from "@/components/ui/switch";
 import { Label } from "@/components/ui/label";
 import { SearchBar } from "@/components/ui/search-bar";
@@ -26,6 +26,7 @@ export interface FilterState {
   muscle: MuscleGroup[];
   equipment: Equipment[];
   split?: SplitCategory;
+  category?: ExerciseCategory;
   pattern: MovementPattern[];
   difficulty: Difficulty[];
   equipmentOwnedOnly: boolean;
@@ -357,6 +358,7 @@ export const EMPTY_FILTER_STATE: FilterState = {
   muscle: [],
   equipment: [],
   split: undefined,
+  category: undefined,
   pattern: [],
   difficulty: [],
   equipmentOwnedOnly: false,

@@ -4,11 +4,14 @@ import { format, startOfWeek, subWeeks } from "date-fns";
 import { History as HistoryIcon, XCircle } from "lucide-react";
 import { auth } from "@/lib/auth";
 import { prisma } from "@/lib/prisma";
-import { calculateVolume } from "@/lib/progress/calculations";
+import type { TrackingType } from "@prisma/client";
+import { volumeOfExercises } from "@/lib/exercises/trackingType";
 import { EmptyState } from "@/components/ui/empty-state";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
 import { TiltCard } from "@/components/ui/tilt-card";
+import { UnfinishedWorkoutCard } from "@/components/workout/UnfinishedWorkoutCard";
+import { finalizeStaleSessions, getActiveSession } from "@/lib/workouts/unfinishedSessions";
 
 type HistorySession = {
   id: string;
@@ -16,7 +19,7 @@ type HistorySession = {
   status: string;
   completedAt: Date | null;
   durationSeconds: number | null;
-  exercises: { setLogs: { weight: number; reps: number }[] }[];
+  exercises: { setLogs: { weight: number; reps: number }[]; exercise: { trackingType: TrackingType } }[];
 };
 
 function groupLabel(completedAt: Date | null, thisWeekStart: Date, lastWeekStart: Date): string {
@@ -49,12 +52,14 @@ export const metadata: Metadata = {
 export default async function HistoryPage() {
   const session = await auth();
   const userId = session!.user.id;
+  await finalizeStaleSessions(userId);
+  const activeSession = await getActiveSession(userId);
 
   const sessions = await prisma.workoutSession.findMany({
     where: { userId, status: { in: ["COMPLETED", "ABANDONED"] } },
     orderBy: { completedAt: "desc" },
     take: 50,
-    include: { exercises: { include: { setLogs: true } } },
+    include: { exercises: { include: { setLogs: true, exercise: { select: { trackingType: true } } } } },
   });
   const groups = groupSessions(sessions);
   const staggerIndexById = new Map(sessions.map((s, i) => [s.id, i]));
@@ -62,6 +67,7 @@ export default async function HistoryPage() {
   return (
     <div className="mx-auto max-w-3xl">
       <h1 className="mb-5 text-2xl font-bold tracking-tight text-foreground sm:text-3xl">Workout History</h1>
+      {activeSession && <UnfinishedWorkoutCard session={activeSession} />}
 
       {sessions.length === 0 ? (
         <EmptyState
@@ -82,7 +88,9 @@ export default async function HistoryPage() {
             </h2>
             <ul className="flex flex-col gap-3">
               {group.items.map((s) => {
-                const volume = calculateVolume(s.exercises.flatMap((e) => e.setLogs));
+                const volume = volumeOfExercises(
+                  s.exercises.map((e) => ({ trackingType: e.exercise.trackingType, setLogs: e.setLogs }))
+                );
                 const delay = Math.min(staggerIndexById.get(s.id) ?? 0, 12) * 30;
                 return (
                   <li

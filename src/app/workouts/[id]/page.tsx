@@ -3,6 +3,7 @@ import type { Metadata } from "next";
 import { auth } from "@/lib/auth";
 import { prisma } from "@/lib/prisma";
 import { WorkoutBuilder } from "@/components/workout/WorkoutBuilder";
+import { workoutOrigin } from "@/lib/workouts/templates";
 
 export async function generateMetadata({
   params,
@@ -27,7 +28,9 @@ export default async function WorkoutBuilderPage({ params }: { params: Promise<{
     include: {
       exercises: {
         orderBy: { orderIndex: "asc" },
-        include: { exercise: { select: { id: true, name: true, slug: true, primaryMuscle: true } } },
+        include: {
+          exercise: { select: { id: true, name: true, slug: true, primaryMuscle: true, trackingType: true } },
+        },
       },
     },
   });
@@ -41,6 +44,7 @@ export default async function WorkoutBuilderPage({ params }: { params: Promise<{
       initialDescription={workout.description}
       initialExercises={workout.exercises}
       initialScheduledWeekdays={workout.scheduledWeekdays}
+      origin={workoutOrigin(workout.sourceTemplateId)}
     />
   );
 }

@@ -5,7 +5,7 @@ import { format } from "date-fns";
 import { Clock, ListChecks, Weight } from "lucide-react";
 import { auth } from "@/lib/auth";
 import { prisma } from "@/lib/prisma";
-import { calculateVolume } from "@/lib/progress/calculations";
+import { formatSet, volumeOfExercises } from "@/lib/exercises/trackingType";
 import { MUSCLE_LABELS } from "@/lib/exercises/taxonomy";
 import { Badge } from "@/components/ui/badge";
 import { Card } from "@/components/ui/card";
@@ -37,7 +37,7 @@ export default async function HistoryDetailPage({ params }: { params: Promise<{ 
       exercises: {
         orderBy: { orderIndex: "asc" },
         include: {
-          exercise: { select: { slug: true, primaryMuscle: true } },
+          exercise: { select: { slug: true, primaryMuscle: true, trackingType: true } },
           setLogs: { orderBy: { setNumber: "asc" } },
         },
       },
@@ -46,7 +46,9 @@ export default async function HistoryDetailPage({ params }: { params: Promise<{ 
 
   if (!workoutSession || workoutSession.userId !== userId) notFound();
 
-  const totalVolume = calculateVolume(workoutSession.exercises.flatMap((e) => e.setLogs));
+  const totalVolume = volumeOfExercises(
+    workoutSession.exercises.map((e) => ({ trackingType: e.exercise.trackingType, setLogs: e.setLogs }))
+  );
   const totalSets = workoutSession.exercises.reduce((sum, e) => sum + e.setLogs.length, 0);
 
   return (
@@ -90,7 +92,7 @@ export default async function HistoryDetailPage({ params }: { params: Promise<{ 
             <ul className="mt-2 flex flex-col gap-0.5 text-sm text-foreground/80">
               {e.setLogs.map((set) => (
                 <li key={set.id}>
-                  Set {set.setNumber}: {set.weight} kg &times; {set.reps}
+                  Set {set.setNumber}: {formatSet(set, e.exercise.trackingType)}
                 </li>
               ))}
               {e.setLogs.length === 0 && <li className="text-muted-foreground">No sets logged</li>}

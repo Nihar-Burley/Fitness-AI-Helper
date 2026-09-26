@@ -8,6 +8,7 @@ import { toast } from "sonner";
 
 import { Button } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
+import { cn } from "@/lib/utils";
 import {
   AlertDialog,
   AlertDialogAction,
@@ -19,6 +20,7 @@ import {
   AlertDialogTitle,
   AlertDialogTrigger,
 } from "@/components/ui/alert-dialog";
+import { WorkoutOriginBadge, type WorkoutOrigin } from "./WorkoutOriginBadge";
 
 export interface WorkoutListData {
   id: string;
@@ -26,6 +28,7 @@ export interface WorkoutListData {
   dayLabel: string | null;
   exerciseCount: number;
   estimatedMinutes: number;
+  origin: WorkoutOrigin;
 }
 
 export function WorkoutListItem({ workout }: { workout: WorkoutListData }) {
@@ -74,9 +77,15 @@ export function WorkoutListItem({ workout }: { workout: WorkoutListData }) {
   };
 
   return (
-    <Card className="card-interactive p-4">
+    <Card
+      className={cn(
+        "card-interactive border-l-4 p-4",
+        workout.origin.kind === "custom" ? "border-l-primary" : "border-l-muted-foreground/40"
+      )}
+    >
       <div className="flex items-start justify-between gap-3">
-        <div>
+        <div className="min-w-0">
+          <WorkoutOriginBadge origin={workout.origin} className="mb-1.5" />
           <Link href={`/workouts/${workout.id}`} className="font-semibold text-foreground hover:text-primary">
             {workout.name}
           </Link>

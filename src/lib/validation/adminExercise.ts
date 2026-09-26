@@ -16,9 +16,13 @@ export const adminExerciseSchema = z.object({
   splitCategory: z.enum(["PUSH", "PULL", "LEGS", "OTHER"]),
   movementPattern: z.enum([
     "HORIZONTAL_PUSH", "VERTICAL_PUSH", "HORIZONTAL_PULL", "VERTICAL_PULL",
-    "SQUAT", "HIP_HINGE", "CARRY", "ISOLATION", "CORE",
+    "SQUAT", "HIP_HINGE", "CARRY", "ISOLATION", "CORE", "MOBILITY", "CARDIO",
   ]),
+  category: z.enum(["STRENGTH", "MOBILITY", "CARDIO"]).default("STRENGTH"),
   equipment: z.array(equipmentEnum).min(1),
+  trackingType: z
+    .enum(["WEIGHT_REPS", "BODYWEIGHT_REPS", "ASSISTED_BODYWEIGHT", "DURATION", "WEIGHT_DISTANCE", "TIME_DISTANCE"])
+    .default("WEIGHT_REPS"),
   difficulty: z.enum(["BEGINNER", "INTERMEDIATE", "ADVANCED"]),
   quickCue: z.string().trim().min(1).max(200),
   setupSteps: z.array(z.string().trim().min(1)).min(1),

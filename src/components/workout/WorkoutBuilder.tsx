@@ -32,6 +32,7 @@ import { WorkoutExerciseRow, type WorkoutExerciseRowData } from "./WorkoutExerci
 import { EditPrescriptionSheet, type Prescription } from "./EditPrescriptionSheet";
 import { ExercisePickerDialog } from "./ExercisePickerDialog";
 import { ScheduleWeekdaysPicker } from "./ScheduleWeekdaysPicker";
+import { WorkoutOriginBadge, type WorkoutOrigin } from "./WorkoutOriginBadge";
 
 interface WorkoutBuilderProps {
   workoutId: string;
@@ -39,6 +40,7 @@ interface WorkoutBuilderProps {
   initialDescription: string | null;
   initialExercises: WorkoutExerciseRowData[];
   initialScheduledWeekdays: number[];
+  origin: WorkoutOrigin;
 }
 
 export function WorkoutBuilder({
@@ -47,6 +49,7 @@ export function WorkoutBuilder({
   initialDescription,
   initialExercises,
   initialScheduledWeekdays,
+  origin,
 }: WorkoutBuilderProps) {
   const router = useRouter();
   const [name, setName] = useState(initialName);
@@ -188,6 +191,7 @@ export function WorkoutBuilder({
   return (
     <div className="pb-24 md:pb-8">
       <div className="mb-5 flex flex-col gap-1.5">
+        <WorkoutOriginBadge origin={origin} className="mx-1" />
         <input
           value={name}
           onChange={(e) => {
@@ -303,6 +307,7 @@ export function WorkoutBuilder({
       {editingItem && (
         <EditPrescriptionSheet
           exerciseName={editingItem.exercise.name}
+          trackingType={editingItem.exercise.trackingType}
           initial={{
             targetSets: editingItem.targetSets,
             targetRepMin: editingItem.targetRepMin,

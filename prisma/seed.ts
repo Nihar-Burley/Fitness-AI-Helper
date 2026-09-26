@@ -3,6 +3,7 @@ import bcrypt from "bcryptjs";
 import { allExercises } from "./seed-data";
 import { generateInstructions } from "../src/lib/exercises/instructionTemplates";
 import { slugify } from "../src/lib/utils/slug";
+import { assignTrackingType } from "../src/lib/exercises/trackingType";
 
 const prisma = new PrismaClient();
 
@@ -25,8 +26,10 @@ async function seedExercises() {
         primaryMuscle: def.primaryMuscle,
         secondaryMuscles: def.secondaryMuscles ?? [],
         splitCategory: def.splitCategory,
+        category: def.category ?? "STRENGTH",
         movementPattern: def.movementPattern,
         equipment: def.equipment,
+        trackingType: assignTrackingType({ slug, equipment: def.equipment, category: def.category }),
         difficulty: def.difficulty,
         quickCue: def.quickCue,
         setupSteps: def.setupSteps ?? generated.setupSteps,

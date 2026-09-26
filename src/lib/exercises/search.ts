@@ -1,4 +1,12 @@
-import type { Prisma, MuscleGroup, Equipment, MovementPattern, Difficulty, SplitCategory } from "@prisma/client";
+import type {
+  Prisma,
+  MuscleGroup,
+  Equipment,
+  MovementPattern,
+  Difficulty,
+  SplitCategory,
+  ExerciseCategory,
+} from "@prisma/client";
 import {
   MUSCLE_LABELS,
   EQUIPMENT_LABELS,
@@ -6,6 +14,7 @@ import {
   DIFFICULTY_LABELS,
   SPLIT_LABELS,
   ALL_EQUIPMENT,
+  ALL_CATEGORIES,
 } from "./taxonomy";
 
 /** Common gym shorthand that doesn't literally appear in our enum labels. */
@@ -31,6 +40,18 @@ const MUSCLE_SYNONYMS: Record<string, MuscleGroup[]> = {
   tricep: ["TRICEPS"],
   lat: ["LATS"],
   lats: ["LATS"],
+};
+
+/** Words people search with that mean a catalog section rather than a muscle or piece of kit. */
+const CATEGORY_SYNONYMS: Record<string, ExerciseCategory> = {
+  stretch: "MOBILITY",
+  stretches: "MOBILITY",
+  stretching: "MOBILITY",
+  mobility: "MOBILITY",
+  flexibility: "MOBILITY",
+  cardio: "CARDIO",
+  conditioning: "CARDIO",
+  aerobic: "CARDIO",
 };
 
 function labelToKey(label: string) {
@@ -81,6 +102,9 @@ function tokenToCondition(token: string): Prisma.ExerciseWhereInput {
   const split = SPLIT_BY_LABEL.get(lower);
   if (split) facetMatches.push({ splitCategory: split });
 
+  const category = CATEGORY_SYNONYMS[lower];
+  if (category) facetMatches.push({ category });
+
   return { OR: [...textMatch, ...facetMatches] };
 }
 
@@ -92,6 +116,8 @@ export interface ExerciseFilters {
   muscle: MuscleGroup[];
   equipment: Equipment[];
   split?: SplitCategory;
+  /** Catalog section - Strength, Mobility & Stretching, or Cardio. Unset means all. */
+  category?: ExerciseCategory;
   pattern: MovementPattern[];
   difficulty: Difficulty[];
   equipmentOwnedOnly: boolean;
@@ -150,6 +176,9 @@ export function parseExerciseFilters(sp: URLSearchParams): ExerciseFilters {
     muscle: MULTI_ENUM_PARAM(sp, "muscle") as MuscleGroup[],
     equipment: MULTI_ENUM_PARAM(sp, "equipment") as Equipment[],
     split: (sp.get("split") as SplitCategory | null) ?? undefined,
+    category: (ALL_CATEGORIES as string[]).includes(sp.get("category") ?? "")
+      ? (sp.get("category") as ExerciseCategory)
+      : undefined,
     pattern: MULTI_ENUM_PARAM(sp, "pattern") as MovementPattern[],
     difficulty: MULTI_ENUM_PARAM(sp, "difficulty") as Difficulty[],
     equipmentOwnedOnly: sp.get("owned") === "1",
@@ -188,6 +217,10 @@ export function buildExerciseWhere(
 
   if (filters.split) {
     and.push({ splitCategory: filters.split });
+  }
+
+  if (filters.category) {
+    and.push({ category: filters.category });
   }
 
   if (filters.pattern.length > 0) {

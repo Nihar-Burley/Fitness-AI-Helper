@@ -6,6 +6,7 @@ import { auth } from "@/lib/auth";
 import { prisma } from "@/lib/prisma";
 import { parseExerciseFilters } from "@/lib/exercises/search";
 import { getExercises } from "@/lib/exercises/queries";
+import { paginationItems } from "@/lib/utils/pagination";
 import { ExerciseCard } from "@/components/exercise/ExerciseCard";
 import { ExerciseCatalogControls } from "@/components/exercise/ExerciseCatalogControls";
 import { EmptyState } from "@/components/ui/empty-state";
@@ -71,13 +72,26 @@ async function CatalogResults({ searchParams }: { searchParams: Record<string, s
           </div>
 
           {totalPages > 1 && (
-            <nav aria-label="Pagination" className="mt-8 flex items-center justify-center gap-2">
-              {Array.from({ length: totalPages }, (_, i) => i + 1).map((p) => {
+            <nav aria-label="Pagination" className="mt-8 flex flex-wrap items-center justify-center gap-2">
+              {paginationItems(page, totalPages).map((p) => {
+                if (typeof p !== "number") {
+                  return (
+                    <span key={p} className="w-6 text-center text-muted-foreground" aria-hidden>
+                      &hellip;
+                    </span>
+                  );
+                }
                 const sp = new URLSearchParams(parsed);
                 sp.set("page", String(p));
                 return (
                   <Button key={p} asChild variant={p === page ? "default" : "outline"} size="icon-sm">
-                    <Link href={`/exercises?${sp.toString()}`}>{p}</Link>
+                    <Link
+                      href={`/exercises?${sp.toString()}`}
+                      aria-label={`Page ${p}`}
+                      aria-current={p === page ? "page" : undefined}
+                    >
+                      {p}
+                    </Link>
                   </Button>
                 );
               })}

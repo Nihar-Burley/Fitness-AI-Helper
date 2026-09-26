@@ -27,7 +27,8 @@ import {
   ALL_EQUIPMENT,
   ALL_DIFFICULTIES,
 } from "@/lib/exercises/taxonomy";
-import type { Difficulty, Equipment, MovementPattern, MuscleGroup, SplitCategory } from "@prisma/client";
+import type { Difficulty, Equipment, ExerciseCategory, MovementPattern, MuscleGroup, SplitCategory } from "@prisma/client";
+import { ALL_CATEGORIES, CATEGORY_SHORT_LABELS } from "@/lib/exercises/taxonomy";
 import { SORT_OPTIONS, type ExerciseSort } from "@/lib/exercises/search";
 import { SearchBar } from "@/components/ui/search-bar";
 import { Button } from "@/components/ui/button";
@@ -58,6 +59,9 @@ function stateFromParams(sp: URLSearchParams): FilterState {
     muscle: sp.getAll("muscle") as MuscleGroup[],
     equipment: sp.getAll("equipment") as Equipment[],
     split: (sp.get("split") as SplitCategory | null) ?? undefined,
+    category: (ALL_CATEGORIES as string[]).includes(sp.get("category") ?? "")
+      ? (sp.get("category") as ExerciseCategory)
+      : undefined,
     pattern: sp.getAll("pattern") as MovementPattern[],
     difficulty: sp.getAll("difficulty") as Difficulty[],
     equipmentOwnedOnly: sp.get("owned") === "1",
@@ -79,6 +83,7 @@ function paramsFromState(q: string, state: FilterState, sort: ExerciseSort, view
   state.muscle.forEach((m) => sp.append("muscle", m));
   state.equipment.forEach((e) => sp.append("equipment", e));
   if (state.split) sp.set("split", state.split);
+  if (state.category) sp.set("category", state.category);
   state.pattern.forEach((p) => sp.append("pattern", p));
   state.difficulty.forEach((d) => sp.append("difficulty", d));
   if (state.equipmentOwnedOnly) sp.set("owned", "1");
@@ -297,6 +302,28 @@ export function ExerciseCatalogControls({
               </span>
             )}
           </Button>
+        </div>
+
+        <div role="group" aria-label="Exercise type" className="flex gap-1.5 overflow-x-auto pb-0.5">
+          {([undefined, ...ALL_CATEGORIES] as (ExerciseCategory | undefined)[]).map((category) => {
+            const selected = filters.category === category;
+            return (
+              <button
+                key={category ?? "all"}
+                type="button"
+                aria-pressed={selected}
+                onClick={() => handleFilterChange({ ...filters, category })}
+                className={cn(
+                  "shrink-0 rounded-full border px-3.5 py-1.5 text-sm font-medium transition-colors",
+                  selected
+                    ? "border-primary bg-primary text-primary-foreground"
+                    : "border-border bg-card text-muted-foreground hover:text-foreground"
+                )}
+              >
+                {category ? CATEGORY_SHORT_LABELS[category] : "All"}
+              </button>
+            );
+          })}
         </div>
 
         <div

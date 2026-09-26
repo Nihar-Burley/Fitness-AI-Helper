@@ -12,7 +12,7 @@ export async function getOwnedSessionOrThrow(userId: string, sessionId: string) 
 export async function getOwnedSessionExerciseOrThrow(userId: string, sessionId: string, sessionExerciseId: string) {
   const sessionExercise = await prisma.sessionExercise.findUnique({
     where: { id: sessionExerciseId },
-    include: { session: true },
+    include: { session: true, exercise: { select: { trackingType: true } } },
   });
   if (
     !sessionExercise ||

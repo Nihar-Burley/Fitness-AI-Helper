@@ -8,6 +8,8 @@ import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Textarea } from "@/components/ui/textarea";
 import { Sheet, SheetContent, SheetHeader, SheetTitle, SheetFooter } from "@/components/ui/sheet";
+import type { TrackingType } from "@prisma/client";
+import { TRACKING_FIELDS } from "@/lib/exercises/trackingType";
 
 export interface Prescription {
   targetSets: number;
@@ -20,12 +22,15 @@ export interface Prescription {
 
 export function EditPrescriptionSheet({
   exerciseName,
+  trackingType,
   initial,
   onClose,
   onSave,
   container,
 }: {
   exerciseName: string;
+  /** Decides whether the target range is reps, seconds, or meters, and what the kg field means. */
+  trackingType: TrackingType;
   initial: Prescription;
   onClose: () => void;
   onSave: (value: Prescription) => Promise<void>;
@@ -33,6 +38,7 @@ export function EditPrescriptionSheet({
   container?: HTMLElement | null;
 }) {
   const [value, setValue] = useState(initial);
+  const fields = TRACKING_FIELDS[trackingType];
   const [saving, setSaving] = useState(false);
 
   const handleSave = async () => {
@@ -73,29 +79,32 @@ export function EditPrescriptionSheet({
             />
           </div>
           <div className="grid gap-1.5">
-            <Label htmlFor="rx-rep-min">Rep min</Label>
+            <Label htmlFor="rx-rep-min">{fields.targetMinLabel}</Label>
             <Input
               id="rx-rep-min"
               type="number"
               min={1}
-              max={100}
+              max={fields.targetLimit}
+              step={fields.amountStep}
               value={value.targetRepMin}
               onChange={(e) => setValue({ ...value, targetRepMin: Number(e.target.value) })}
             />
           </div>
           <div className="grid gap-1.5">
-            <Label htmlFor="rx-rep-max">Rep max</Label>
+            <Label htmlFor="rx-rep-max">{fields.targetMaxLabel}</Label>
             <Input
               id="rx-rep-max"
               type="number"
               min={1}
-              max={100}
+              max={fields.targetLimit}
+              step={fields.amountStep}
               value={value.targetRepMax}
               onChange={(e) => setValue({ ...value, targetRepMax: Number(e.target.value) })}
             />
           </div>
+          {fields.loadField === "weight" && (
           <div className="col-span-2 grid gap-1.5">
-            <Label htmlFor="rx-weight">Target weight (kg, optional)</Label>
+            <Label htmlFor="rx-weight">Target {fields.loadLabel.replace(" (kg)", "").toLowerCase()} (kg, optional)</Label>
             <Input
               id="rx-weight"
               type="number"
@@ -106,6 +115,7 @@ export function EditPrescriptionSheet({
               onChange={(e) => setValue({ ...value, targetWeight: e.target.value ? Number(e.target.value) : null })}
             />
           </div>
+          )}
           <div className="col-span-2 grid gap-1.5">
             <Label htmlFor="rx-notes">Notes (optional)</Label>
             <Textarea

@@ -1,0 +1,87 @@
+{
+  "air-bike": {
+    "quickCue": "Push-pull arms + pedal → Steady power → Breathe",
+    "breathing": "Breathe rhythmically - for steady work, keep a pace where you can still speak in short phrases.",
+    "commonMistakes": [
+      "Sprinting the first minute and fading badly.",
+      "Pedaling with only the legs and letting the arms go limp.",
+      "Slumping over the handles as fatigue sets in."
+    ],
+    "safetyNotes": ["Stop and rest if you feel dizzy or faint - air bike sprints spike the heart rate fast."],
+    "bestFor": "Full-body conditioning",
+    "whyUseIt": [
+      "Works arms and legs at once for a big conditioning effect",
+      "The fan resistance rises with effort, so it suits every level",
+      "Low impact on the joints"
+    ],
+    "programmingContext": "Any day → Cardio finisher or intervals"
+  },
+  "battle-ropes": {
+    "quickCue": "Quarter squat → Fast alternating waves → Keep it rhythmic",
+    "breathing": "Breathe steadily through the interval - don't hold your breath while you drive the ropes.",
+    "commonMistakes": [
+      "Standing up tall so the arms do all the work.",
+      "Making small, slow waves that don't reach the anchor.",
+      "Rounding the back as you tire."
+    ],
+    "safetyNotes": ["Keep a soft squat and braced core to protect your lower back."],
+    "bestFor": "Upper-body conditioning",
+    "whyUseIt": [
+      "Hard conditioning with no impact on the legs",
+      "Builds shoulder endurance",
+      "Easy to run as short intervals"
+    ],
+    "programmingContext": "Any day → Conditioning intervals"
+  },
+  "burpees": {
+    "quickCue": "Squat → Kick back → Push-up → Jump up",
+    "breathing": "Exhale as you jump, breathe in on the way down - keep a rhythm rather than holding your breath.",
+    "commonMistakes": [
+      "Letting the hips sag in the plank position.",
+      "Landing stiff-legged from the jump.",
+      "Rushing so the push-up becomes a flop to the floor."
+    ],
+    "safetyNotes": ["Step back and forward instead of jumping if your wrists, knees, or back are sore."],
+    "bestFor": "Full-body conditioning with no equipment",
+    "whyUseIt": [
+      "Trains strength and conditioning together",
+      "Needs no equipment or space",
+      "Easy to scale by stepping instead of jumping"
+    ],
+    "programmingContext": "Any day → Conditioning finisher"
+  },
+  "jump-rope": {
+    "quickCue": "Small hops → Wrists turn the rope → Land softly",
+    "breathing": "Breathe steadily in time with your rhythm.",
+    "commonMistakes": [
+      "Jumping much higher than needed.",
+      "Swinging the rope with the whole arm instead of the wrists.",
+      "Landing flat-footed and loud."
+    ],
+    "safetyNotes": ["Build up the time gradually - the calves and Achilles tendons need time to adapt."],
+    "bestFor": "Conditioning and footwork",
+    "whyUseIt": [
+      "Great warm-up or conditioning with a cheap, portable rope",
+      "Builds calf endurance and coordination",
+      "Easy to run as intervals"
+    ],
+    "programmingContext": "Any day → Warm-up or conditioning"
+  },
+  "jumping-jacks": {
+    "quickCue": "Jump feet out + arms up → Jump back in",
+    "breathing": "Breathe rhythmically, matching the pace of the jumps.",
+    "commonMistakes": [
+      "Landing on the heels instead of the balls of the feet.",
+      "Letting the arms stop short of overhead.",
+      "Slowing to a shuffle as you tire."
+    ],
+    "safetyNotes": ["Step out and in instead of jumping if you need to go easy on the knees."],
+    "bestFor": "Warm-up and light conditioning",
+    "whyUseIt": [
+      "Raises the heart rate quickly before training",
+      "Needs no equipment",
+      "Easy for any fitness level"
+    ],
+    "programmingContext": "Any day → Warm-up"
+  }
+}

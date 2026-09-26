@@ -13,6 +13,7 @@ import { Label } from "@/components/ui/label";
 import { Card, CardContent, CardHeader, CardTitle, CardDescription } from "@/components/ui/card";
 import { PasswordStrengthMeter } from "@/components/auth/PasswordStrengthMeter";
 import { Magnetic } from "@/components/ui/magnetic";
+import { DEFAULT_POST_LOGIN_PATH } from "@/lib/auth/postLoginRedirect";
 
 export function RegisterForm() {
   const router = useRouter();
@@ -47,7 +48,7 @@ export function RegisterForm() {
       router.push("/login");
       return;
     }
-    router.push("/");
+    router.push(DEFAULT_POST_LOGIN_PATH);
     router.refresh();
   };
 

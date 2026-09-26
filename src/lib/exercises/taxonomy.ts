@@ -1,10 +1,25 @@
 import type {
   Difficulty,
   Equipment,
+  ExerciseCategory,
   MovementPattern,
   MuscleGroup,
   SplitCategory,
 } from "@prisma/client";
+
+/** Top-level catalog sections. Push/Pull/Legs (SPLIT_LABELS) only subdivides Strength. */
+export const CATEGORY_LABELS: Record<ExerciseCategory, string> = {
+  STRENGTH: "Strength",
+  MOBILITY: "Mobility & Stretching",
+  CARDIO: "Cardio",
+};
+
+/** Short form for badges and tight filter chips. */
+export const CATEGORY_SHORT_LABELS: Record<ExerciseCategory, string> = {
+  STRENGTH: "Strength",
+  MOBILITY: "Mobility",
+  CARDIO: "Cardio",
+};
 
 export const SPLIT_LABELS: Record<SplitCategory, string> = {
   PUSH: "Push",
@@ -57,6 +72,8 @@ export const MOVEMENT_PATTERN_LABELS: Record<MovementPattern, string> = {
   CARRY: "Carry",
   ISOLATION: "Isolation",
   CORE: "Core",
+  MOBILITY: "Mobility",
+  CARDIO: "Cardio",
 };
 
 export const DIFFICULTY_LABELS: Record<Difficulty, string> = {
@@ -94,3 +111,4 @@ export const ALL_EQUIPMENT = Object.keys(EQUIPMENT_LABELS) as Equipment[];
 export const ALL_MOVEMENT_PATTERNS = Object.keys(MOVEMENT_PATTERN_LABELS) as MovementPattern[];
 export const ALL_DIFFICULTIES = Object.keys(DIFFICULTY_LABELS) as Difficulty[];
 export const ALL_SPLITS = Object.keys(SPLIT_LABELS) as SplitCategory[];
+export const ALL_CATEGORIES = Object.keys(CATEGORY_LABELS) as ExerciseCategory[];

@@ -1,9 +1,9 @@
 import type { MuscleGroup } from "@prisma/client";
 import { viewsNeeded } from "@/lib/exercises/muscleViews";
-import { MUSCLE_LABELS } from "@/lib/exercises/taxonomy";
-import { PRIMARY_HEX, SECONDARY_HEX } from "@/lib/exercises/muscleColors";
 import { BodyDiagram } from "./BodyDiagram";
 
+// The primary/secondary legend lives in TargetMuscles, which wraps this diagram on the exercise
+// page, so the map itself is just the figures.
 interface MuscleMapProps {
   primaryMuscle: MuscleGroup;
   secondaryMuscles: MuscleGroup[];
@@ -28,26 +28,6 @@ export function MuscleMap({ primaryMuscle, secondaryMuscles, compact = false }: 
           </div>
         ))}
       </div>
-      {!compact && (
-        <dl className="mt-3 flex flex-col gap-1.5 text-sm">
-          <div className="flex items-center gap-2">
-            <span aria-hidden className="inline-block size-3 rounded-sm" style={{ background: PRIMARY_HEX }} />
-            <dt className="font-medium text-foreground/80">Primary:</dt>
-            <dd className="font-medium text-foreground">{MUSCLE_LABELS[primaryMuscle]}</dd>
-          </div>
-          {secondaryMuscles.length > 0 && (
-            <div className="flex items-start gap-2">
-              <span
-                aria-hidden
-                className="mt-1 inline-block size-3 rounded-sm"
-                style={{ background: SECONDARY_HEX }}
-              />
-              <dt className="font-medium text-foreground/80">Secondary:</dt>
-              <dd className="text-foreground/80">{secondaryMuscles.map((m) => MUSCLE_LABELS[m]).join(", ")}</dd>
-            </div>
-          )}
-        </dl>
-      )}
     </div>
   );
 }

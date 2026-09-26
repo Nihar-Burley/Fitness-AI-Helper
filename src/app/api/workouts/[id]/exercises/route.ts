@@ -3,6 +3,7 @@ import { prisma } from "@/lib/prisma";
 import { requireUserId, handleApiError, ApiError } from "@/lib/api/guard";
 import { getOwnedWorkoutOrThrow } from "@/lib/workouts/ownership";
 import { addWorkoutExerciseSchema } from "@/lib/validation/workouts";
+import { defaultPrescription } from "@/lib/exercises/trackingType";
 
 export async function POST(request: Request, { params }: { params: Promise<{ id: string }> }) {
   try {
@@ -18,6 +19,7 @@ export async function POST(request: Request, { params }: { params: Promise<{ id:
 
     const exercise = await prisma.exercise.findUnique({ where: { id: parsed.data.exerciseId } });
     if (!exercise) throw new ApiError(404, "Exercise not found");
+    const defaults = defaultPrescription(exercise.trackingType, exercise.category);
 
     const last = await prisma.workoutExercise.findFirst({
       where: { workoutId: id },
@@ -29,11 +31,11 @@ export async function POST(request: Request, { params }: { params: Promise<{ id:
         workoutId: id,
         exerciseId: parsed.data.exerciseId,
         orderIndex: (last?.orderIndex ?? -1) + 1,
-        targetSets: parsed.data.targetSets,
-        targetRepMin: parsed.data.targetRepMin,
-        targetRepMax: parsed.data.targetRepMax,
+        targetSets: parsed.data.targetSets ?? defaults.sets,
+        targetRepMin: parsed.data.targetRepMin ?? defaults.min,
+        targetRepMax: parsed.data.targetRepMax ?? defaults.max,
         targetWeight: parsed.data.targetWeight ?? undefined,
-        restSeconds: parsed.data.restSeconds,
+        restSeconds: parsed.data.restSeconds ?? defaults.restSeconds,
         notes: parsed.data.notes ?? undefined,
       },
       include: { exercise: true },

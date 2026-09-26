@@ -98,3 +98,47 @@ describe("active workout set logging + PR detection + history durability", () =>
     expect(persistedSession.exercises[0].exerciseName).toBe("Barbell Curl");
   });
 });
+
+describe("tracking types - timed holds", () => {
+  it("rejects a reps-only plank set, logs seconds, and detects a longer hold as a PR", async () => {
+    const plank = await prisma.exercise.findUniqueOrThrow({ where: { slug: "plank" } });
+    expect(plank.trackingType).toBe("DURATION");
+
+    const workout = await prisma.workout.create({
+      data: {
+        userId,
+        name: "Integration Test Core",
+        exercises: {
+          create: [{ exerciseId: plank.id, orderIndex: 0, targetSets: 2, targetRepMin: 30, targetRepMax: 45, restSeconds: 45 }],
+        },
+      },
+    });
+
+    const startRes = await startWorkout(jsonRequest({}), { params: Promise.resolve({ id: workout.id }) });
+    const { session } = await startRes.json();
+    const sessionExerciseId = session.exercises[0].id;
+    const params = { params: Promise.resolve({ id: session.id }) };
+
+    const repsOnly = await logSet(jsonRequest({ sessionExerciseId, setNumber: 1, weight: 0, reps: 40 }), params);
+    expect(repsOnly.status).toBe(400);
+
+    const first = await logSet(
+      jsonRequest({ sessionExerciseId, setNumber: 1, weight: 0, reps: 0, durationSeconds: 40 }),
+      params
+    );
+    expect(first.status).toBe(201);
+    const firstBody = await first.json();
+    expect(firstBody.set.durationSeconds).toBe(40);
+    expect(firstBody.isNewPr).toBe(true);
+
+    const longer = await logSet(
+      jsonRequest({ sessionExerciseId, setNumber: 2, weight: 0, reps: 0, durationSeconds: 55 }),
+      params
+    );
+    expect((await longer.json()).isNewPr).toBe(true);
+
+    const records = await prisma.personalRecord.findMany({ where: { userId, exerciseId: plank.id }, orderBy: { achievedAt: "asc" } });
+    expect(records.map((r) => r.durationSeconds)).toEqual([40, 55]);
+    expect(records.every((r) => r.estimated1RM === 0)).toBe(true);
+  });
+});

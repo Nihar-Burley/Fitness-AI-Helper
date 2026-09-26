@@ -144,12 +144,35 @@ enum MovementPattern {
   CARRY
   ISOLATION
   CORE
+  MOBILITY // stretches and mobility holds
+  CARDIO   // steady-state and interval conditioning
+}
+
+// Top-level browsing section - separate from the Push/Pull/Legs split, which only describes
+// strength work. Mobility and cardio exercises use splitCategory OTHER.
+enum ExerciseCategory {
+  STRENGTH
+  MOBILITY
+  CARDIO
 }
 
 enum Difficulty {
   BEGINNER
   INTERMEDIATE
   ADVANCED
+}
+
+// How a set of this exercise is measured - decides the logging inputs, what counts as a PR, and
+// whether the set adds to tonnage. The workout/session target range (targetRepMin/Max) is read in
+// the type's own unit: reps, seconds (DURATION), meters (WEIGHT_DISTANCE), or minutes
+// (TIME_DISTANCE) - see TRACKING_FIELDS in src/lib/exercises/trackingType.ts.
+enum TrackingType {
+  WEIGHT_REPS         // kg x reps - PR by estimated 1RM
+  BODYWEIGHT_REPS     // reps, optional added kg - PR by most reps
+  ASSISTED_BODYWEIGHT // reps, weight = assistance kg (less is harder) - PR by most reps
+  DURATION            // seconds, optional added kg - PR by longest hold
+  WEIGHT_DISTANCE     // kg x meters (carries, sleds) - PR by heaviest load
+  TIME_DISTANCE       // minutes + optional km (machine cardio) - PR by longest distance, then pace
 }
 
 // Where an exercise's coaching text (breathing, mistakes, safety, "Why this exercise?") came
@@ -215,6 +238,9 @@ model Exercise {
   progressionNotes   String?
 
   status ExerciseStatus @default(PUBLISHED)
+
+  category     ExerciseCategory @default(STRENGTH)
+  trackingType TrackingType @default(WEIGHT_REPS)
 
   contentOrigin ContentOrigin @default(CURATED)
 
@@ -299,6 +325,10 @@ model Workout {
   // Recurring weekly schedule: 0=Sunday..6=Saturday (matches JS Date#getDay()).
   // Empty means the workout has no recurring schedule.
   scheduledWeekdays Int[] @default([])
+  // Id of the preset program (src/lib/workouts/templates.ts) this workout was created from, kept
+  // through duplication. Null for workouts the user built themselves - lets the list tell the two
+  // apart even when names collide.
+  sourceTemplateId String?
   createdAt   DateTime  @default(now())
   updatedAt   DateTime  @updatedAt
   archivedAt  DateTime?
@@ -397,8 +427,12 @@ model SetLog {
   id                String    @id @default(cuid())
   sessionExerciseId String
   setNumber         Int
+  // `weight` means added load for BODYWEIGHT_REPS/DURATION, and assistance for
+  // ASSISTED_BODYWEIGHT (see Exercise.trackingType). `reps` is 0 for DURATION/WEIGHT_DISTANCE sets.
   weight            Float
   reps              Int
+  durationSeconds   Int?
+  distanceMeters    Float?
   rpe               Float?
   completed         Boolean   @default(true)
   completedAt       DateTime  @default(now())
@@ -423,6 +457,9 @@ model PersonalRecord {
   setLogId       String?
   weight         Float
   reps           Int
+  durationSeconds Int?
+  distanceMeters Float?
+  // Only meaningful for WEIGHT_REPS exercises; 0 for other tracking types.
   estimated1RM   Float
   achievedAt     DateTime
   seenAt         DateTime?

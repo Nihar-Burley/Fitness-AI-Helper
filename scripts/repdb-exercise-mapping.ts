@@ -15,9 +15,13 @@ import type {
   MovementPattern,
   MuscleGroup,
   SplitCategory,
+  TrackingType,
+  ExerciseCategory,
 } from "@prisma/client";
 import { z } from "zod";
 import type { RepdbExerciseRecord } from "./repdb-shared";
+import { assignTrackingType } from "../src/lib/exercises/trackingType";
+import { slugify } from "../src/lib/utils/slug";
 
 export const REPDB_EXERCISE_SOURCE = "REPDB";
 
@@ -41,12 +45,8 @@ export interface RepdbFullRecord extends RepdbExerciseRecord {
 // Which RepDB records get imported
 // ---------------------------------------------------------------------------------------------
 
-/** RepDB categories that don't fit a sets x reps x weight logger or our MovementPattern enum. */
-const EXCLUDED_CATEGORIES = new Set(["stretching", "cardio"]);
-
 /** Individually excluded records, with the reason kept next to the decision. */
 export const EXCLUDED_RECORDS: Record<string, string> = {
-  "air-bike": "conditioning machine - logged by time/calories, not sets x reps x weight",
   "chin-tuck-hold": "posture/rehab drill for the neck - no matching muscle group or gym use case",
   "isometric-neck-side": "neck isometric - no matching muscle group or gym use case",
 };
@@ -87,10 +87,6 @@ export function importDecision(record: RepdbFullRecord, alreadyMappedIds: Readon
   if (duplicate) return { kind: "skip", reason: `duplicate of existing exercise "${duplicate}"` };
   const excluded = EXCLUDED_RECORDS[record.id];
   if (excluded) return { kind: "skip", reason: excluded };
-  if (EXCLUDED_CATEGORIES.has(record.category)) return { kind: "skip", reason: `category "${record.category}" not supported` };
-  if (record.variation_group === "cardio" && record.id !== "kettlebell-farmers-walk") {
-    return { kind: "skip", reason: "cardio variation group not supported" };
-  }
   return { kind: "import" };
 }
 
@@ -168,6 +164,9 @@ export const EQUIPMENT_MAP: Record<string, Equipment[]> = {
   sled: ["OTHER"],
   wrist_roller: ["OTHER"],
   ab_wheel: ["OTHER"],
+  air_bike: ["MACHINE"],
+  battle_rope: ["OTHER"],
+  jump_rope: ["OTHER"],
 };
 
 const BENCH_EXTRAS = new Set(["flat_bench", "incline_bench", "decline_bench"]);
@@ -208,6 +207,7 @@ export interface RecordOverride {
   splitCategory?: SplitCategory;
   equipment?: Equipment[];
   difficulty?: Difficulty;
+  category?: ExerciseCategory;
 }
 
 const LEG_GROUPS: readonly MuscleGroup[] = ["QUADS", "GLUTES", "HAMSTRINGS", "CALVES"];
@@ -311,7 +311,16 @@ export const RECORD_OVERRIDES: Record<string, RecordOverride> = {
   // erector spinae + glutes, and we have no lower-back group.
   superman: { primaryMuscle: "ABS_CORE", secondaryMuscles: ["GLUTES", "HAMSTRINGS"], movementPattern: "CORE" },
   "reverse-plank": { primaryMuscle: "ABS_CORE", secondaryMuscles: ["GLUTES", "HAMSTRINGS"], movementPattern: "CORE" },
-  "thoracic-bridge": { primaryMuscle: "ABS_CORE", secondaryMuscles: ["GLUTES"], movementPattern: "CORE" },
+  // RepDB files it as strength, but describes a mobility hold - it lives in the Mobility section.
+  "thoracic-bridge": { primaryMuscle: "ABS_CORE", secondaryMuscles: ["GLUTES"], movementPattern: "MOBILITY", category: "MOBILITY" },
+
+  // Hip-flexor/quad stretches: RepDB lists hip flexors first, which our taxonomy files under core.
+  "bench-couch-stretch": { primaryMuscle: "QUADS" },
+  "bench-bulgarian-split-stretch": { primaryMuscle: "QUADS" },
+
+  // Leg-driven conditioning: RepDB lists hamstrings / glutes first, but the quads do most of the work.
+  "air-bike": { primaryMuscle: "QUADS" },
+  burpees: { primaryMuscle: "QUADS" },
   // RepDB's primaries are side delts + traps: an upper-body pull, not a leg lift.
   "muscle-snatch": { primaryMuscle: "TRAPS", secondaryMuscles: ["SIDE_DELTS", "GLUTES", "HAMSTRINGS"], movementPattern: "VERTICAL_PULL" },
 
@@ -359,7 +368,24 @@ export function mapEquipment(record: Pick<RepdbFullRecord, "equipment" | "additi
   return out;
 }
 
+/**
+ * Catalog section: RepDB's stretching category is Mobility; its cardio category, and strength
+ * records it groups under "cardio" (the air bike), are Cardio - except the kettlebell farmer's
+ * walk, a loaded carry RepDB happens to file there. Everything else is Strength.
+ */
+export function deriveCategory(record: RepdbFullRecord): ExerciseCategory {
+  const override = RECORD_OVERRIDES[record.id]?.category;
+  if (override) return override;
+  if (record.category === "stretching") return "MOBILITY";
+  if (record.id === "kettlebell-farmers-walk") return "STRENGTH";
+  if (record.category === "cardio" || record.variation_group === "cardio") return "CARDIO";
+  return "STRENGTH";
+}
+
 export function deriveMovementPattern(record: RepdbFullRecord): MovementPattern {
+  const category = deriveCategory(record);
+  if (category === "MOBILITY") return "MOBILITY";
+  if (category === "CARDIO") return "CARDIO";
   const fromGroup = record.variation_group ? VARIATION_GROUP_PATTERN[record.variation_group] : undefined;
   if (fromGroup) return fromGroup;
   if (/walk|carry/i.test(record.name_en)) return "CARRY";
@@ -471,8 +497,10 @@ export interface MappedExercise {
   primaryMuscle: MuscleGroup;
   secondaryMuscles: MuscleGroup[];
   splitCategory: SplitCategory;
+  category: ExerciseCategory;
   movementPattern: MovementPattern;
   equipment: Equipment[];
+  trackingType: TrackingType;
   difficulty: Difficulty;
   quickCue: string;
   setupSteps: string[];
@@ -488,6 +516,7 @@ export interface MappedExercise {
 /** Derives the structural fields (no coaching text) - also used to review the mapping table. */
 export function mapStructure(record: RepdbFullRecord) {
   const override = RECORD_OVERRIDES[record.id] ?? {};
+  const category = deriveCategory(record);
   const movementPattern = override.movementPattern ?? deriveMovementPattern(record);
   const primaries = mapMuscles(record.primary_muscles);
   const secondaries = mapMuscles(record.secondary_muscles);
@@ -499,13 +528,18 @@ export function mapStructure(record: RepdbFullRecord) {
   const difficulty = override.difficulty ?? DIFFICULTY_MAP[record.difficulty];
   if (!difficulty) throw new Error(`Unknown RepDB difficulty "${record.difficulty}"`);
 
+  const name = override.name ?? record.name_en;
+
   return {
-    name: override.name ?? record.name_en,
+    name,
     primaryMuscle,
     secondaryMuscles,
-    splitCategory: override.splitCategory ?? splitForMuscle(primaryMuscle),
+    // Push/Pull/Legs only describes strength work.
+    splitCategory: override.splitCategory ?? (category === "STRENGTH" ? splitForMuscle(primaryMuscle) : "OTHER"),
+    category,
     movementPattern,
     equipment,
+    trackingType: assignTrackingType({ slug: slugify(name), equipment, category }),
     difficulty,
   };
 }

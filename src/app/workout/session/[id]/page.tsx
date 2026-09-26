@@ -23,7 +23,15 @@ export default async function ActiveWorkoutPage({ params }: { params: Promise<{ 
         orderBy: { orderIndex: "asc" },
         include: {
           exercise: {
-            select: { id: true, name: true, slug: true, primaryMuscle: true, secondaryMuscles: true, quickCue: true },
+            select: {
+              id: true,
+              name: true,
+              slug: true,
+              primaryMuscle: true,
+              secondaryMuscles: true,
+              quickCue: true,
+              trackingType: true,
+            },
           },
           setLogs: { orderBy: { setNumber: "asc" } },
         },
@@ -51,6 +59,8 @@ export default async function ActiveWorkoutPage({ params }: { params: Promise<{ 
         setNumber: s.setNumber,
         weight: s.weight,
         reps: s.reps,
+        durationSeconds: s.durationSeconds,
+        distanceMeters: s.distanceMeters,
       })),
       previousPerformance: await getPreviousPerformance(userId, sessionExercise.exerciseId, workoutSession.id).then(
         (p) => (p ? { performedAt: p.performedAt.toISOString(), sets: p.sets } : null)

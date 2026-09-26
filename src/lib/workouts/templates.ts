@@ -255,3 +255,13 @@ export const WORKOUT_TEMPLATES: WorkoutTemplate[] = [
     ],
   },
 ];
+
+/** Whether a workout was built by the user or applied from a preset program (Workout.sourceTemplateId). */
+export function workoutOrigin(
+  sourceTemplateId: string | null
+): { kind: "custom" } | { kind: "template"; templateName: string } {
+  if (!sourceTemplateId) return { kind: "custom" };
+  const template = WORKOUT_TEMPLATES.find((t) => t.id === sourceTemplateId);
+  // A program since removed from the catalog is still a template workout - just without its name.
+  return { kind: "template", templateName: template?.name ?? "Preset program" };
+}

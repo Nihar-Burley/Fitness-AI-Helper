@@ -6,9 +6,12 @@ import { auth } from "@/lib/auth";
 import { prisma } from "@/lib/prisma";
 import { getExerciseProgress } from "@/lib/progress/exerciseProgress";
 import { computeProgressionSuggestion } from "@/lib/progress/progressionSuggestion";
+import { PROGRESS_METRIC_LABELS, formatDuration, formatSet, type SetMeasurement } from "@/lib/exercises/trackingType";
+import type { TrackingType } from "@prisma/client";
 import { StrengthChart } from "@/components/progress/StrengthChart";
 import { EmptyState } from "@/components/ui/empty-state";
 import { Card } from "@/components/ui/card";
+import { finalizeStaleSessions } from "@/lib/workouts/unfinishedSessions";
 
 export async function generateMetadata({
   params,
@@ -28,10 +31,15 @@ export default async function ExerciseProgressPage({ params }: { params: Promise
   const session = await auth();
   const userId = session!.user.id;
 
-  const exercise = await prisma.exercise.findUnique({ where: { slug }, select: { id: true, name: true } });
+  const exercise = await prisma.exercise.findUnique({
+    where: { slug },
+    select: { id: true, name: true, trackingType: true },
+  });
   if (!exercise) notFound();
 
-  const progress = await getExerciseProgress(userId, exercise.id);
+  await finalizeStaleSessions(userId);
+  const progress = await getExerciseProgress(userId, exercise.id, exercise.trackingType);
+  const metric = PROGRESS_METRIC_LABELS[exercise.trackingType];
 
   return (
     <div className="mx-auto max-w-2xl">
@@ -49,22 +57,24 @@ export default async function ExerciseProgressPage({ params }: { params: Promise
       ) : (
         <>
           <div className="mt-5 grid grid-cols-2 gap-3 sm:grid-cols-4">
-            <Stat label="Best weight" value={`${progress.bestWeight} kg`} />
-            <Stat label="Best reps" value={String(progress.bestReps)} />
-            <Stat label="Est. 1RM" value={`${progress.bestEstimated1RM} kg`} />
+            {statsFor(exercise.trackingType, progress).map((stat) => (
+              <Stat key={stat.label} label={stat.label} value={stat.value} />
+            ))}
             <Stat label="Sessions" value={String(progress.sessionsCount)} />
           </div>
 
           <section className="mt-6">
-            <h2 className="mb-3 text-lg font-semibold text-foreground">Strength Trend</h2>
-            <StrengthChart data={progress.history} />
+            <h2 className="mb-3 text-lg font-semibold text-foreground">{metric.label} Trend</h2>
+            <StrengthChart data={progress.history} metricLabel={metric.label} unit={metric.unit} />
           </section>
 
           {(() => {
             const suggestion = computeProgressionSuggestion(
               progress.lastSessionSets,
-              progress.lastSessionRepRange.min,
-              progress.lastSessionRepRange.max
+              progress.lastSessionTargetRange.min,
+              progress.lastSessionTargetRange.max,
+              2.5,
+              exercise.trackingType
             );
             if (!suggestion) return null;
             return (
@@ -74,11 +84,11 @@ export default async function ExerciseProgressPage({ params }: { params: Promise
                   Suggested next target
                 </p>
                 <p className="mt-1 text-lg font-bold text-foreground">
-                  {suggestion.suggestedWeight} kg &times; {suggestion.suggestedReps}
+                  {formatSet(suggestion.suggested, exercise.trackingType)}
                 </p>
                 <p className="mt-1 text-sm text-foreground/80">{suggestion.rationale}</p>
                 <p className="mt-2 text-xs text-muted-foreground">
-                  Based on your last session: {suggestion.basis.weight} kg &times; {suggestion.basis.reps}. This is
+                  Based on your last session: {formatSet(suggestion.basis, exercise.trackingType)}. This is
                   only a suggestion - adjust it freely when you log your next set.
                 </p>
               </section>
@@ -87,14 +97,47 @@ export default async function ExerciseProgressPage({ params }: { params: Promise
 
           {progress.lastPerformed && (
             <p className="mt-4 text-sm text-muted-foreground">
-              Last performed {format(progress.lastPerformed, "d MMMM yyyy")} &middot; Total volume{" "}
-              {progress.totalVolume.toLocaleString()} kg
+              Last performed {format(progress.lastPerformed, "d MMMM yyyy")}
+              {progress.totalVolume > 0 && <> &middot; Total volume {progress.totalVolume.toLocaleString()} kg</>}
             </p>
           )}
         </>
       )}
     </div>
   );
+}
+
+/** Headline stats for the exercise, in its own terms - est. 1RM means nothing for a plank. */
+function statsFor(
+  trackingType: TrackingType,
+  progress: { bestSet: SetMeasurement; bestValue: number; heaviestLoad: number }
+): { label: string; value: string }[] {
+  const best = { label: "Best set", value: formatSet(progress.bestSet, trackingType) };
+  switch (trackingType) {
+    case "WEIGHT_REPS":
+      return [
+        { label: "Heaviest weight", value: `${progress.heaviestLoad} kg` },
+        best,
+        { label: "Est. 1RM", value: `${progress.bestValue} kg` },
+      ];
+    case "BODYWEIGHT_REPS":
+      return [
+        { label: "Most reps", value: String(progress.bestValue) },
+        best,
+        { label: "Most added", value: progress.heaviestLoad > 0 ? `+${progress.heaviestLoad} kg` : "-" },
+      ];
+    case "ASSISTED_BODYWEIGHT":
+      return [{ label: "Most reps", value: String(progress.bestValue) }, best];
+    case "DURATION":
+      return [{ label: "Longest time", value: formatDuration(progress.bestValue) }, best];
+    case "WEIGHT_DISTANCE":
+      return [{ label: "Heaviest load", value: `${progress.bestValue} kg` }, best];
+    case "TIME_DISTANCE":
+      return [
+        { label: "Longest distance", value: progress.bestValue > 0 ? `${progress.bestValue} km` : "-" },
+        best,
+      ];
+  }
 }
 
 function Stat({ label, value }: { label: string; value: string }) {

@@ -1,8 +1,10 @@
+import type { TrackingType } from "@prisma/client";
 import { prisma } from "@/lib/prisma";
-import { estimateOneRepMax } from "./calculations";
+import { bestSetOf } from "@/lib/exercises/trackingType";
 
-/** The best (highest estimated-1RM) set the user has ever logged for an exercise, across all sessions. */
-export async function getAllTimeBestSet(userId: string, exerciseId: string) {
+/** The best set the user has ever logged for an exercise, across all sessions, by the exercise's
+ * tracking type (highest est. 1RM, most reps, longest hold, heaviest carry). */
+export async function getAllTimeBestSet(userId: string, exerciseId: string, trackingType: TrackingType) {
   const setLogs = await prisma.setLog.findMany({
     where: {
       sessionExercise: {
@@ -10,12 +12,8 @@ export async function getAllTimeBestSet(userId: string, exerciseId: string) {
         session: { userId },
       },
     },
-    select: { weight: true, reps: true },
+    select: { weight: true, reps: true, durationSeconds: true, distanceMeters: true },
   });
 
-  if (setLogs.length === 0) return null;
-
-  return setLogs.reduce((best, set) =>
-    estimateOneRepMax(set.weight, set.reps) > estimateOneRepMax(best.weight, best.reps) ? set : best
-  );
+  return bestSetOf(setLogs, trackingType);
 }

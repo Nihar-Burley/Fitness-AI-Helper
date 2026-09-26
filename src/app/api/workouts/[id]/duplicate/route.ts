@@ -20,6 +20,7 @@ export async function POST(request: Request, { params }: { params: Promise<{ id:
         name: `${original.name} (Copy)`,
         description: original.description,
         dayLabel: original.dayLabel,
+        sourceTemplateId: original.sourceTemplateId,
         exercises: {
           create: exercises.map((e) => ({
             exerciseId: e.exerciseId,

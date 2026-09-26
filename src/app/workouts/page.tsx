@@ -8,6 +8,7 @@ import { EmptyState } from "@/components/ui/empty-state";
 import { Magnetic } from "@/components/ui/magnetic";
 import { estimateWorkoutMinutes } from "@/lib/workouts/estimate";
 import { WorkoutListItem } from "@/components/workout/WorkoutListItem";
+import { workoutOrigin } from "@/lib/workouts/templates";
 
 export const metadata: Metadata = {
   title: "My Workouts",
@@ -75,6 +76,7 @@ export default async function WorkoutsPage() {
                   dayLabel: workout.dayLabel,
                   exerciseCount: workout.exercises.length,
                   estimatedMinutes: estimateWorkoutMinutes(workout.exercises),
+                  origin: workoutOrigin(workout.sourceTemplateId),
                 }}
               />
             </li>

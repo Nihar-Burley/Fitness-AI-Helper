@@ -5,13 +5,14 @@ import { CSS } from "@dnd-kit/utilities";
 import { GripVertical, ChevronUp, ChevronDown, Pencil, ArrowLeftRight, Trash2 } from "lucide-react";
 import Link from "next/link";
 import { MUSCLE_LABELS } from "@/lib/exercises/taxonomy";
-import type { MuscleGroup } from "@prisma/client";
+import type { MuscleGroup, TrackingType } from "@prisma/client";
+import { formatTarget } from "@/lib/exercises/trackingType";
 import { Button } from "@/components/ui/button";
 import { cn } from "@/lib/utils";
 
 export interface WorkoutExerciseRowData {
   id: string;
-  exercise: { id: string; name: string; slug: string; primaryMuscle: MuscleGroup };
+  exercise: { id: string; name: string; slug: string; primaryMuscle: MuscleGroup; trackingType: TrackingType };
   targetSets: number;
   targetRepMin: number;
   targetRepMax: number;
@@ -68,9 +69,7 @@ export function WorkoutExerciseRow({
           </p>
           <p className="text-xs text-muted-foreground">{MUSCLE_LABELS[item.exercise.primaryMuscle]}</p>
           <p className="mt-1 text-sm text-foreground/80">
-            {item.targetSets} &times; {item.targetRepMin}
-            {item.targetRepMax !== item.targetRepMin ? `-${item.targetRepMax}` : ""}
-            {item.targetWeight ? ` @ ${item.targetWeight}kg` : ""} &middot; Rest {item.restSeconds}s
+            {formatTarget(item, item.exercise.trackingType)} &middot; Rest {item.restSeconds}s
           </p>
         </div>
 

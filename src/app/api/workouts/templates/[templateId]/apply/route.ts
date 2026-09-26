@@ -39,6 +39,7 @@ export async function POST(request: Request, { params }: { params: Promise<{ tem
           name: templateWorkout.name,
           dayLabel: templateWorkout.dayLabel,
           description: `From template: ${template.name}`,
+          sourceTemplateId: template.id,
           exercises: { create: exerciseRows },
         },
       });

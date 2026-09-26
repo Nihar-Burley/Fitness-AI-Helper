@@ -154,8 +154,10 @@ async function write(planned: PlannedExercise[]) {
         primaryMuscle: p.data.primaryMuscle,
         secondaryMuscles: p.data.secondaryMuscles,
         splitCategory: p.data.splitCategory,
+        category: p.data.category,
         movementPattern: p.data.movementPattern,
         equipment: p.data.equipment,
+        trackingType: p.data.trackingType,
         difficulty: p.data.difficulty,
       };
       const text = {

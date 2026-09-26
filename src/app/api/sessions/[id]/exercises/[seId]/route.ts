@@ -3,11 +3,12 @@ import { z } from "zod";
 import { prisma } from "@/lib/prisma";
 import { requireUserId, handleApiError } from "@/lib/api/guard";
 import { getOwnedSessionExerciseOrThrow } from "@/lib/workouts/sessionOwnership";
+import { TARGET_AMOUNT_MAX } from "@/lib/validation/workouts";
 
 const patchSchema = z.object({
   targetSets: z.number().int().min(1).max(20).optional(),
-  targetRepMin: z.number().int().min(1).max(100).optional(),
-  targetRepMax: z.number().int().min(1).max(100).optional(),
+  targetRepMin: z.number().int().min(1).max(TARGET_AMOUNT_MAX).optional(),
+  targetRepMax: z.number().int().min(1).max(TARGET_AMOUNT_MAX).optional(),
   targetWeight: z.number().min(0).max(2000).nullable().optional(),
   restSeconds: z.number().int().min(0).max(900).optional(),
   notes: z.string().trim().max(300).nullable().optional(),

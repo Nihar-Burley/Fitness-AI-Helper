@@ -3,6 +3,7 @@ import { prisma } from "@/lib/prisma";
 import { requireUserId, handleApiError, ApiError } from "@/lib/api/guard";
 import { getOwnedWorkoutOrThrow } from "@/lib/workouts/ownership";
 import { startSessionSchema } from "@/lib/validation/sessions";
+import { finalizeStaleSessions } from "@/lib/workouts/unfinishedSessions";
 
 export async function POST(request: Request, { params }: { params: Promise<{ id: string }> }) {
   try {
@@ -20,6 +21,9 @@ export async function POST(request: Request, { params }: { params: Promise<{ id:
       const existing = await prisma.workoutSession.findUnique({ where: { clientId: parsed.data.clientId } });
       if (existing) return NextResponse.json({ session: existing }, { status: 200 });
     }
+
+    // Close out sessions abandoned long ago so their sets reach progress and history.
+    await finalizeStaleSessions(userId);
 
     const exercises = await prisma.workoutExercise.findMany({
       where: { workoutId: id },

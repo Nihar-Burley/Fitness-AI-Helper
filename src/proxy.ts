@@ -1,11 +1,14 @@
 import { NextResponse } from "next/server";
 import { auth } from "@/lib/auth";
+import { DEFAULT_POST_LOGIN_PATH } from "@/lib/auth/postLoginRedirect";
 
 const PROTECTED_PREFIXES = ["/workouts", "/workout/", "/history", "/progress", "/profile", "/admin"];
 // Browsing the preset template catalog needs no account - only *applying* one (a separate,
 // already-auth-guarded API route) does. Carved out of "/workouts" so the home page can link
 // guests straight into it, same as "/exercises" already works without sign-in.
 const PUBLIC_EXCEPTIONS = ["/workouts/templates"];
+// Sign-in/sign-up forms are pointless once signed in - send the user to their workouts instead.
+const GUEST_ONLY_PATHS = ["/login", "/register"];
 
 function buildCsp(nonce: string) {
   return [
@@ -38,6 +41,12 @@ export default auth((req) => {
     const loginUrl = new URL("/login", req.nextUrl.origin);
     loginUrl.searchParams.set("callbackUrl", pathname);
     const res = NextResponse.redirect(loginUrl);
+    res.headers.set("Content-Security-Policy", csp);
+    return res;
+  }
+
+  if (req.auth && GUEST_ONLY_PATHS.includes(pathname)) {
+    const res = NextResponse.redirect(new URL(DEFAULT_POST_LOGIN_PATH, req.nextUrl.origin));
     res.headers.set("Content-Security-Policy", csp);
     return res;
   }

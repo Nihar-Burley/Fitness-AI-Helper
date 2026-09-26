@@ -9,7 +9,7 @@ test.describe("Core retention loop", () => {
     await page.getByLabel("Email").fill(email);
     await page.getByLabel("Password").fill("TestPassword123!");
     await page.getByRole("button", { name: "Create account" }).click();
-    await expect(page).toHaveURL("/");
+    await expect(page).toHaveURL("/workouts");
 
     await page.goto("/workouts/new");
     await page.getByLabel("Workout name").fill("E2E Push Day");

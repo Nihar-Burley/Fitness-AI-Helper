@@ -16,6 +16,8 @@ import {
   PersonStanding,
   Waves,
   RectangleHorizontal,
+  StretchHorizontal,
+  HeartPulse,
   type LucideIcon,
 } from "lucide-react";
 
@@ -34,6 +36,8 @@ export const MOVEMENT_DIAGRAM: Record<MovementPattern, MovementDiagramConfig> = 
   CARRY: { icon: MoveHorizontal, verb: "Carry forward" },
   ISOLATION: { icon: RotateCw, verb: "Isolate & curl" },
   CORE: { icon: Anchor, verb: "Brace & hold" },
+  MOBILITY: { icon: StretchHorizontal, verb: "Ease into the stretch" },
+  CARDIO: { icon: HeartPulse, verb: "Keep a steady pace" },
 };
 
 /** A plain-English one-liner per movement pattern - the icon+verb pairing above is decorative,
@@ -49,6 +53,8 @@ export const MOVEMENT_PATTERN_DESCRIPTIONS: Record<MovementPattern, string> = {
   CARRY: "Hold the weight and walk, keeping your torso braced and upright.",
   ISOLATION: "Move a single joint through its range while the rest of your body stays still.",
   CORE: "Brace your core and resist or control movement through your midsection.",
+  MOBILITY: "Move into a comfortable stretch and hold it, breathing slowly, without forcing the range.",
+  CARDIO: "Work continuously at a sustainable effort to train your heart and lungs.",
 };
 
 export const EQUIPMENT_ICON: Record<Equipment, LucideIcon> = {

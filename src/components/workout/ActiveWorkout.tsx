@@ -4,7 +4,7 @@ import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { useRouter } from "next/navigation";
 import Link from "next/link";
 import { motion, AnimatePresence } from "motion/react";
-import { ChevronLeft, ChevronRight, SkipForward, Pencil, ArrowLeftRight, CheckCheck, Trophy, Loader2 } from "lucide-react";
+import { ChevronLeft, ChevronRight, SkipForward, Pencil, ArrowLeftRight, CheckCheck, Trophy, Loader2, Plus, Minus } from "lucide-react";
 import { toast } from "sonner";
 import { MuscleMap } from "@/components/muscle-map/MuscleMap";
 import { PreviousPerformanceCard, type PreviousPerformanceData } from "./PreviousPerformanceCard";
@@ -13,6 +13,7 @@ import { EditPrescriptionSheet, type Prescription } from "./EditPrescriptionShee
 import { PrCelebration } from "./PrCelebration";
 import { Button } from "@/components/ui/button";
 import { NumberStepper } from "./NumberStepper";
+import { HoldTimer } from "./HoldTimer";
 import {
   AlertDialog,
   AlertDialogAction,
@@ -28,17 +29,23 @@ import { syncManager } from "@/lib/offline/syncManager";
 import { track } from "@/lib/analytics/track";
 import { SyncStatusBadge } from "@/components/offline/SyncStatusBadge";
 import { cn } from "@/lib/utils";
-import type { MuscleGroup } from "@prisma/client";
+import {
+  TRACKING_FIELDS,
+  formatSet,
+  inputsFromMeasurement,
+  formatTarget,
+  measurementFromInputs,
+  type SetMeasurement,
+} from "@/lib/exercises/trackingType";
+import type { MuscleGroup, TrackingType } from "@prisma/client";
 
 /** Distinguishes a real server-side rejection (bad payload, auth, 5xx) from an actual
  * connectivity failure - only the latter should go into the offline retry queue silently. */
 class ServerRejectedError extends Error {}
 
-export interface ActiveSetLog {
+export interface ActiveSetLog extends SetMeasurement {
   id: string;
   setNumber: number;
-  weight: number;
-  reps: number;
   pending?: boolean;
 }
 
@@ -51,6 +58,7 @@ export interface ActiveSessionExercise {
     primaryMuscle: MuscleGroup;
     secondaryMuscles: MuscleGroup[];
     quickCue: string;
+    trackingType: TrackingType;
   };
   targetSets: number;
   targetRepMin: number;
@@ -61,11 +69,10 @@ export interface ActiveSessionExercise {
   previousPerformance: PreviousPerformanceData | null;
 }
 
-export interface UnseenPr {
+export interface UnseenPr extends SetMeasurement {
   id: string;
   exerciseName: string;
-  weight: number;
-  reps: number;
+  trackingType: TrackingType;
 }
 
 interface PrQueueItem {
@@ -73,8 +80,8 @@ interface PrQueueItem {
   message: string;
 }
 
-function formatPrMessage(exerciseName: string, weight: number, reps: number) {
-  return `New PR! ${exerciseName}: ${weight}kg × ${reps}`;
+function formatPrMessage(exerciseName: string, set: SetMeasurement, trackingType: TrackingType) {
+  return `New PR! ${exerciseName}: ${formatSet(set, trackingType)}`;
 }
 
 export function ActiveWorkout({
@@ -95,9 +102,13 @@ export function ActiveWorkout({
     const firstIncomplete = initialExercises.findIndex((e) => e.setLogs.length < e.targetSets);
     return firstIncomplete === -1 ? 0 : firstIncomplete;
   });
-  const [weight, setWeight] = useState("");
-  const [reps, setReps] = useState("");
-  const [repsInvalid, setRepsInvalid] = useState(false);
+  // "load" is kg (weight, added weight, or assistance) and "amount" is reps, seconds, or meters,
+  // depending on the exercise's tracking type - see TRACKING_FIELDS.
+  const [load, setLoad] = useState("");
+  const [amount, setAmount] = useState("");
+  // Bodyweight reps and holds only ask for reps/time; added weight sits behind a toggle.
+  const [showLoad, setShowLoad] = useState(true);
+  const [inputError, setInputError] = useState<string | null>(null);
   const [editingPrescription, setEditingPrescription] = useState(false);
   // Queued, not a single slot - multiple PRs achieved in quick succession (e.g. two exercises
   // in a row) play one at a time instead of the later one clobbering the earlier one's animation
@@ -105,7 +116,7 @@ export function ActiveWorkout({
   // refresh that interrupts the celebration before it finishes still gets to show it once more -
   // only a PR that actually finished its animation (and got marked seen below) is gone for good.
   const [prQueue, setPrQueue] = useState<PrQueueItem[]>(() =>
-    initialPrQueue.map((pr) => ({ id: pr.id, message: formatPrMessage(pr.exerciseName, pr.weight, pr.reps) }))
+    initialPrQueue.map((pr) => ({ id: pr.id, message: formatPrMessage(pr.exerciseName, pr, pr.trackingType) }))
   );
   // Stable across renders (unlike an inline arrow) - the rest timer re-renders this component
   // every second, and PrCelebration's animation effect used to depend on this identity, so it
@@ -127,6 +138,8 @@ export function ActiveWorkout({
   const [gymRoot, setGymRoot] = useState<HTMLDivElement | null>(null);
 
   const current = exercises[currentIndex];
+  const trackingType = current.exercise.trackingType;
+  const fields = TRACKING_FIELDS[trackingType];
 
   useEffect(() => {
     track("workout_started", { sessionId });
@@ -137,11 +150,17 @@ export function ActiveWorkout({
   useEffect(() => {
     const nextSet = current.setLogs.length + 1;
     const lastLogged = current.setLogs[current.setLogs.length - 1];
-    const defaultWeight = lastLogged?.weight ?? current.targetWeight ?? current.previousPerformance?.sets[0]?.weight;
-    const defaultReps = lastLogged?.reps ?? current.previousPerformance?.sets[0]?.reps ?? current.targetRepMin;
-    setWeight(defaultWeight != null ? String(defaultWeight) : "");
-    setReps(nextSet <= current.targetSets ? String(defaultReps) : "");
-    setRepsInvalid(false);
+    const previousFirst = current.previousPerformance?.sets[0];
+    // Defaults are in the inputs' units (e.g. km and minutes for cardio), not the stored ones.
+    const lastInputs = lastLogged ? inputsFromMeasurement(trackingType, lastLogged) : null;
+    const previousInputs = previousFirst ? inputsFromMeasurement(trackingType, previousFirst) : null;
+    const targetLoad = fields.loadField === "weight" ? current.targetWeight : null;
+    const defaultLoad = lastInputs?.load ?? targetLoad ?? previousInputs?.load;
+    const defaultAmount = lastInputs?.amount || previousInputs?.amount || current.targetRepMin;
+    setLoad(defaultLoad ? String(defaultLoad) : "");
+    setShowLoad(!fields.loadHiddenByDefault || Boolean(defaultLoad && defaultLoad > 0));
+    setAmount(nextSet <= current.targetSets ? String(defaultAmount) : "");
+    setInputError(null);
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [currentIndex]);
 
@@ -176,29 +195,36 @@ export function ActiveWorkout({
   const allDone = useMemo(() => exercises.every((e) => e.setLogs.length >= e.targetSets), [exercises]);
 
   const handleCompleteSet = async () => {
-    const weightNum = Number(weight) || 0;
-    const repsNum = Number(reps) || 0;
-    if (repsNum <= 0) {
-      setRepsInvalid(true);
+    const loadNum = showLoad ? Number(load) || 0 : 0;
+    const amountNum = Number(amount) || 0;
+    if (amountNum <= 0) {
+      setInputError(`Enter ${fields.amountNoun} to complete this set`);
       return;
     }
-    setRepsInvalid(false);
+    if (!fields.loadOptional && loadNum <= 0) {
+      setInputError("Enter the weight to complete this set");
+      return;
+    }
+    setInputError(null);
 
     const clientId = crypto.randomUUID();
     const setNumber = current.setLogs.length + 1;
-    const optimisticSet: ActiveSetLog = { id: clientId, setNumber, weight: weightNum, reps: repsNum, pending: true };
+    const measurement = measurementFromInputs(trackingType, loadNum, amountNum);
+    const optimisticSet: ActiveSetLog = { id: clientId, setNumber, ...measurement, pending: true };
 
     setExercises((prev) =>
       prev.map((e) => (e.id === current.id ? { ...e, setLogs: [...e.setLogs, optimisticSet] } : e))
     );
-    setTimer({ total: current.restSeconds, remaining: current.restSeconds, paused: false });
+    // Stretch flows and cardio are often prescribed with no rest - don't flash an empty timer.
+    if (current.restSeconds > 0) {
+      setTimer({ total: current.restSeconds, remaining: current.restSeconds, paused: false });
+    }
 
     const payload = {
       sessionId,
       sessionExerciseId: current.id,
       setNumber,
-      weight: weightNum,
-      reps: repsNum,
+      ...measurement,
       clientId,
     };
 
@@ -223,7 +249,7 @@ export function ActiveWorkout({
       );
       track("set_completed", { exerciseId: current.exercise.id });
       if (data.isNewPr && data.personalRecordId) {
-        const message = formatPrMessage(current.exercise.name, weightNum, repsNum);
+        const message = formatPrMessage(current.exercise.name, measurement, trackingType);
         setPrQueue((prev) => [...prev, { id: data.personalRecordId as string, message }]);
         track("pr_achieved", { exerciseId: current.exercise.id });
       }
@@ -380,14 +406,12 @@ export function ActiveWorkout({
           </p>
 
           <div className="mt-4">
-            <PreviousPerformanceCard data={current.previousPerformance} />
+            <PreviousPerformanceCard data={current.previousPerformance} trackingType={trackingType} />
           </div>
 
           <div className="mt-4">
             <p className="mb-2 text-sm font-semibold text-foreground/90">
-              Target: {current.targetSets} &times; {current.targetRepMin}
-              {current.targetRepMax !== current.targetRepMin ? `-${current.targetRepMax}` : ""}
-              {current.targetWeight ? ` @ ${current.targetWeight}kg` : ""}
+              Target: {formatTarget(current, trackingType)}
             </p>
             <ul className="flex flex-col gap-1">
               {current.setLogs.map((set) => (
@@ -396,7 +420,7 @@ export function ActiveWorkout({
                   className="flex items-center justify-between rounded-lg bg-card px-3 py-2 text-foreground"
                 >
                   <span>
-                    Set {set.setNumber}: {set.weight} kg &times; {set.reps}
+                    Set {set.setNumber}: {formatSet(set, trackingType)}
                   </span>
                   <span>
                     {set.pending ? (
@@ -413,32 +437,63 @@ export function ActiveWorkout({
           {current.setLogs.length < current.targetSets ? (
             <div className="mt-4 rounded-xl bg-card p-4">
               <p className="mb-2 text-sm font-semibold text-foreground/90">Set {current.setLogs.length + 1}</p>
-              <div className="flex gap-3">
-                <NumberStepper
-                  id="active-weight"
-                  label="Weight (kg)"
-                  value={weight}
-                  onChange={setWeight}
-                  step={2.5}
-                  decimals={2}
-                  className="flex-1"
+              {fields.hasTimer && (
+                <HoldTimer
+                  key={`${current.id}-${current.setLogs.length}`}
+                  label={fields.amountUnit === "min" ? "session" : "hold"}
+                  targetSeconds={current.targetRepMin * fields.amountScale}
+                  onStop={(seconds) => {
+                    const inUnits = seconds / fields.amountScale;
+                    setAmount(String(Math.round(inUnits * 10 ** fields.amountDecimals) / 10 ** fields.amountDecimals));
+                    setInputError(null);
+                  }}
                 />
+              )}
+              <div className={cn("flex gap-3", fields.hasTimer && "mt-3")}>
+                {showLoad && (
+                  <NumberStepper
+                    id="active-weight"
+                    label={fields.loadLabel}
+                    value={load}
+                    onChange={(value) => {
+                      setLoad(value);
+                      setInputError(null);
+                    }}
+                    step={fields.loadStep}
+                    decimals={2}
+                    className="flex-1"
+                  />
+                )}
                 <NumberStepper
                   id="active-reps"
-                  label="Reps"
-                  value={reps}
+                  label={fields.amountLabel}
+                  value={amount}
                   onChange={(value) => {
-                    setReps(value);
-                    setRepsInvalid(false);
+                    setAmount(value);
+                    setInputError(null);
                   }}
-                  step={1}
-                  decimals={0}
+                  step={fields.amountStep}
+                  decimals={fields.amountDecimals}
                   className="flex-1"
                 />
               </div>
-              {repsInvalid && (
+              {fields.loadHiddenByDefault && (
+                <button
+                  type="button"
+                  onClick={() => {
+                    if (showLoad) setLoad("");
+                    setShowLoad(!showLoad);
+                    setInputError(null);
+                  }}
+                  className="mt-2 inline-flex min-h-9 items-center gap-1 text-sm font-medium text-primary underline-offset-2 hover:underline"
+                >
+                  {showLoad ? <Minus className="size-3.5" aria-hidden /> : <Plus className="size-3.5" aria-hidden />}
+                  {showLoad ? "Remove added weight" : "Add weight (vest, belt, plate)"}
+                </button>
+              )}
+              {inputError && (
                 <p role="alert" className="mt-2 text-sm font-medium text-destructive">
-                  Enter reps to complete this set
+                  {inputError}
                 </p>
               )}
               <Button size="lg" className="mt-3 w-full" onClick={handleCompleteSet}>
@@ -540,6 +595,7 @@ export function ActiveWorkout({
       {editingPrescription && (
         <EditPrescriptionSheet
           exerciseName={current.exercise.name}
+          trackingType={trackingType}
           initial={{
             targetSets: current.targetSets,
             targetRepMin: current.targetRepMin,

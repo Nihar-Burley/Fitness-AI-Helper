@@ -58,8 +58,8 @@ Postgres on 5432).
 
 ```bash
 npm run db:migrate                 # applies prisma/migrations
-npm run db:seed                    # seeds the 144 hand-authored exercises + (in development) a demo account
-npm run db:import-repdb-exercises  # adds 255 more exercises from the RepDB dataset (~400 total)
+npm run db:seed                    # seeds the 153 hand-authored exercises (incl. machine cardio) + a dev demo account
+npm run db:import-repdb-exercises  # adds 282 exercises from the RepDB dataset, incl. stretches (435 total)
 npm run db:seed-repdb              # attaches RepDB demonstration images to the hand-authored exercises
 ```
 
@@ -113,7 +113,7 @@ Never commit `.env` - it's git-ignored. `.env.example` is the template.
 | `npm run db:migrate` | `prisma migrate dev` |
 | `npm run db:seed` | Seed the exercise catalog (+ demo user outside production) |
 | `npm run db:seed-repdb` | Idempotently upsert RepDB exercise demonstration images (see Credits) |
-| `npm run db:import-repdb-exercises` | Idempotently import the 255 extra RepDB exercises with their coaching text (`-- --check` validates without touching the DB) |
+| `npm run db:import-repdb-exercises` | Idempotently import the 282 RepDB exercises with their coaching text (`-- --check` validates without touching the DB) |
 | `npm run db:studio` | Prisma Studio, for browsing the database |
 
 ## Architecture
@@ -137,7 +137,7 @@ prisma/
   seed-data/             # the 144 hand-authored exercises, grouped by muscle
   seed.ts
 data/
-  repdb-exercise-coaching/ # coaching text for the 255 RepDB-imported exercises, one file per muscle area
+  repdb-exercise-coaching/ # coaching text for the 282 RepDB-imported exercises, one file per area
 scripts/                # RepDB image import, name mapping, and exercise import (see Credits)
 e2e/                    # Playwright specs (guest browsing, full core loop, mobile layout)
 tests/integration/       # API route integration tests against a real Postgres instance
@@ -151,8 +151,24 @@ tests/integration/       # API route integration tests against a real Postgres i
   moment a workout is started. Deleting or editing a `WorkoutExercise` (or even the whole
   `Workout`) never touches past sessions - `SessionExercise` stores its own copy of the exercise
   name and prescription, and only references the exercise for display/substitution linkage.
+- **Exercise.trackingType** decides how sets are measured, all in `src/lib/exercises/trackingType.ts`:
+
+  | Type | Logged as | PR | Counts toward volume |
+  |---|---|---|---|
+  | `WEIGHT_REPS` | kg × reps | estimated 1RM (Epley) | yes |
+  | `BODYWEIGHT_REPS` | reps, optional added kg | most reps, then more added kg | added kg only |
+  | `ASSISTED_BODYWEIGHT` | reps, kg = assistance | most reps, then *less* assistance | no |
+  | `DURATION` | seconds (`SetLog.durationSeconds`), optional kg | longest hold | no |
+  | `WEIGHT_DISTANCE` | kg × meters (`SetLog.distanceMeters`) | heaviest load, then distance | no |
+  | `TIME_DISTANCE` | minutes + optional km (stored as seconds / meters) | longest distance, then fastest time | no |
+
+  A workout's target range (`targetRepMin/Max`) is read in the type's unit (reps, seconds, or
+  meters), and newly added exercises get type-appropriate defaults (e.g. a plank starts at
+  30-45 s). Timed holds get a start/stop hold timer in the active workout. Types are assigned by
+  `assignTrackingType` (explicit lists for holds, carries, and assisted machines; no-external-load
+  equipment means bodyweight reps) and can be changed per exercise in the admin editor.
 - **PersonalRecord** rows are created automatically the moment a set beats the user's previous
-  best estimated 1RM for that exercise (Epley formula) - see `src/lib/progress/calculations.ts`.
+  best for that exercise, by its tracking type - see `src/lib/progress/calculations.ts`.
 - Exercise substitution supports curated links (`ExerciseSubstitute`, seeded for the most common
   exercises) with an algorithmic fallback (same primary muscle + movement pattern, different
   equipment) so every exercise always has actionable alternatives.
@@ -173,11 +189,13 @@ Set logging, session start, and session completion all go through `src/lib/offli
 
 ## Known limitations / remaining configuration
 
-- **Exercise media**: 365 of the 399 exercises have a real demonstration image (start/peak or a
-  single still) from the RepDB free exercise dataset: all 255 imported exercises, plus 110 of the
-  144 hand-authored ones. See Credits below and `npm run db:seed-repdb`. No demo *video* is
-  configured yet (no CDN/object storage; RepDB's looping animations are paid-tier only), so the
-  remaining 34 exercises (and video generally) still show the "demonstration video coming soon"
+- **Exercise media**: 392 of the 435 exercises have a real demonstration image (start/peak or a
+  single still) from the RepDB free exercise dataset: all 282 imported exercises, plus 110 of the
+  153 hand-authored ones. See Credits below and `npm run db:seed-repdb`. The 9 hand-authored
+  machine-cardio exercises (treadmill, bikes, rower, elliptical, stair climber, sled push) have no
+  image - RepDB has no machine cardio - and use the illustrated fallback card. No demo *video* is
+  configured yet (no CDN/object storage; RepDB's looping animations are paid-tier only), so those
+  43 exercises (and video generally) still show the "demonstration video coming soon"
   placeholder. The `ExerciseMedia` table and `MEDIA_BASE_URL` env var support wiring a real video
   pipeline the same way; no domain-model changes needed.
 - **Apple sign-in**: env vars are documented and the provider list in `src/lib/auth.ts` is
@@ -195,13 +213,18 @@ Set logging, session start, and session completion all go through `src/lib/offli
   `NEXT_PUBLIC_SPLINE_EXERCISE_SCENE_URL` is set - none of this is licensed anatomical art, and
   AGENT.md explicitly allows that as an interim media contract; swapping in real anatomical
   art/scenes later doesn't require any changes to the `Exercise` domain model.
-- **Catalog size**: 399 exercises - 144 hand-authored in `prisma/seed-data` plus 255 imported
-  from RepDB by `scripts/import-repdb-exercises.ts`. The import skips RepDB records that duplicate
-  an existing exercise, plus stretches and cardio, which don't fit sets x reps x weight logging;
-  every skip and its reason is listed in `scripts/repdb-exercise-mapping.ts`.
+- **Catalog size and sections**: 435 exercises in three sections (`Exercise.category`): 398
+  Strength, 23 Mobility & Stretching, 14 Cardio. 153 are hand-authored in `prisma/seed-data`
+  (including the 9 machine-cardio exercises in `cardio.ts`) and 282 are imported from RepDB by
+  `scripts/import-repdb-exercises.ts`. The import skips RepDB records that duplicate an existing
+  exercise and two neck rehab drills; every skip and its reason is listed in
+  `scripts/repdb-exercise-mapping.ts`. Push/Pull/Legs only subdivides Strength - mobility and cardio
+  use split "Other" and are browsed by section tab, or by searching words like "stretch" or
+  "cardio". Workouts have no separate warm-up/cool-down blocks yet; stretches and cardio are placed
+  by ordering them first or last, and default to short rest (stretches) or none (cardio).
 - **AI-drafted coaching text**: RepDB provides names, descriptions, instructions, muscles, and
   equipment, but not breathing cues, common mistakes, safety notes, or "Why this exercise?". For
-  the 255 imported exercises those were drafted with AI assistance, based on each exercise's
+  the 282 imported exercises those were drafted with AI assistance, based on each exercise's
   RepDB data. They are stored in `data/repdb-exercise-coaching/`, validated by the import, and
   marked `contentOrigin = AI_DRAFTED`. Admins can filter them with "Needs review" at
   `/admin/exercises`; saving an exercise in the editor marks it `CURATED`, and later imports never

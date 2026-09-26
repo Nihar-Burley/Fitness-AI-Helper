@@ -1,6 +1,7 @@
 import type {
   Difficulty,
   Equipment,
+  ExerciseCategory,
   MovementPattern,
   MuscleGroup,
   SplitCategory,
@@ -11,6 +12,8 @@ export interface ExerciseSeed {
   primaryMuscle: MuscleGroup;
   secondaryMuscles?: MuscleGroup[];
   splitCategory: SplitCategory;
+  /** Catalog section; Strength when omitted. */
+  category?: ExerciseCategory;
   movementPattern: MovementPattern;
   equipment: Equipment[];
   difficulty: Difficulty;

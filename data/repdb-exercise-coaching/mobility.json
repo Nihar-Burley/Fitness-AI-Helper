@@ -1,0 +1,420 @@
+{
+  "banded-adductor-stretch": {
+    "quickCue": "Band on foot → Let leg open to the side → Hold 20-30s",
+    "breathing": "Breathe slowly through the hold and let the leg sink a little further on each exhale.",
+    "commonMistakes": [
+      "Letting the leg drop so fast the stretch turns into a jolt.",
+      "Rolling the hips off the floor as the leg opens.",
+      "Pushing into sharp pain in the groin instead of mild tension."
+    ],
+    "safetyNotes": [
+      "Control the leg with the band the whole time - the inner thigh is easy to overstretch."
+    ],
+    "bestFor": "Inner-thigh (adductor) flexibility",
+    "whyUseIt": [
+      "The band lets you control exactly how deep the stretch goes",
+      "Lying down keeps the lower back supported",
+      "Helps squat depth and wider stances"
+    ],
+    "programmingContext": "Leg Day → Cool-down (hips)"
+  },
+  "banded-ankle-stretch": {
+    "quickCue": "Band around forefoot → Draw toes toward shin → Hold",
+    "breathing": "Breathe steadily and relax the calf a little more on each exhale.",
+    "commonMistakes": [
+      "Pulling so hard the knee bends to escape the stretch.",
+      "Placing the band on the toes instead of the ball of the foot.",
+      "Rushing through without a real hold."
+    ],
+    "safetyNotes": [
+      "Keep the pull gentle if you have Achilles or ankle soreness."
+    ],
+    "bestFor": "Ankle mobility for squats and lunges",
+    "whyUseIt": [
+      "Improves the ankle bend that deep squats depend on",
+      "Easy to do seated between sets",
+      "Needs nothing but a resistance band"
+    ],
+    "programmingContext": "Leg Day → Warm-up or cool-down (ankles)"
+  },
+  "banded-calf-stretch": {
+    "quickCue": "Leg up, band on ball of foot → Pull toes back → Hold",
+    "breathing": "Breathe slowly and let the calf relax as you exhale.",
+    "commonMistakes": [
+      "Bending the knee, which takes the stretch off the calf.",
+      "Yanking the band instead of pulling steadily.",
+      "Holding the breath through the stretch."
+    ],
+    "safetyNotes": [
+      "Stop at mild tension - a sharp pull behind the knee means ease off."
+    ],
+    "bestFor": "Calf flexibility",
+    "whyUseIt": [
+      "Lengthens the calves after running, jumping, or calf raises",
+      "Lying down makes it easy to relax into",
+      "Supports ankle mobility for squats"
+    ],
+    "programmingContext": "Leg Day → Cool-down (calves)"
+  },
+  "banded-chest-stretch": {
+    "quickCue": "Band behind back → Arms straight and apart → Lift chest",
+    "breathing": "Breathe deeply into the chest and hold the stretch as you exhale.",
+    "commonMistakes": [
+      "Arching the lower back to fake a bigger stretch.",
+      "Shrugging the shoulders toward the ears.",
+      "Bending the elbows so the band goes slack."
+    ],
+    "safetyNotes": [
+      "Keep the stretch gentle if the front of your shoulder feels pinched."
+    ],
+    "bestFor": "Chest and front-shoulder flexibility",
+    "whyUseIt": [
+      "Opens up a chest tight from pressing",
+      "Helps counter a rounded-shoulder posture",
+      "Quick to do standing with just a band"
+    ],
+    "programmingContext": "Push Day → Cool-down (chest)"
+  },
+  "banded-figure-4-stretch": {
+    "quickCue": "Ankle over knee → Band round thigh → Draw legs in",
+    "breathing": "Breathe slowly and let the hip open further on each exhale.",
+    "commonMistakes": [
+      "Lifting the head and shoulders off the floor.",
+      "Letting the crossed knee close in toward the body.",
+      "Pulling so hard that the knee, not the hip, feels the stretch."
+    ],
+    "safetyNotes": [
+      "Stop if you feel it in the knee rather than the hip and glute."
+    ],
+    "bestFor": "Glute and outer-hip flexibility",
+    "whyUseIt": [
+      "Targets the deep hip rotators that get tight from sitting",
+      "The band makes it easy even with limited reach",
+      "Lying down keeps the back supported"
+    ],
+    "programmingContext": "Leg Day → Cool-down (hips)"
+  },
+  "banded-hamstring-stretch": {
+    "quickCue": "Lie down → Straight leg up → Pull gently with band",
+    "breathing": "Breathe slowly and ease the leg a little closer on each exhale.",
+    "commonMistakes": [
+      "Bending the knee to get the leg higher.",
+      "Lifting the hips or the other leg off the floor.",
+      "Pulling the leg in with a jerk."
+    ],
+    "safetyNotes": [
+      "Keep a slight bend in the knee if you feel pulling behind the knee rather than in the hamstring."
+    ],
+    "bestFor": "Hamstring flexibility",
+    "whyUseIt": [
+      "Lying down keeps the back flat and supported",
+      "The band gives fine control over the depth",
+      "Helps hip-hinge range for deadlifts"
+    ],
+    "programmingContext": "Leg Day → Cool-down (hamstrings)"
+  },
+  "banded-it-band-stretch": {
+    "quickCue": "Leg up with band → Draw it across the body → Hold",
+    "breathing": "Breathe steadily and let the outer hip relax on each exhale.",
+    "commonMistakes": [
+      "Letting the opposite shoulder lift off the floor.",
+      "Bending the knee of the stretched leg.",
+      "Forcing the leg all the way to the floor."
+    ],
+    "safetyNotes": [
+      "Only take the leg as far across as you can keep both shoulders down."
+    ],
+    "bestFor": "Outer-hip flexibility",
+    "whyUseIt": [
+      "Stretches the outer hip and thigh",
+      "Adds a gentle spinal rotation",
+      "Good after running and lateral work"
+    ],
+    "programmingContext": "Leg Day → Cool-down (outer hip)"
+  },
+  "banded-lat-stretch": {
+    "quickCue": "Band overhead → Hinge forward → Let chest sink",
+    "breathing": "Breathe into the sides of your ribs and sink a little deeper on each exhale.",
+    "commonMistakes": [
+      "Rounding the lower back instead of hinging at the hips.",
+      "Letting the band go slack.",
+      "Shrugging the shoulders up to the ears."
+    ],
+    "safetyNotes": [
+      "Keep the hinge moderate if you have lower back discomfort."
+    ],
+    "bestFor": "Lat and overhead flexibility",
+    "whyUseIt": [
+      "Improves overhead reach for pressing and pull-ups",
+      "Lengthens lats that tighten from heavy pulling",
+      "Quick to set up anywhere with a band"
+    ],
+    "programmingContext": "Pull Day → Cool-down (back)"
+  },
+  "banded-rear-delt-stretch": {
+    "quickCue": "Arm across chest → Use band to deepen → Hold",
+    "breathing": "Breathe slowly and relax the shoulder down as you exhale.",
+    "commonMistakes": [
+      "Shrugging the stretched shoulder up.",
+      "Twisting the torso to fake more range.",
+      "Pulling the elbow rather than easing the arm across."
+    ],
+    "safetyNotes": [
+      "Keep the pull gentle if the shoulder feels pinched at the front."
+    ],
+    "bestFor": "Rear-shoulder and upper-back flexibility",
+    "whyUseIt": [
+      "Stretches the back of the shoulder after rows and pulls",
+      "Easy to do standing between sets",
+      "Helps shoulder range for pressing"
+    ],
+    "programmingContext": "Pull Day → Cool-down (shoulders)"
+  },
+  "banded-shoulder-stretch": {
+    "quickCue": "Band behind back, one hand high → Open chest → Hold",
+    "breathing": "Breathe deeply into the chest and relax the shoulders on each exhale.",
+    "commonMistakes": [
+      "Arching the lower back to open the chest.",
+      "Holding the band so tight the shoulders tense up.",
+      "Rushing the hold instead of breathing into it."
+    ],
+    "safetyNotes": [
+      "Ease off if the front of the shoulder pinches rather than stretches."
+    ],
+    "bestFor": "Front-shoulder flexibility",
+    "whyUseIt": [
+      "Opens the front of the shoulder after pressing",
+      "Helps counter a rounded-shoulder posture",
+      "Needs nothing but a resistance band"
+    ],
+    "programmingContext": "Push Day → Cool-down (shoulders)"
+  },
+  "banded-triceps-stretch": {
+    "quickCue": "Top hand behind head → Anchor band low → Reach down",
+    "breathing": "Breathe slowly and let the top elbow drop a little on each exhale.",
+    "commonMistakes": [
+      "Arching the lower back as the arm goes overhead.",
+      "Letting the head push forward.",
+      "Pulling so hard the shoulder, not the triceps, feels it."
+    ],
+    "safetyNotes": [
+      "Keep the pull light if raising the arm overhead is uncomfortable for your shoulder."
+    ],
+    "bestFor": "Triceps and overhead flexibility",
+    "whyUseIt": [
+      "Lengthens the triceps after pressing and extensions",
+      "Also opens the lats and overhead range",
+      "The band helps if your hands can't meet behind your back"
+    ],
+    "programmingContext": "Push Day → Cool-down (arms)"
+  },
+  "bench-adductor-stretch": {
+    "quickCue": "Side-on to bench → Leg up and out → Shift toward it",
+    "breathing": "Breathe steadily and shift a little further on each exhale.",
+    "commonMistakes": [
+      "Bending the raised knee.",
+      "Leaning the torso instead of shifting the hips.",
+      "Using a bench that's too high for your range."
+    ],
+    "safetyNotes": [
+      "Start with a low bench or step - the groin is easy to strain."
+    ],
+    "bestFor": "Inner-thigh flexibility",
+    "whyUseIt": [
+      "Opens the inner thighs for squats and lunges",
+      "Adjust intensity by shifting your weight",
+      "Uses gym equipment that's always around"
+    ],
+    "programmingContext": "Leg Day → Cool-down (hips)"
+  },
+  "bench-ankle-stretch": {
+    "quickCue": "Foot flat on bench → Drive knee forward → Hold",
+    "breathing": "Breathe steadily and ease the knee forward on each exhale.",
+    "commonMistakes": [
+      "Letting the heel lift off the bench.",
+      "Letting the knee collapse inward.",
+      "Bouncing into the stretch."
+    ],
+    "safetyNotes": [
+      "Use a stable bench and hold something for balance if you need to."
+    ],
+    "bestFor": "Ankle mobility",
+    "whyUseIt": [
+      "Improves the ankle bend deep squats need",
+      "A good squat warm-up",
+      "No equipment beyond a bench"
+    ],
+    "programmingContext": "Leg Day → Warm-up (ankles)"
+  },
+  "bench-bulgarian-split-stretch": {
+    "quickCue": "Rear foot on bench → Front knee bent → Sink hips down",
+    "breathing": "Breathe slowly and let the hips sink on each exhale.",
+    "commonMistakes": [
+      "Arching the lower back instead of tucking the pelvis.",
+      "Letting the front knee cave inward.",
+      "Standing too close to the bench."
+    ],
+    "safetyNotes": [
+      "Keep a hand on something steady - balance is tricky with the rear foot raised."
+    ],
+    "bestFor": "Hip-flexor and quad flexibility",
+    "whyUseIt": [
+      "Opens the front of the hip that tightens from sitting",
+      "Mirrors the split-squat position",
+      "Helps hip extension for lunges and sprints"
+    ],
+    "programmingContext": "Leg Day → Cool-down (hip flexors)"
+  },
+  "bench-calf-stretch": {
+    "quickCue": "Ball of foot on bench edge → Knee straight → Drop heel",
+    "breathing": "Breathe steadily and let the heel sink on each exhale.",
+    "commonMistakes": [
+      "Bending the knee, which shifts the stretch away from the calf.",
+      "Bouncing the heel up and down.",
+      "Placing too much of the foot on the bench."
+    ],
+    "safetyNotes": [
+      "Hold something for balance and lower the heel slowly."
+    ],
+    "bestFor": "Calf flexibility",
+    "whyUseIt": [
+      "Stretches the calves after calf raises or running",
+      "Adjust intensity by how far the heel drops",
+      "Needs nothing more than a bench"
+    ],
+    "programmingContext": "Leg Day → Cool-down (calves)"
+  },
+  "bench-chest-stretch": {
+    "quickCue": "Hands behind on bench → Sink hips → Open chest",
+    "breathing": "Breathe deeply into the chest and sink a little lower on each exhale.",
+    "commonMistakes": [
+      "Shrugging the shoulders up to the ears.",
+      "Letting the elbows bend deeply.",
+      "Dropping so low the front of the shoulders pinch."
+    ],
+    "safetyNotes": [
+      "Keep the range small if you have any front-of-shoulder pain."
+    ],
+    "bestFor": "Chest and front-shoulder flexibility",
+    "whyUseIt": [
+      "Opens the chest after bench pressing",
+      "Easy to control the depth with your hips",
+      "Needs nothing more than a bench"
+    ],
+    "programmingContext": "Push Day → Cool-down (chest)"
+  },
+  "bench-childs-pose": {
+    "quickCue": "Kneel → Arms on bench → Sit hips back → Relax",
+    "breathing": "Breathe slowly into your back and sink your hips on each exhale.",
+    "commonMistakes": [
+      "Lifting the hips instead of sitting back toward the heels.",
+      "Tensing the shoulders instead of letting the chest drop.",
+      "Rushing through without relaxing."
+    ],
+    "safetyNotes": [
+      "Put a pad under your knees if kneeling is uncomfortable."
+    ],
+    "bestFor": "Upper-back and lat relaxation",
+    "whyUseIt": [
+      "Stretches the lats and upper back together",
+      "Calming way to end a session",
+      "The bench deepens the stretch compared to floor child's pose"
+    ],
+    "programmingContext": "Any day → Cool-down (back)"
+  },
+  "bench-couch-stretch": {
+    "quickCue": "Rear shin on bench → Front foot down → Torso upright",
+    "breathing": "Breathe slowly and squeeze the rear glute gently as you exhale.",
+    "commonMistakes": [
+      "Arching the lower back instead of tucking the pelvis.",
+      "Leaning the torso forward to escape the stretch.",
+      "Going straight to the deepest position."
+    ],
+    "safetyNotes": [
+      "Pad the rear knee and start with the torso leaning forward - this stretch is intense."
+    ],
+    "bestFor": "Hip-flexor and quad flexibility",
+    "whyUseIt": [
+      "One of the most effective hip-flexor stretches",
+      "Counters long hours of sitting",
+      "Helps hip extension for squats and sprints"
+    ],
+    "programmingContext": "Leg Day → Cool-down (hip flexors)"
+  },
+  "bench-figure-4-glute-stretch": {
+    "quickCue": "Sit on bench → Ankle over knee → Hinge forward",
+    "breathing": "Breathe slowly and hinge a little further on each exhale.",
+    "commonMistakes": [
+      "Rounding the back instead of hinging at the hips.",
+      "Pushing down hard on the crossed knee.",
+      "Lifting the supporting foot."
+    ],
+    "safetyNotes": [
+      "Stop if you feel it in the knee instead of the hip."
+    ],
+    "bestFor": "Glute and outer-hip flexibility",
+    "whyUseIt": [
+      "Stretches the glutes while seated",
+      "Easy to do between sets",
+      "Helps hip rotation for squats"
+    ],
+    "programmingContext": "Leg Day → Cool-down (glutes)"
+  },
+  "bench-hamstring-stretch": {
+    "quickCue": "Heel on bench → Leg straight → Hinge at hips",
+    "breathing": "Breathe slowly and hinge a little further on each exhale.",
+    "commonMistakes": [
+      "Rounding the back to reach the toes.",
+      "Locking the knee hard.",
+      "Using a bench too high for your flexibility."
+    ],
+    "safetyNotes": [
+      "Keep a soft knee and hinge only as far as your back stays flat."
+    ],
+    "bestFor": "Hamstring flexibility",
+    "whyUseIt": [
+      "Stretches the hamstrings standing up",
+      "Reinforces the hip-hinge position",
+      "Needs nothing more than a bench"
+    ],
+    "programmingContext": "Leg Day → Cool-down (hamstrings)"
+  },
+  "bench-lat-stretch": {
+    "quickCue": "Kneel → Hands on bench → Sit back → Chest down",
+    "breathing": "Breathe into your ribs and let the chest sink on each exhale.",
+    "commonMistakes": [
+      "Bending the elbows instead of keeping the arms long.",
+      "Shrugging the shoulders.",
+      "Not sitting the hips back far enough."
+    ],
+    "safetyNotes": [
+      "Ease off if the stretch pinches at the front of the shoulder."
+    ],
+    "bestFor": "Lat and overhead flexibility",
+    "whyUseIt": [
+      "Improves overhead reach",
+      "Lengthens lats after pulling",
+      "Easy to control the depth"
+    ],
+    "programmingContext": "Pull Day → Cool-down (back)"
+  },
+  "butterfly-stretch": {
+    "quickCue": "Soles together → Knees drop out → Sit tall",
+    "breathing": "Breathe slowly and let the knees sink on each exhale.",
+    "commonMistakes": [
+      "Pushing the knees down with the hands.",
+      "Rounding the back.",
+      "Bouncing the knees."
+    ],
+    "safetyNotes": [
+      "Let gravity do the work - pressing the knees down can strain the groin."
+    ],
+    "bestFor": "Inner-thigh and hip flexibility",
+    "whyUseIt": [
+      "Opens the inner thighs and hips",
+      "Needs no equipment",
+      "A classic warm-up and cool-down stretch"
+    ],
+    "programmingContext": "Any day → Cool-down (hips)"
+  }
+}

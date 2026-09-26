@@ -4,11 +4,14 @@ import { Trophy, Dumbbell, CalendarCheck, Flame, TrendingUp } from "lucide-react
 import { format } from "date-fns";
 import { auth } from "@/lib/auth";
 import { getProgressOverview } from "@/lib/progress/overview";
+import { formatSet } from "@/lib/exercises/trackingType";
 import { VolumeChart } from "@/components/progress/VolumeChart";
 import { EmptyState } from "@/components/ui/empty-state";
 import { Card } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { TiltCard } from "@/components/ui/tilt-card";
+import { UnfinishedWorkoutCard } from "@/components/workout/UnfinishedWorkoutCard";
+import { finalizeStaleSessions, getActiveSession } from "@/lib/workouts/unfinishedSessions";
 
 export const metadata: Metadata = {
   title: "Progress",
@@ -18,12 +21,14 @@ export const metadata: Metadata = {
 export default async function ProgressPage() {
   const session = await auth();
   const userId = session!.user.id;
-  const overview = await getProgressOverview(userId);
+  await finalizeStaleSessions(userId);
+  const [overview, activeSession] = await Promise.all([getProgressOverview(userId), getActiveSession(userId)]);
 
   if (overview.completedWorkouts === 0) {
     return (
       <div className="mx-auto max-w-4xl">
         <h1 className="mb-5 text-2xl font-bold tracking-tight text-foreground sm:text-3xl">Progress</h1>
+        {activeSession && <UnfinishedWorkoutCard session={activeSession} />}
         <EmptyState
           icon={TrendingUp}
           title="No progress yet"
@@ -41,6 +46,7 @@ export default async function ProgressPage() {
   return (
     <div className="mx-auto max-w-4xl">
       <h1 className="mb-5 text-2xl font-bold tracking-tight text-foreground sm:text-3xl">Progress</h1>
+      {activeSession && <UnfinishedWorkoutCard session={activeSession} />}
 
       <Card className="grid grid-cols-3 divide-x divide-border py-0">
         <div className="flex flex-col items-center gap-1 px-3 py-4 text-center">
@@ -89,7 +95,8 @@ export default async function ProgressPage() {
                       <div>
                         <p className="font-semibold text-foreground">{pr.exerciseName}</p>
                         <p className="text-sm text-muted-foreground">
-                          {pr.weight} kg &times; {pr.reps} &middot; Est. 1RM {pr.estimated1RM} kg
+                          {formatSet(pr, pr.trackingType)}
+                          {pr.trackingType === "WEIGHT_REPS" && <> &middot; Est. 1RM {pr.estimated1RM} kg</>}
                         </p>
                       </div>
                     </div>
