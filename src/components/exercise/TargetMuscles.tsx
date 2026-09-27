@@ -5,7 +5,7 @@ import dynamic from "next/dynamic";
 import { Box, RotateCcw, Layers } from "lucide-react";
 import { MUSCLE_LABELS } from "@/lib/exercises/taxonomy";
 import type { MuscleGroup } from "@prisma/client";
-import { PRIMARY_HEX, SECONDARY_HEX } from "@/lib/exercises/muscleColors";
+import { PRIMARY_COLOR, SECONDARY_COLOR } from "@/lib/exercises/muscleColors";
 import { cn } from "@/lib/utils";
 
 // WebGL can't render on the server and three.js shouldn't block first paint, so the viewer is
@@ -22,7 +22,7 @@ function LegendRow({ hex, label, muscles }: { hex: string; label: string; muscle
     <div className="flex items-start gap-2">
       <span className="mt-1 size-2.5 shrink-0 rounded-full" style={{ background: hex }} aria-hidden />
       <div className="min-w-0">
-        <p className="text-[11px] font-semibold uppercase tracking-wide text-muted-foreground">{label}</p>
+        <p className="text-sm font-bold text-muted-foreground">{label}</p>
         <p className="text-sm font-medium text-foreground">{muscles}</p>
       </div>
     </div>
@@ -62,7 +62,7 @@ export function TargetMuscles({
   return (
     <div className="flex flex-col gap-3">
       <div className="flex items-center justify-between gap-2">
-        <p className="text-[11px] font-semibold uppercase tracking-wide text-muted-foreground">Target muscles</p>
+        <p className="text-sm font-bold text-muted-foreground">Target muscles</p>
 
         <div role="tablist" aria-label="Diagram view" className="inline-flex items-center gap-0.5 rounded-lg bg-muted p-0.5">
           {options.map(({ value, label, icon: Icon }) => (
@@ -105,11 +105,11 @@ export function TargetMuscles({
 
       {/* One legend for both views, so the colour coding means the same thing either way */}
       <div className="flex flex-col gap-2.5 border-t border-border/50 pt-3">
-        <LegendRow hex={PRIMARY_HEX} label="Primary" muscles={MUSCLE_LABELS[primaryMuscle]} />
+        <LegendRow hex={PRIMARY_COLOR} label="Main muscle" muscles={MUSCLE_LABELS[primaryMuscle]} />
         {secondaryMuscles.length > 0 && (
           <LegendRow
-            hex={SECONDARY_HEX}
-            label="Secondary"
+            hex={SECONDARY_COLOR}
+            label="Also works"
             muscles={secondaryMuscles.map((m) => MUSCLE_LABELS[m]).join(", ")}
           />
         )}

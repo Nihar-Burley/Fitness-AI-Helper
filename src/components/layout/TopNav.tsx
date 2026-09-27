@@ -3,7 +3,6 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useSession, signOut } from "next-auth/react";
-import { motion } from "motion/react";
 import { Dumbbell, Shield, LogOut, User as UserIcon } from "lucide-react";
 
 import { NAV_ITEMS } from "./nav-items";
@@ -11,7 +10,6 @@ import { SyncStatusBadge } from "@/components/offline/SyncStatusBadge";
 import { Button } from "@/components/ui/button";
 import { Avatar, AvatarFallback } from "@/components/ui/avatar";
 import { cn } from "@/lib/utils";
-import { useScrollNav } from "@/lib/hooks/useScrollNav";
 import {
   DropdownMenu,
   DropdownMenuContent,
@@ -32,45 +30,18 @@ function initials(name?: string | null, email?: string | null) {
 export function TopNav() {
   const pathname = usePathname();
   const { data: session, status } = useSession();
-  const { scrolled, hidden } = useScrollNav();
-  // The home page ("/") commits to a dark, editorial brand treatment regardless of the visitor's
-  // theme preference or auth state - scope the nav to match so it doesn't sit as a light strip on
-  // top of a dark hero.
-  const isDarkHome = pathname === "/";
 
   return (
-    <header
-      className={cn(
-        "site-header hidden md:flex sticky z-40 justify-center transition-[top,transform] duration-300 ease-out",
-        scrolled ? "top-4" : "top-0",
-        hidden ? "-translate-y-28" : "translate-y-0"
-      )}
-    >
-      <div
-        className={cn(
-          "nav-shell flex w-full items-center justify-between transition-[max-width,border-radius,padding,box-shadow,background-color] duration-300 ease-out",
-          isDarkHome && "dark",
-          scrolled
-            ? "mx-4 max-w-4xl rounded-full border border-border/60 bg-background/90 px-4 py-2 shadow-xl shadow-black/5 backdrop-blur-lg"
-            : isDarkHome
-              ? "max-w-none rounded-none border-b border-transparent px-6 py-3 shadow-none"
-              : "max-w-none rounded-none border-b border-border/70 bg-background/85 px-6 py-3 shadow-none backdrop-blur-lg"
-        )}
-        // The header is `position: sticky`, in normal flow above the hero (not literally
-        // overlapping it), so a plain `bg-transparent` would reveal the page shell's own
-        // (light-theme) background behind it rather than the dark hero photo. Painting it the
-        // hero's own near-black tone instead reads as seamless with the photo directly below -
-        // the same "match, don't literally see through" trick this app's nav has always used.
-        style={isDarkHome && !scrolled ? { backgroundColor: "#121110" } : undefined}
-      >
-        <Link href="/" className="flex items-center gap-2 font-semibold text-lg text-foreground shrink-0">
-          <span className="flex size-8 items-center justify-center rounded-lg bg-primary text-primary-foreground shadow-sm shadow-primary/30">
+    <header className="site-header sticky top-0 z-40 hidden border-b border-border bg-card md:flex">
+      <div className="nav-shell mx-auto flex w-full max-w-[1600px] items-center justify-between px-6 py-3">
+        <Link href="/" className="flex shrink-0 items-center gap-2.5 font-heading text-lg font-bold text-foreground">
+          <span className="flex size-8 items-center justify-center rounded-md bg-primary text-primary-foreground">
             <Dumbbell className="size-4.5" aria-hidden />
           </span>
-          <span className="hidden lg:inline">Fitness Gym Companion</span>
+          <span className="hidden lg:inline">Gym Companion</span>
         </Link>
 
-        <nav aria-label="Primary" className="relative flex items-center gap-1">
+        <nav aria-label="Primary" className="flex items-center gap-1">
           {NAV_ITEMS.map((item) => {
             const active = item.href === "/" ? pathname === "/" : pathname.startsWith(item.href);
             return (
@@ -78,20 +49,12 @@ export function TopNav() {
                 key={item.href}
                 href={item.href}
                 aria-current={active ? "page" : undefined}
-                className="relative rounded-full px-4 py-1.5 text-sm font-medium transition-colors"
-              >
-                {active && (
-                  <motion.span
-                    layoutId="top-nav-active-pill"
-                    className="absolute inset-0 rounded-full bg-muted"
-                    transition={{ type: "spring", stiffness: 500, damping: 35 }}
-                  />
+                className={cn(
+                  "rounded-md px-4 py-2 text-[15px] font-semibold transition-colors",
+                  active ? "bg-primary-soft text-primary" : "text-muted-foreground hover:bg-accent hover:text-foreground"
                 )}
-                <span
-                  className={`relative z-10 ${active ? "font-semibold text-foreground" : "text-muted-foreground hover:text-foreground"}`}
-                >
-                  {item.label}
-                </span>
+              >
+                {item.label}
               </Link>
             );
           })}
@@ -103,9 +66,9 @@ export function TopNav() {
           {status === "authenticated" ? (
             <DropdownMenu>
               <DropdownMenuTrigger asChild>
-                <button className="ml-1 rounded-full ring-offset-background transition-shadow focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 outline-none">
-                  <Avatar className="size-9 border border-border">
-                    <AvatarFallback>{initials(session.user?.name, session.user?.email)}</AvatarFallback>
+                <button className="ml-1 rounded-full" aria-label="Account menu">
+                  <Avatar className="size-11">
+                    <AvatarFallback className="bg-primary-soft font-heading font-bold text-primary">{initials(session.user?.name, session.user?.email)}</AvatarFallback>
                   </Avatar>
                 </button>
               </DropdownMenuTrigger>

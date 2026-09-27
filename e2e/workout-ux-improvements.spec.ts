@@ -78,10 +78,10 @@ test.describe("Workout UX improvements", () => {
     await expect(page).toHaveURL(/\/workout\/session\//);
   });
 
-  test("the 2D muscle view doesn't repeat the primary/secondary legend", async ({ page }) => {
+  test("the 2D muscle view doesn't repeat the main/also-works legend", async ({ page }) => {
     await page.goto("/exercises/barbell-bench-press");
     await page.getByRole("tab", { name: "2D" }).click();
-    await expect(page.getByText("Primary", { exact: true })).toHaveCount(1);
-    await expect(page.getByText("Primary:", { exact: true })).toHaveCount(0);
+    await expect(page.getByText("Main muscle", { exact: true })).toHaveCount(1);
+    await expect(page.getByText("Main muscle:", { exact: true })).toHaveCount(0);
   });
 });

@@ -77,13 +77,13 @@ export function PrCelebration({ message, onDone }: PrCelebrationProps) {
             <span
               key={i}
               className="absolute left-1/2 top-1/2 size-2 -translate-x-1/2 -translate-y-1/2 rounded-full"
-              style={{ background: i % 2 === 0 ? "var(--primary)" : "var(--chart-2)" }}
+              style={{ background: i % 2 === 0 ? "var(--primary)" : "var(--highlight)" }}
             />
           ))}
         </div>
         <div
           ref={badgeRef}
-          className="flex size-24 items-center justify-center rounded-full bg-primary text-primary-foreground shadow-2xl shadow-primary/40"
+          className="flex size-24 items-center justify-center rounded-full bg-highlight text-highlight-foreground shadow-pop"
         >
           <Trophy className="size-11" aria-hidden />
         </div>

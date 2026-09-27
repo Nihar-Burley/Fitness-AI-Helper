@@ -79,7 +79,7 @@ export default async function ExerciseProgressPage({ params }: { params: Promise
             if (!suggestion) return null;
             return (
               <section className="mt-6 overflow-hidden rounded-2xl border border-primary/20 bg-gradient-to-br from-primary/10 via-accent/40 to-transparent p-4">
-                <p className="flex items-center gap-1.5 text-xs font-semibold uppercase tracking-wide text-primary">
+                <p className="flex items-center gap-1.5 text-sm font-bold text-primary">
                   <Sparkles className="size-3.5" aria-hidden />
                   Suggested next target
                 </p>

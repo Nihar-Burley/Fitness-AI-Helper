@@ -1,0 +1,338 @@
+<!doctype html>
+<html lang="en" data-theme="light" data-accent="blue">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Friendly Preview — Gym Companion</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Outfit:wght@500;600;700&family=Manrope:wght@400;500;600;700&display=swap">
+<style>
+/* ---------- Tokens: "Soft & friendly" ---------- */
+:root {
+  --bg: #F5F6F8; --card: #FFFFFF; --subtle: #EEF0F3; --border: #E3E6EA;
+  --text: #15171C; --muted: #5F6673;
+  --accent: #2463EB; --accent-soft: #EAF1FF; --on-accent: #FFFFFF;
+  --success: #15803D; --success-soft: #E7F6EC; --warn: #9A5B00; --warn-soft: #FFF4DE;
+  --pr: #B4540A; --pr-soft: #FFF1E3;
+  --ring: #2463EB;
+  --shadow: 0 1px 2px rgba(21, 23, 28, 0.06);
+  --r-card: 18px; --r-ctl: 14px;
+  --ff-head: "Outfit", ui-sans-serif, system-ui, "Segoe UI", sans-serif;
+  --ff-body: "Manrope", ui-sans-serif, system-ui, "Segoe UI", sans-serif;
+}
+[data-accent="teal"] { --accent: #0B7A6C; --accent-soft: #E3F4F1; --ring: #0B7A6C; }
+[data-accent="orange"] { --accent: #C2410C; --accent-soft: #FDEDE4; --ring: #C2410C; }
+[data-theme="dark"], .gym {
+  --bg: #0F1115; --card: #1C1F24; --subtle: #262A31; --border: #2E333B;
+  --text: #F2F4F7; --muted: #9CA3AF;
+  --accent: #6EA0FF; --accent-soft: #1E2A44; --on-accent: #0F1115;
+  --success: #4ADE80; --success-soft: #16291E; --warn: #FBBF24; --warn-soft: #2E2612;
+  --pr: #FDBA74; --pr-soft: #33230F; --ring: #6EA0FF;
+  --shadow: none;
+}
+[data-theme="dark"][data-accent="teal"], [data-accent="teal"] .gym { --accent: #3CC4AE; --accent-soft: #143530; --ring: #3CC4AE; }
+[data-theme="dark"][data-accent="orange"], [data-accent="orange"] .gym { --accent: #FF8A4C; --accent-soft: #3A2215; --ring: #FF8A4C; }
+
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--page, #E9EBEF); color: var(--text); font: 500 16px/1.5 var(--ff-body); -webkit-font-smoothing: antialiased; }
+[data-theme="dark"] body { --page: #08090B; }
+h1, h2, h3, p { margin: 0; }
+button { font: inherit; color: inherit; cursor: pointer; }
+:focus-visible { outline: 3px solid var(--ring); outline-offset: 2px; }
+svg.i { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; flex: none; }
+.sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+
+/* ---------- Preview page chrome ---------- */
+.top { max-width: 1240px; margin: 0 auto; padding: 28px 16px 8px; display: grid; gap: 10px; }
+.top h1 { font: 700 28px/1.15 var(--ff-head); }
+.top p { color: var(--muted); max-width: 70ch; }
+.controls { display: flex; flex-wrap: wrap; gap: 16px; align-items: center; margin-top: 6px; }
+.group { display: flex; align-items: center; gap: 8px; font-weight: 600; font-size: 14px; }
+.pill-set { display: inline-flex; background: var(--card); border: 1px solid var(--border); border-radius: 999px; padding: 3px; }
+.pill-set button { border: 0; background: none; border-radius: 999px; padding: 0 14px; min-height: 38px; font-weight: 600; font-size: 14px; color: var(--muted); display: inline-flex; align-items: center; gap: 6px; }
+.pill-set button[aria-pressed="true"] { background: var(--text); color: var(--card); }
+.swatch { width: 12px; height: 12px; border-radius: 50%; display: inline-block; }
+.screens { max-width: 1240px; margin: 0 auto; padding: 16px 16px 48px; display: grid; grid-template-columns: repeat(auto-fit, minmax(340px, 1fr)); gap: 28px; justify-items: center; }
+.cap { text-align: center; display: grid; gap: 2px; margin-bottom: 10px; }
+.cap b { font: 600 17px/1.3 var(--ff-head); }
+.cap span { color: var(--muted); font-size: 14px; }
+.phone { width: 360px; max-width: 100%; height: 740px; background: var(--bg); border-radius: 36px; border: 1px solid var(--border); overflow: hidden; position: relative; display: flex; flex-direction: column; box-shadow: 0 12px 40px -18px rgba(21, 23, 28, 0.25); }
+.scroll { flex: 1; overflow-y: auto; padding: 20px 16px 16px; }
+
+/* ---------- Components ---------- */
+.card { background: var(--card); border-radius: var(--r-card); padding: 18px; box-shadow: var(--shadow); border: 1px solid var(--border); }
+.btn { display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-height: 52px; padding: 0 20px; border-radius: var(--r-ctl); border: 0; font: 700 16px/1 var(--ff-body); }
+.btn-primary { background: var(--accent); color: var(--on-accent); }
+.btn-primary:hover { filter: brightness(1.06); }
+.btn-soft { background: var(--subtle); color: var(--text); }
+.btn-ghost { background: transparent; color: var(--accent); }
+.btn-block { width: 100%; }
+.btn-lg { min-height: 58px; font-size: 17px; }
+.iconbtn { width: 44px; height: 44px; border-radius: 50%; border: 0; background: var(--card); display: inline-grid; place-items: center; box-shadow: var(--shadow); border: 1px solid var(--border); }
+.hint { color: var(--muted); font-size: 14px; }
+.h1 { font: 700 28px/1.15 var(--ff-head); letter-spacing: -0.01em; }
+.h2 { font: 600 20px/1.25 var(--ff-head); }
+.h3 { font: 600 17px/1.3 var(--ff-head); }
+.num { font-family: var(--ff-head); font-variant-numeric: tabular-nums; }
+.chip { display: inline-flex; align-items: center; gap: 6px; background: var(--accent-soft); color: var(--accent); font-weight: 700; font-size: 13px; padding: 4px 10px; border-radius: 999px; }
+.chip.neutral { background: var(--subtle); color: var(--muted); }
+.chip.pr { background: var(--pr-soft); color: var(--pr); }
+.stack > * + * { margin-top: var(--gap, 16px); }
+
+/* Tab bar */
+.tabbar { display: grid; grid-template-columns: repeat(4, 1fr); background: var(--card); border-top: 1px solid var(--border); padding: 6px 4px 14px; }
+.tabbar a { display: grid; justify-items: center; gap: 2px; font-size: 12px; font-weight: 600; color: var(--muted); text-decoration: none; min-height: 48px; align-content: center; }
+.tabbar a[aria-current="page"] { color: var(--accent); }
+
+/* Today */
+.week { display: flex; justify-content: space-between; margin-top: 12px; }
+.day { display: grid; justify-items: center; gap: 6px; font-size: 12px; font-weight: 600; color: var(--muted); }
+.day i { width: 30px; height: 30px; border-radius: 50%; display: grid; place-items: center; background: var(--subtle); color: var(--muted); font-style: normal; }
+.day.done i { background: var(--success); color: #fff; }
+.day.today i { background: var(--card); border: 2px solid var(--accent); color: var(--accent); }
+.day.today { color: var(--text); }
+.ex-list { list-style: none; margin: 14px 0 16px; padding: 0; display: grid; gap: 10px; }
+.ex-list li { display: flex; align-items: center; gap: 12px; }
+.ex-list .dot { width: 36px; height: 36px; border-radius: 10px; background: var(--subtle); display: grid; place-items: center; font: 600 13px/1 var(--ff-head); color: var(--muted); flex: none; }
+.ex-list b { font-weight: 600; display: block; font-size: 15px; }
+.ex-list span { font-size: 13px; color: var(--muted); }
+
+/* Logging */
+.head-row { display: flex; align-items: center; gap: 10px; }
+.head-row .mid { flex: 1; min-width: 0; }
+.progress { height: 6px; background: var(--subtle); border-radius: 99px; overflow: hidden; margin-top: 6px; }
+.progress i { display: block; height: 100%; background: var(--accent); border-radius: 99px; }
+.setrow { display: grid; grid-template-columns: 34px 1fr auto; align-items: center; gap: 10px; padding: 12px 0; border-top: 1px solid var(--border); }
+.setrow:first-of-type { border-top: 0; }
+.setno { width: 30px; height: 30px; border-radius: 50%; display: grid; place-items: center; font: 600 14px/1 var(--ff-head); background: var(--subtle); color: var(--muted); }
+.setrow.done .setno { background: var(--success-soft); color: var(--success); }
+.setrow .val { font: 600 17px/1.2 var(--ff-head); }
+.setrow .was { font-size: 13px; color: var(--muted); font-weight: 500; }
+.current { background: var(--accent-soft); border-radius: 16px; padding: 14px; margin: 6px -6px 0; border-top: 0; }
+.current .setno { background: var(--accent); color: var(--on-accent); }
+.inputs { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 12px; }
+.stepper { background: var(--card); border-radius: 14px; padding: 8px 6px; display: grid; gap: 6px; justify-items: center; border: 1px solid var(--border); }
+.stepper label { font-size: 13px; font-weight: 600; color: var(--muted); }
+.stepper .row { display: flex; align-items: center; gap: 2px; width: 100%; }
+.stepper input { width: 100%; min-width: 0; border: 0; background: none; text-align: center; font: 700 24px/1 var(--ff-head); font-variant-numeric: tabular-nums; color: var(--text); padding: 0; -moz-appearance: textfield; }
+.stepper input::-webkit-outer-spin-button, .stepper input::-webkit-inner-spin-button { -webkit-appearance: none; margin: 0; }
+.stepper button { width: 42px; height: 44px; border-radius: 50%; border: 0; background: var(--subtle); display: grid; place-items: center; flex: none; }
+.rest { display: flex; align-items: center; gap: 12px; background: var(--text); color: var(--card); border-radius: 16px; padding: 12px 12px 12px 16px; }
+.rest .t { font: 700 24px/1 var(--ff-head); font-variant-numeric: tabular-nums; }
+.rest .l { font-size: 13px; opacity: 0.8; font-weight: 600; }
+.rest button { border: 0; border-radius: 12px; min-height: 44px; padding: 0 12px; font-weight: 700; background: color-mix(in srgb, var(--card) 16%, transparent); color: var(--card); }
+.rest.dim, [data-theme="dark"] .rest { background: var(--subtle); color: var(--text); }
+[data-theme="dark"] .rest button { background: var(--card); color: var(--text); }
+.bottom { padding: 12px 16px 16px; background: var(--bg); border-top: 1px solid var(--border); display: grid; gap: 10px; }
+.toast { display: flex; gap: 10px; align-items: center; background: var(--success-soft); color: var(--success); border-radius: 14px; padding: 10px 12px; font-weight: 600; font-size: 14px; }
+.pr-banner { display: flex; gap: 10px; align-items: center; background: var(--pr-soft); color: var(--pr); border-radius: 14px; padding: 10px 12px; font-weight: 700; font-size: 14px; }
+
+/* Editor */
+.exrow { display: flex; align-items: center; gap: 12px; }
+.exrow .grow { flex: 1; min-width: 0; }
+.exrow .name { font-weight: 700; font-size: 16px; }
+.exrow .meta { font-size: 14px; color: var(--muted); }
+.more { width: 44px; height: 44px; border: 0; background: none; border-radius: 12px; display: grid; place-items: center; color: var(--muted); }
+.more:hover { background: var(--subtle); }
+.addbtn { width: 100%; min-height: 56px; border: 2px dashed var(--border); background: none; border-radius: var(--r-card); color: var(--accent); font-weight: 700; display: flex; align-items: center; justify-content: center; gap: 8px; }
+.days { display: flex; gap: 6px; margin-top: 10px; }
+.days button { width: 40px; height: 40px; border-radius: 50%; border: 1px solid var(--border); background: var(--card); font-weight: 700; font-size: 13px; color: var(--muted); }
+.days button[aria-pressed="true"] { background: var(--accent); border-color: var(--accent); color: var(--on-accent); }
+.menu { position: absolute; left: 0; right: 0; bottom: 0; background: var(--card); border-radius: 24px 24px 0 0; padding: 10px 16px 20px; box-shadow: 0 -12px 40px -12px rgba(0,0,0,.25); border-top: 1px solid var(--border); }
+.menu .grab { width: 40px; height: 5px; border-radius: 99px; background: var(--border); margin: 0 auto 12px; }
+.menu button { width: 100%; min-height: 52px; display: flex; align-items: center; gap: 12px; border: 0; background: none; border-radius: 12px; padding: 0 8px; font-weight: 600; text-align: left; }
+.menu button:hover { background: var(--subtle); }
+.menu .danger { color: #C62828; }
+[data-theme="dark"] .menu .danger { color: #FF8A80; }
+.scrim { position: absolute; inset: 0; background: rgba(15,17,21,.35); }
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-check" viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></symbol>
+  <symbol id="i-left" viewBox="0 0 24 24"><path d="m15 18-6-6 6-6"/></symbol>
+  <symbol id="i-right" viewBox="0 0 24 24"><path d="m9 18 6-6-6-6"/></symbol>
+  <symbol id="i-plus" viewBox="0 0 24 24"><path d="M5 12h14M12 5v14"/></symbol>
+  <symbol id="i-minus" viewBox="0 0 24 24"><path d="M5 12h14"/></symbol>
+  <symbol id="i-more" viewBox="0 0 24 24"><circle cx="12" cy="12" r="1"/><circle cx="19" cy="12" r="1"/><circle cx="5" cy="12" r="1"/></symbol>
+  <symbol id="i-play" viewBox="0 0 24 24"><path d="M7 4v16l13-8z"/></symbol>
+  <symbol id="i-home" viewBox="0 0 24 24"><path d="M3 10.5 12 3l9 7.5V21H3z"/></symbol>
+  <symbol id="i-dumbbell" viewBox="0 0 24 24"><path d="M6.5 6.5v11M17.5 6.5v11M3 9v6M21 9v6M6.5 12h11"/></symbol>
+  <symbol id="i-list" viewBox="0 0 24 24"><path d="M8 6h13M8 12h13M8 18h13M3 6h.01M3 12h.01M3 18h.01"/></symbol>
+  <symbol id="i-trend" viewBox="0 0 24 24"><path d="m22 7-8.5 8.5-5-5L2 17"/><path d="M16 7h6v6"/></symbol>
+  <symbol id="i-pencil" viewBox="0 0 24 24"><path d="M21.17 6.81a1 1 0 0 0-3.99-3.99L3.84 16.17a2 2 0 0 0-.5.83l-1.32 4.35a.5.5 0 0 0 .62.62l4.35-1.32a2 2 0 0 0 .83-.5z"/></symbol>
+  <symbol id="i-swap" viewBox="0 0 24 24"><path d="M8 3 4 7l4 4"/><path d="M4 7h16"/><path d="m16 21 4-4-4-4"/><path d="M20 17H4"/></symbol>
+  <symbol id="i-up" viewBox="0 0 24 24"><path d="m18 15-6-6-6 6"/></symbol>
+  <symbol id="i-trash" viewBox="0 0 24 24"><path d="M3 6h18M8 6V4h8v2M19 6l-1 14H6L5 6"/></symbol>
+  <symbol id="i-info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4M12 8h.01"/></symbol>
+  <symbol id="i-trophy" viewBox="0 0 24 24"><path d="M8 21h8M12 17v4M7 4h10v5a5 5 0 0 1-10 0z"/><path d="M17 5h3v2a3 3 0 0 1-3 3M7 5H4v2a3 3 0 0 0 3 3"/></symbol>
+</svg>
+
+<header class="top">
+  <h1>New direction: soft and friendly</h1>
+  <p>Three key screens for a quick check before I rebuild the whole app. Light background, rounded cards, normal text, plain words, and one thing to do per screen. Try the accent colours and dark mode; the middle screen works (tap + / − and "Complete set").</p>
+  <div class="controls">
+    <div class="group">Accent
+      <div class="pill-set" role="group" aria-label="Accent colour">
+        <button type="button" data-accent="blue" aria-pressed="true"><span class="swatch" style="background:#2463EB"></span>Blue</button>
+        <button type="button" data-accent="teal" aria-pressed="false"><span class="swatch" style="background:#0B7A6C"></span>Teal</button>
+        <button type="button" data-accent="orange" aria-pressed="false"><span class="swatch" style="background:#C2410C"></span>Orange</button>
+      </div></div>
+    <div class="group">Mode
+      <div class="pill-set" role="group" aria-label="Colour mode">
+        <button type="button" data-mode="light" aria-pressed="true">Light</button>
+        <button type="button" data-mode="dark" aria-pressed="false">Dark</button>
+      </div></div>
+  </div>
+</header>
+
+<main class="screens">
+  <!-- ============ 1. TODAY ============ -->
+  <section aria-label="Today screen">
+    <div class="cap"><b>1 · Home</b><span>Open the app → start in one tap</span></div>
+    <div class="phone">
+      <div class="scroll stack" style="--gap:18px">
+        <div>
+          <p class="hint">Saturday, 26 September</p>
+          <h2 class="h1">Good morning, Priya</h2>
+        </div>
+        <div class="card">
+          <span class="chip">Today's workout</span>
+          <h3 class="h1" style="margin-top:10px">Upper A</h3>
+          <p class="hint">6 exercises · about 50 minutes</p>
+          <ul class="ex-list">
+            <li><span class="dot">1</span><span><b>Barbell Bench Press</b><span>4 sets · 6–8 reps</span></span></li>
+            <li><span class="dot">2</span><span><b>Weighted Pull-up</b><span>4 sets · 5–8 reps</span></span></li>
+            <li><span class="dot">3</span><span><b>Standing Overhead Press</b><span>3 sets · 6–8 reps</span></span></li>
+            <li><span class="hint" style="padding-left:48px">+ 3 more</span></li>
+          </ul>
+          <button class="btn btn-primary btn-block btn-lg" type="button"><svg class="i"><use href="#i-play"/></svg>Start workout</button>
+        </div>
+        <div class="card">
+          <div style="display:flex;justify-content:space-between;align-items:baseline"><h3 class="h3">This week</h3><span class="hint">2 of 4 done</span></div>
+          <div class="week" role="list">
+            <div class="day done" role="listitem" aria-label="Monday, done"><i><svg class="i" style="width:16px;height:16px"><use href="#i-check"/></svg></i>M</div>
+            <div class="day done" role="listitem" aria-label="Tuesday, done"><i><svg class="i" style="width:16px;height:16px"><use href="#i-check"/></svg></i>T</div>
+            <div class="day" role="listitem" aria-label="Wednesday, rest"><i></i>W</div>
+            <div class="day" role="listitem" aria-label="Thursday, missed"><i></i>T</div>
+            <div class="day" role="listitem" aria-label="Friday, rest"><i></i>F</div>
+            <div class="day today" role="listitem" aria-label="Saturday, today"><i>26</i>S</div>
+            <div class="day" role="listitem" aria-label="Sunday"><i></i>S</div>
+          </div>
+        </div>
+      </div>
+      <nav class="tabbar" aria-label="Main">
+        <a href="#" aria-current="page"><svg class="i"><use href="#i-home"/></svg>Home</a>
+        <a href="#"><svg class="i"><use href="#i-dumbbell"/></svg>Exercises</a>
+        <a href="#"><svg class="i"><use href="#i-list"/></svg>Workouts</a>
+        <a href="#"><svg class="i"><use href="#i-trend"/></svg>Progress</a>
+      </nav>
+    </div>
+  </section>
+
+  <!-- ============ 2. LOG A SET ============ -->
+  <section aria-label="Logging screen">
+    <div class="cap"><b>2 · During the workout</b><span>Only the current exercise; big buttons</span></div>
+    <div class="phone gym-able" id="log">
+      <div class="scroll">
+        <div class="head-row">
+          <button class="iconbtn" type="button" aria-label="Back"><svg class="i"><use href="#i-left"/></svg></button>
+          <div class="mid"><p class="hint" style="font-weight:600">Exercise 1 of 6 · 24 min</p><div class="progress"><i style="width:12%"></i></div></div>
+          <button class="iconbtn" type="button" aria-label="Swap exercise"><svg class="i"><use href="#i-swap"/></svg></button>
+        </div>
+        <h2 class="h1" style="margin-top:18px">Barbell Bench Press</h2>
+        <button class="btn btn-ghost" type="button" style="padding:0;min-height:40px"><svg class="i"><use href="#i-info"/></svg>How to do it</button>
+        <div class="card" style="margin-top:8px;padding:10px 16px 16px" id="sets"></div>
+      </div>
+      <div class="bottom" id="bottom"></div>
+    </div>
+  </section>
+
+  <!-- ============ 3. EDIT WORKOUT ============ -->
+  <section aria-label="Workout editor screen">
+    <div class="cap"><b>3 · Edit a workout</b><span>Tap ⋯ for change, replace, move or remove</span></div>
+    <div class="phone">
+      <div class="scroll stack" style="--gap:14px">
+        <div class="head-row"><button class="iconbtn" type="button" aria-label="Back"><svg class="i"><use href="#i-left"/></svg></button><span class="hint" style="font-weight:600">Saved</span></div>
+        <div><h2 class="h1">Upper A</h2>
+          <p class="hint" style="margin-top:4px">Repeats every</p>
+          <div class="days" role="group" aria-label="Days">
+            <button type="button" aria-pressed="false">M</button><button type="button" aria-pressed="true">T</button><button type="button" aria-pressed="false">W</button><button type="button" aria-pressed="false">T</button><button type="button" aria-pressed="false">F</button><button type="button" aria-pressed="true">S</button><button type="button" aria-pressed="false">S</button>
+          </div></div>
+        <div class="card exrow"><div class="grow"><p class="name">Barbell Bench Press</p><p class="meta">4 sets · 6–8 reps · 80 kg</p></div><button class="more" type="button" aria-label="Options"><svg class="i"><use href="#i-more"/></svg></button></div>
+        <div class="card exrow"><div class="grow"><p class="name">Weighted Pull-up</p><p class="meta">4 sets · 5–8 reps · +10 kg</p></div><button class="more" type="button" aria-label="Options"><svg class="i"><use href="#i-more"/></svg></button></div>
+        <div class="card exrow"><div class="grow"><p class="name">Standing Overhead Press</p><p class="meta">3 sets · 6–8 reps · 45 kg</p></div><button class="more" type="button" aria-label="Options"><svg class="i"><use href="#i-more"/></svg></button></div>
+        <button class="addbtn" type="button"><svg class="i"><use href="#i-plus"/></svg>Add exercise</button>
+      </div>
+      <div class="scrim" aria-hidden="true"></div>
+      <div class="menu" role="dialog" aria-label="Options for Barbell Bench Press">
+        <div class="grab"></div>
+        <p class="h3" style="padding:0 8px 6px">Barbell Bench Press</p>
+        <button type="button"><svg class="i"><use href="#i-pencil"/></svg>Change sets, reps and weight</button>
+        <button type="button"><svg class="i"><use href="#i-swap"/></svg>Replace with another exercise</button>
+        <button type="button"><svg class="i"><use href="#i-up"/></svg>Move up or down</button>
+        <button type="button" class="danger"><svg class="i"><use href="#i-trash"/></svg>Remove from this workout</button>
+        <p class="hint" style="padding:6px 8px 0">Your past workouts and progress are never changed.</p>
+      </div>
+    </div>
+  </section>
+</main>
+
+<script>
+(() => {
+  const root = document.documentElement;
+  document.querySelectorAll("[data-accent]").forEach((b) => b.tagName === "BUTTON" && b.addEventListener("click", () => {
+    root.dataset.accent = b.dataset.accent;
+    document.querySelectorAll("button[data-accent]").forEach((x) => x.setAttribute("aria-pressed", String(x === b)));
+  }));
+  document.querySelectorAll("[data-mode]").forEach((b) => b.addEventListener("click", () => {
+    root.dataset.theme = b.dataset.mode;
+    document.querySelectorAll("[data-mode]").forEach((x) => x.setAttribute("aria-pressed", String(x === b)));
+  }));
+
+  // Working logging demo
+  const last = [[80, 8], [80, 7], [80, 6], [77.5, 7]];
+  const s = { done: [[80, 8], [80, 7]], w: 80, r: 7, rest: 0, iv: null, pr: false };
+  const ic = (n) => `<svg class="i"><use href="#i-${n}"/></svg>`;
+  const setsEl = document.getElementById("sets"), bottom = document.getElementById("bottom");
+  function render() {
+    const n = s.done.length;
+    setsEl.innerHTML = `<div style="display:flex;justify-content:space-between;align-items:center;padding:6px 0 4px"><h3 class="h3">Sets</h3><span class="hint">Goal: 4 sets of 6–8 reps</span></div>` +
+      last.map((l, i) => {
+        if (i < n) return `<div class="setrow done"><span class="setno">${ic("check")}</span><div><p class="val">${s.done[i][0]} kg × ${s.done[i][1]} reps</p><p class="was">Last time: ${l[0]} kg × ${l[1]}</p></div><span></span></div>`;
+        if (i === n) return `<div class="setrow current"><span class="setno">${i + 1}</span><div><p class="val">Set ${i + 1} · now</p><p class="was">Last time: ${l[0]} kg × ${l[1]} reps</p></div><span></span></div>`;
+        return `<div class="setrow"><span class="setno">${i + 1}</span><div><p class="val" style="color:var(--muted)">Set ${i + 1}</p><p class="was">Last time: ${l[0]} kg × ${l[1]}</p></div><span></span></div>`;
+      }).join("");
+    const done = n >= last.length;
+    bottom.innerHTML = (s.pr ? `<div class="pr-banner" role="status">${ic("trophy")}New personal best: ${s.done[n - 1][0]} kg × ${s.done[n - 1][1]}!</div>` : "")
+      + (s.rest > 0 ? `<div class="rest" role="timer"><div style="flex:1"><p class="l">Rest</p><p class="t">${Math.floor(s.rest / 60)}:${String(s.rest % 60).padStart(2, "0")}</p></div><button type="button" data-d="add">+30 s</button><button type="button" data-d="skip">Skip</button></div>` : "")
+      + (done ? `<div class="toast">${ic("check")}All 4 sets done. Nice work!</div><button class="btn btn-primary btn-block btn-lg" type="button" data-d="reset">Next exercise ${ic("right")}</button>`
+        : `<div class="inputs" style="margin-top:0">
+            <div class="stepper"><label for="w">Weight (kg)</label><div class="row"><button type="button" data-d="w-" aria-label="Less weight">${ic("minus")}</button><input id="w" inputmode="decimal" value="${s.w}"><button type="button" data-d="w+" aria-label="More weight">${ic("plus")}</button></div></div>
+            <div class="stepper"><label for="r">Reps</label><div class="row"><button type="button" data-d="r-" aria-label="Fewer reps">${ic("minus")}</button><input id="r" inputmode="numeric" value="${s.r}"><button type="button" data-d="r+" aria-label="More reps">${ic("plus")}</button></div></div>
+          </div><button class="btn btn-primary btn-block btn-lg" type="button" data-d="log">${ic("check")}Complete set ${n + 1}</button>`);
+  }
+  document.getElementById("log").addEventListener("click", (e) => {
+    const b = e.target.closest("[data-d]"); if (!b) return;
+    const d = b.dataset.d;
+    if (d === "w-") s.w = Math.max(0, s.w - 2.5); if (d === "w+") s.w += 2.5;
+    if (d === "r-") s.r = Math.max(0, s.r - 1); if (d === "r+") s.r += 1;
+    if (d === "log") {
+      const prev = last[s.done.length];
+      s.pr = s.w * (1 + s.r / 30) > 101.3;
+      s.done.push([s.w, s.r]);
+      s.rest = 150; clearInterval(s.iv);
+      s.iv = setInterval(() => { s.rest = Math.max(0, s.rest - 1); if (!s.rest) clearInterval(s.iv); render(); }, 1000);
+    }
+    if (d === "add") s.rest += 30;
+    if (d === "skip") { s.rest = 0; clearInterval(s.iv); }
+    if (d === "reset") { s.done = [[80, 8], [80, 7]]; s.pr = false; s.rest = 0; }
+    render();
+  });
+  document.getElementById("log").addEventListener("input", (e) => { if (e.target.id === "w") s.w = parseFloat(e.target.value) || 0; if (e.target.id === "r") s.r = parseInt(e.target.value) || 0; });
+  render();
+})();
+</script>
+</body>
+</html>

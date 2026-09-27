@@ -39,7 +39,7 @@ export function RestTimer({
       )}
     >
       <div className="flex items-center justify-between">
-        <p className={cn("text-xs font-semibold uppercase tracking-wide", done ? "text-success" : "text-primary")}>
+        <p className={cn("text-sm font-bold", done ? "text-success" : "text-primary")}>
           {done ? "Rest complete" : "Rest"}
         </p>
         <p className="text-3xl font-bold tabular-nums text-foreground">{formatTime(remaining)}</p>

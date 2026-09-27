@@ -25,28 +25,31 @@ export function StrengthChart({
   const chartData = data.map((d) => ({ ...d, label: format(new Date(d.date), "d MMM") }));
 
   return (
-    <div className="h-48 rounded-xl border border-border bg-card p-3" role="img" aria-label={`${metricLabel} over time`}>
+    <div className="h-52 rounded-xl border border-border bg-card p-3 shadow-card" role="img" aria-label={`${metricLabel} over time`}>
       <ResponsiveContainer width="100%" height="100%">
         <LineChart data={chartData} margin={{ top: 8, right: 8, left: 0, bottom: 0 }}>
-          <CartesianGrid strokeDasharray="3 3" stroke="var(--border)" vertical={false} />
-          <XAxis dataKey="label" tick={{ fontSize: 11, fill: "var(--muted-foreground)" }} tickLine={false} axisLine={false} />
-          <YAxis tick={{ fontSize: 11, fill: "var(--muted-foreground)" }} tickLine={false} axisLine={false} width={40} />
+          <CartesianGrid stroke="var(--chart-grid)" vertical={false} />
+          <XAxis dataKey="label" tick={{ fontSize: 12, fill: "var(--muted-foreground)" }} tickLine={false} axisLine={false} />
+          <YAxis tick={{ fontSize: 12, fill: "var(--muted-foreground)" }} tickLine={false} axisLine={false} width={40} />
           <Tooltip
             formatter={(value) => [`${Number(value)} ${unit}`, metricLabel]}
             contentStyle={{
-              fontSize: 12,
+              fontSize: 13,
+              fontWeight: 600,
               borderRadius: 10,
-              backgroundColor: "var(--popover)",
-              color: "var(--popover-foreground)",
-              border: "1px solid var(--border)",
+              backgroundColor: "var(--inverse)",
+              color: "var(--inverse-foreground)",
+              border: "none",
             }}
+            labelStyle={{ color: "var(--inverse-foreground)" }}
+            itemStyle={{ color: "var(--inverse-foreground)" }}
           />
           <Line
             type="monotone"
             dataKey="value"
             stroke="var(--chart-1)"
             strokeWidth={2.5}
-            dot={{ r: 3, fill: "var(--chart-1)" }}
+            dot={{ r: 4, fill: "var(--card)", stroke: "var(--chart-1)", strokeWidth: 2 }}
             activeDot={{ r: 5 }}
           />
         </LineChart>

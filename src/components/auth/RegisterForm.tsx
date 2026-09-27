@@ -12,7 +12,6 @@ import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Card, CardContent, CardHeader, CardTitle, CardDescription } from "@/components/ui/card";
 import { PasswordStrengthMeter } from "@/components/auth/PasswordStrengthMeter";
-import { Magnetic } from "@/components/ui/magnetic";
 import { DEFAULT_POST_LOGIN_PATH } from "@/lib/auth/postLoginRedirect";
 
 export function RegisterForm() {
@@ -116,12 +115,12 @@ export function RegisterForm() {
                 </p>
               )}
 
-              <Magnetic className="mt-1 w-full">
+              <div className="mt-1 w-full">
                 <Button type="submit" disabled={loading} className="w-full">
                   {loading && <Loader2 className="animate-spin" />}
                   {loading ? "Creating account..." : "Create account"}
                 </Button>
-              </Magnetic>
+              </div>
             </form>
           </CardContent>
         </Card>

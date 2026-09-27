@@ -23,29 +23,32 @@ export function VolumeChart({ data }: { data: WeeklyPoint[] }) {
       >
         <ResponsiveContainer width="100%" height="100%">
           <BarChart data={data} margin={{ top: 8, right: 8, left: 0, bottom: 0 }}>
-            <CartesianGrid strokeDasharray="3 3" stroke="var(--border)" vertical={false} />
-            <XAxis dataKey="weekLabel" tick={{ fontSize: 11, fill: "var(--muted-foreground)" }} tickLine={false} axisLine={false} />
-            <YAxis tick={{ fontSize: 11, fill: "var(--muted-foreground)" }} tickLine={false} axisLine={false} width={40} />
+            <CartesianGrid stroke="var(--chart-grid)" vertical={false} />
+            <XAxis dataKey="weekLabel" tick={{ fontSize: 12, fill: "var(--muted-foreground)" }} tickLine={false} axisLine={false} />
+            <YAxis tick={{ fontSize: 12, fill: "var(--muted-foreground)" }} tickLine={false} axisLine={false} width={40} />
             <Tooltip
               cursor={{ fill: "var(--muted)" }}
               formatter={(value) => [`${Number(value).toLocaleString()} kg`, "Volume"]}
               contentStyle={{
-                fontSize: 12,
+                fontSize: 13,
+                fontWeight: 600,
                 borderRadius: 10,
-                backgroundColor: "var(--popover)",
-                color: "var(--popover-foreground)",
-                border: "1px solid var(--border)",
+                backgroundColor: "var(--inverse)",
+                color: "var(--inverse-foreground)",
+                border: "none",
               }}
+              labelStyle={{ color: "var(--inverse-foreground)" }}
+              itemStyle={{ color: "var(--inverse-foreground)" }}
             />
-            <Bar dataKey="volume" radius={[4, 4, 0, 0]}>
+            <Bar dataKey="volume" radius={[6, 6, 0, 0]}>
               {data.map((entry, i) => (
-                <Cell key={entry.weekLabel} fill={i === data.length - 1 ? "var(--primary)" : "var(--chart-1)"} />
+                <Cell key={entry.weekLabel} fill={i === data.length - 1 ? "var(--chart-1)" : "var(--chart-muted)"} />
               ))}
             </Bar>
           </BarChart>
         </ResponsiveContainer>
       </div>
-      <p className="mt-1 flex items-center justify-end gap-1.5 text-xs text-muted-foreground">
+      <p className="mt-1 flex items-center justify-end gap-1.5 text-sm text-muted-foreground">
         <span className="size-2 rounded-full" style={{ background: "var(--primary)" }} aria-hidden />
         This week
       </p>

@@ -1,0 +1,1096 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Style Tiles — Fitness Gym Companion</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@600;800;900&family=IBM+Plex+Sans:wght@400;500;600&family=JetBrains+Mono:wght@500;700&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,600;1,6..72,400&family=Geist:wght@400;500;600&family=Geist+Mono:wght@400;500;600&family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=Manrope:wght@400;500;600;700&display=swap">
+<style>
+/* ==========================================================================
+   Page chrome (the document around the tiles) — deliberately neutral
+   ========================================================================== */
+:root {
+  --page-bg: #ECEAE5;
+  --page-surface: #F8F7F3;
+  --page-fg: #1C1B19;
+  --page-muted: #5B5953;
+  --page-line: #D5D2CA;
+  --page-accent: #1C1B19;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --page-bg: #121211;
+    --page-surface: #1B1B19;
+    --page-fg: #ECEAE4;
+    --page-muted: #A19E96;
+    --page-line: #34332F;
+    --page-accent: #ECEAE4;
+  }
+}
+:root[data-theme="dark"] {
+  --page-bg: #121211;
+  --page-surface: #1B1B19;
+  --page-fg: #ECEAE4;
+  --page-muted: #A19E96;
+  --page-line: #34332F;
+  --page-accent: #ECEAE4;
+}
+
+* { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body {
+  margin: 0;
+  background: var(--page-bg);
+  color: var(--page-fg);
+  font: 400 15px/1.5 "Geist", ui-sans-serif, system-ui, "Segoe UI", sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+button, input { font: inherit; color: inherit; }
+button { cursor: pointer; }
+:focus-visible { outline: 3px solid var(--ring, var(--page-accent)); outline-offset: 2px; }
+.sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+svg.i { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; flex: none; }
+
+.doc-head {
+  max-width: 1240px; margin: 0 auto; padding: 32px 16px 20px;
+  display: grid; gap: 8px;
+}
+.doc-head h1 { margin: 0; font-size: 26px; line-height: 1.15; letter-spacing: -0.01em; font-weight: 600; }
+.doc-head p { margin: 0; max-width: 72ch; color: var(--page-muted); }
+.doc-head .meta { font: 500 12px/1.4 "Geist Mono", ui-monospace, monospace; color: var(--page-muted); }
+
+.tabbar {
+  position: sticky; top: 0; z-index: 10;
+  background: var(--page-bg);
+  border-bottom: 1px solid var(--page-line);
+}
+.tabbar-inner { max-width: 1240px; margin: 0 auto; padding: 0 16px; display: flex; gap: 4px; overflow-x: auto; align-items: stretch; }
+.tab {
+  appearance: none; border: 0; background: none; padding: 14px 14px 12px; min-height: 48px;
+  border-bottom: 3px solid transparent; color: var(--page-muted); white-space: nowrap; font-weight: 500;
+}
+.tab .k { font-family: "Geist Mono", monospace; margin-right: 6px; }
+.tab[aria-selected="true"] { color: var(--page-fg); border-bottom-color: var(--page-fg); }
+.page-theme {
+  margin-left: auto; align-self: center; appearance: none; border: 1px solid var(--page-line);
+  background: var(--page-surface); border-radius: 6px; padding: 8px 12px; min-height: 40px; white-space: nowrap; font-size: 13px;
+}
+
+/* ==========================================================================
+   Direction tokens — each direction owns its palette, type and geometry
+   ========================================================================== */
+
+/* ---- A — Scoreboard ---------------------------------------------------- */
+.dir-a {
+  --font-display: "Big Shoulders Display", "Arial Narrow", Impact, sans-serif;
+  --font-body: "IBM Plex Sans", ui-sans-serif, system-ui, sans-serif;
+  --font-num: "JetBrains Mono", ui-monospace, "Cascadia Mono", monospace;
+  --r-ctl: 2px; --r-card: 2px; --r-screen: 4px;
+}
+.dir-a[data-theme="dark"], .dir-a [data-theme="dark"] {
+  --bg: #0E0F0C; --surface: #181A15; --surface-2: #22251D; --border: #33372C;
+  --fg: #F1F3EA; --muted: #A2A897;
+  --primary: #C8F53C; --primary-fg: #10120A; --primary-text: #C8F53C;
+  --accent2: #FF7A45; --success: #5DD68C; --danger: #FF6A5C; --warning: #FFC247;
+  --ring: #C8F53C;
+}
+.dir-a[data-theme="light"], .dir-a [data-theme="light"] {
+  --bg: #F3F4EE; --surface: #FFFFFF; --surface-2: #E8EADF; --border: #D3D7C8;
+  --fg: #14150F; --muted: #595E50;
+  --primary: #C8F53C; --primary-fg: #10120A; --primary-text: #4A6600;
+  --accent2: #B8430F; --success: #1D7442; --danger: #B8322A; --warning: #8A5A00;
+  --ring: #4A6600;
+}
+
+/* ---- B — Logbook ------------------------------------------------------- */
+.dir-b {
+  --font-display: "Newsreader", "Iowan Old Style", Georgia, serif;
+  --font-body: "Geist", ui-sans-serif, system-ui, sans-serif;
+  --font-num: "Geist Mono", ui-monospace, "Cascadia Mono", monospace;
+  --r-ctl: 3px; --r-card: 0px; --r-screen: 4px;
+}
+.dir-b[data-theme="light"], .dir-b [data-theme="light"] {
+  --bg: #F6F2EA; --surface: #FFFDF8; --surface-2: #EFEAE0; --border: #DDD6C8;
+  --fg: #1B1E24; --muted: #5E636E;
+  --primary: #1F5C45; --primary-fg: #F6F2EA; --primary-text: #1F5C45;
+  --accent2: #B0322A; --success: #1F5C45; --danger: #B0322A; --warning: #8A5A00;
+  --ring: #1F5C45;
+}
+.dir-b[data-theme="dark"], .dir-b [data-theme="dark"] {
+  --bg: #15171B; --surface: #1D2025; --surface-2: #262A30; --border: #343941;
+  --fg: #ECE6DA; --muted: #9EA3AD;
+  --primary: #74C9A0; --primary-fg: #0E1A14; --primary-text: #74C9A0;
+  --accent2: #F08272; --success: #74C9A0; --danger: #F08272; --warning: #E8B45A;
+  --ring: #74C9A0;
+}
+
+/* ---- C — Plate Stack --------------------------------------------------- */
+.dir-c {
+  --font-display: "Bricolage Grotesque", ui-sans-serif, system-ui, sans-serif;
+  --font-body: "Manrope", ui-sans-serif, system-ui, sans-serif;
+  --font-num: "Bricolage Grotesque", ui-sans-serif, system-ui, sans-serif;
+  --r-ctl: 999px; --r-card: 22px; --r-screen: 28px;
+  --plate-red: #D93A2B; --plate-blue: #2F6FD6; --plate-yellow: #F2C230; --plate-green: #2E9E5B;
+}
+.dir-c[data-theme="light"], .dir-c [data-theme="light"] {
+  --bg: #F3EFE9; --surface: #FFFFFF; --surface-2: #EAE4DB; --border: #DDD5CA;
+  --fg: #1E1A16; --muted: #665D54;
+  --primary: #C2410C; --primary-fg: #FFFFFF; --primary-text: #B23B0B;
+  --accent2: #8A6400; --success: #1E7A47; --danger: #B42318; --warning: #8A6400;
+  --ring: #B23B0B;
+  --timer-bg: #1E1A16; --timer-fg: #F3EFE9;
+}
+.dir-c[data-theme="dark"], .dir-c [data-theme="dark"] {
+  --bg: #171411; --surface: #231F1B; --surface-2: #2E2924; --border: #3A342E;
+  --fg: #F4EEE6; --muted: #ADA398;
+  --primary: #FF7A3D; --primary-fg: #1E0E05; --primary-text: #FF8A52;
+  --accent2: #F2C230; --success: #5BC98A; --danger: #FF6B5B; --warning: #F2C230;
+  --ring: #FF8A52;
+  --timer-bg: #3A342E; --timer-fg: #F4EEE6;
+}
+
+/* ==========================================================================
+   Tile layout (shared)
+   ========================================================================== */
+.dir { background: var(--bg); color: var(--fg); font-family: var(--font-body); padding: 32px 16px 64px; transition: background-color 200ms ease-out, color 200ms ease-out; }
+.dir[hidden] { display: none; }
+.tile-grid { max-width: 1240px; margin: 0 auto; display: grid; grid-template-columns: minmax(0, 1fr) 400px; gap: 48px; align-items: start; }
+@media (max-width: 980px) { .tile-grid { grid-template-columns: minmax(0, 1fr); } }
+.tile-info { display: grid; gap: 40px; min-width: 0; }
+.tile-screen { position: sticky; top: 72px; display: grid; gap: 10px; justify-items: center; }
+@media (max-width: 980px) { .tile-screen { position: static; } }
+
+.lbl { font: 600 12px/1.3 var(--font-body); letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted); margin: 0 0 14px; }
+.intro { display: grid; gap: 12px; }
+.intro .letter { font: 500 13px/1 var(--font-num); color: var(--muted); }
+.intro h2 { margin: 0; font-family: var(--font-display); color: var(--fg); }
+.intro .words { margin: 0; font-weight: 600; color: var(--primary-text); }
+.intro p { margin: 0; max-width: 62ch; color: var(--fg); }
+.intro .fonts { color: var(--muted); font-size: 14px; }
+.theme-switch { display: inline-flex; border: 1px solid var(--border); border-radius: var(--r-ctl); overflow: hidden; width: fit-content; }
+.theme-switch button { appearance: none; border: 0; background: transparent; padding: 0 16px; min-height: 44px; color: var(--muted); font-weight: 500; }
+.theme-switch button[aria-pressed="true"] { background: var(--fg); color: var(--bg); }
+
+/* palette */
+.palettes { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
+@media (max-width: 640px) { .palettes { grid-template-columns: minmax(0, 1fr); } }
+.swatches { background: var(--bg); color: var(--fg); border: 1px solid var(--border); border-radius: var(--r-card); padding: 16px; display: grid; gap: 14px; }
+.swatches h3 { margin: 0; font: 600 13px/1.2 var(--font-body); }
+.chips { display: grid; grid-template-columns: repeat(auto-fill, minmax(96px, 1fr)); gap: 8px; }
+.chip { display: grid; gap: 4px; font: 500 11px/1.25 var(--font-num); color: var(--muted); min-width: 0; }
+.chip span:first-child { height: 36px; border-radius: min(var(--r-card), 8px); border: 1px solid var(--border); }
+.chip b { color: var(--fg); font-weight: 600; overflow-wrap: anywhere; }
+.ratios { display: grid; gap: 4px; margin: 0; padding: 0; list-style: none; font: 500 12px/1.4 var(--font-num); }
+.ratios li { display: flex; justify-content: space-between; gap: 12px; border-top: 1px solid var(--border); padding-top: 4px; }
+.ratios .pass { color: var(--success); }
+.ratios .fail { color: var(--danger); }
+
+/* type scale */
+.scale { display: grid; gap: 0; border-top: 1px solid var(--border); }
+.scale-row { display: grid; grid-template-columns: 120px minmax(0, 1fr); gap: 16px; align-items: baseline; padding: 14px 0; border-bottom: 1px solid var(--border); }
+@media (max-width: 640px) { .scale-row { grid-template-columns: minmax(0, 1fr); gap: 4px; } }
+.scale-row .spec { font: 500 11px/1.4 var(--font-num); color: var(--muted); }
+.scale-row > :last-child { min-width: 0; overflow-wrap: anywhere; }
+
+/* components */
+.comp-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
+@media (max-width: 640px) { .comp-grid { grid-template-columns: minmax(0, 1fr); } }
+.comp { background: var(--surface); border: 1px solid var(--border); border-radius: var(--r-card); padding: 18px; display: grid; gap: 14px; align-content: start; min-width: 0; }
+.btn-row { display: flex; flex-wrap: wrap; gap: 10px; }
+.btn {
+  display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+  min-height: 48px; padding: 0 20px; border-radius: var(--r-ctl); border: 1px solid transparent;
+  font: 600 16px/1 var(--font-body); text-decoration: none; transition: background-color 120ms ease-out, transform 120ms ease-out;
+}
+.btn:active { transform: translateY(1px); }
+.btn-primary { background: var(--primary); color: var(--primary-fg); }
+.btn-primary:hover { background: color-mix(in srgb, var(--primary) 88%, var(--fg)); }
+.btn-secondary { background: var(--surface-2); color: var(--fg); border-color: var(--border); }
+.btn-secondary:hover { background: color-mix(in srgb, var(--surface-2) 85%, var(--fg)); }
+.btn-ghost { background: transparent; color: var(--fg); }
+.btn-ghost:hover { background: var(--surface-2); }
+.btn-block { width: 100%; }
+.field { display: grid; gap: 6px; }
+.field label { font-weight: 600; font-size: 14px; }
+.field input {
+  min-height: 48px; padding: 0 14px; border-radius: min(var(--r-ctl), 12px); border: 1px solid var(--border);
+  background: var(--bg); color: var(--fg); font: 500 18px/1 var(--font-num); font-variant-numeric: tabular-nums; width: 100%;
+}
+.field input[aria-invalid="true"] { border-color: var(--danger); box-shadow: 0 0 0 1px var(--danger); }
+.field .err { color: var(--danger); font-size: 14px; font-weight: 500; margin: 0; }
+.row { display: flex; align-items: center; gap: 12px; }
+.row .grow { flex: 1; min-width: 0; }
+.row .title { font-weight: 600; margin: 0; }
+.row .sub { margin: 2px 0 0; color: var(--muted); font-size: 14px; }
+.tag { display: inline-flex; align-items: center; gap: 6px; font: 600 12px/1 var(--font-body); color: var(--primary-text); }
+.stat .fig { font: 700 40px/1 var(--font-num); font-variant-numeric: tabular-nums; margin: 6px 0 4px; }
+.stat .fig small { font-size: 16px; font-weight: 500; color: var(--muted); margin-left: 4px; }
+.stat .delta { color: var(--success); font-weight: 600; font-size: 14px; margin: 0; }
+.stat svg.spark { width: 100%; height: 44px; margin-top: 8px; }
+.spark path { fill: none; stroke: var(--primary-text); stroke-width: 2; }
+.spark .base { stroke: var(--border); stroke-width: 1; }
+
+/* phone frame */
+.phone-cap { font: 500 12px/1.3 var(--font-num); color: var(--muted); text-align: center; }
+.phone {
+  width: 100%; max-width: 375px; height: 780px; overflow-y: auto; overscroll-behavior: contain;
+  background: var(--bg); color: var(--fg); border: 1px solid var(--border); border-radius: var(--r-screen);
+  font-family: var(--font-body);
+}
+.reset-demo { appearance: none; background: none; border: 0; color: var(--muted); text-decoration: underline; text-underline-offset: 3px; min-height: 40px; font-size: 13px; }
+
+/* shared key-screen primitives */
+.scr { min-height: 100%; display: flex; flex-direction: column; }
+.scr .spacer { flex: 1; min-height: 8px; }
+.iconbtn { appearance: none; display: inline-grid; place-items: center; width: 48px; height: 48px; border: 1px solid var(--border); background: var(--surface); color: var(--fg); border-radius: var(--r-ctl); }
+.num { font-family: var(--font-num); font-variant-numeric: tabular-nums; }
+.syncnote { display: flex; align-items: center; gap: 8px; font-size: 13px; color: var(--muted); }
+.syncnote svg.i { width: 16px; height: 16px; }
+.stepper { display: grid; grid-template-columns: 48px minmax(0, 1fr) 48px; align-items: center; gap: 6px; }
+.stepper input {
+  width: 100%; min-width: 0; border: 0; background: transparent; text-align: center; color: var(--fg);
+  font-family: var(--font-num); font-variant-numeric: tabular-nums; padding: 0; -moz-appearance: textfield;
+}
+.stepper input::-webkit-outer-spin-button, .stepper input::-webkit-inner-spin-button { -webkit-appearance: none; margin: 0; }
+.stepper button { appearance: none; width: 48px; height: 48px; display: grid; place-items: center; border: 1px solid var(--border); background: var(--surface-2); color: var(--fg); border-radius: var(--r-ctl); }
+.formerr { color: var(--danger); font-weight: 600; font-size: 14px; margin: 8px 0 0; }
+.note { font-size: 13px; color: var(--muted); margin: 8px 0 0; }
+.note:empty { margin: 0; }
+/* Thumb zone: timer, inputs and the log action stay pinned to the bottom of the screen;
+   exercise info scrolls underneath. Fixes P2/P3 (action and timer below the fold). */
+.thumb { position: sticky; bottom: 0; z-index: 1; background: var(--bg); display: grid; gap: 10px; padding-top: 10px; box-shadow: 0 -1px 0 var(--border); }
+.dir-c .thumb { box-shadow: none; }
+
+/* ==========================================================================
+   A — Scoreboard: specifics
+   ========================================================================== */
+.dir-a .intro h2 { font-size: 64px; line-height: 0.9; font-weight: 900; text-transform: uppercase; letter-spacing: 0.01em; }
+.dir-a .lbl { font-family: var(--font-num); font-weight: 500; letter-spacing: 0.06em; }
+.dir-a .btn { font-family: var(--font-display); font-weight: 800; font-size: 20px; letter-spacing: 0.04em; text-transform: uppercase; }
+.dir-a .comp { background: var(--surface); }
+.dir-a .stat .fig { font-family: var(--font-display); font-weight: 900; font-size: 64px; }
+
+.dir-a .scr { padding: 12px 14px 14px; gap: 10px; }
+.dir-a .a-top { display: flex; align-items: center; gap: 10px; }
+.dir-a .a-top .mid { flex: 1; min-width: 0; display: flex; justify-content: space-between; align-items: baseline; gap: 8px; }
+.dir-a .a-top .wk { font: 600 13px/1.2 var(--font-body); color: var(--muted); text-transform: uppercase; letter-spacing: 0.06em; }
+.dir-a .a-top .clock { font: 500 14px/1 var(--font-num); color: var(--muted); }
+.dir-a .segs { display: grid; grid-auto-flow: column; grid-auto-columns: 1fr; gap: 3px; }
+.dir-a .segs span { height: 4px; background: var(--surface-2); }
+.dir-a .segs .is-done { background: var(--muted); }
+.dir-a .segs .is-now { background: var(--primary); }
+.dir-a .a-name { margin: 6px 0 0; font: 900 36px/0.92 var(--font-display); text-transform: uppercase; letter-spacing: 0.005em; }
+.dir-a .a-meta { margin: 0; font: 500 12px/1.3 var(--font-num); color: var(--muted); text-transform: uppercase; letter-spacing: 0.04em; }
+.dir-a .a-cue { margin: 0; font-size: 14px; line-height: 1.45; color: var(--fg); border-left: 2px solid var(--primary-text); padding-left: 10px; }
+.dir-a table { width: 100%; border-collapse: collapse; font-family: var(--font-num); font-variant-numeric: tabular-nums; font-size: 15px; }
+.dir-a th { text-align: left; font: 500 11px/1 var(--font-num); letter-spacing: 0.08em; color: var(--muted); padding: 0 0 6px; border-bottom: 1px solid var(--border); }
+.dir-a td { padding: 9px 0; border-bottom: 1px solid var(--border); }
+.dir-a td:first-child { width: 44px; color: var(--muted); }
+.dir-a tr.now td { color: var(--primary-text); }
+.dir-a tr.now td:first-child { box-shadow: inset 3px 0 0 var(--primary); padding-left: 8px; color: var(--primary-text); }
+.dir-a td.st { text-align: right; width: 88px; font-size: 12px; }
+.dir-a .ok { color: var(--success); }
+.dir-a .pend { color: var(--warning); }
+.dir-a .timer { background: var(--surface); border: 1px solid var(--border); padding: 8px 10px 8px 12px; display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 6px 12px; align-items: center; }
+.dir-a .timer .t-lbl { font: 500 11px/1 var(--font-num); letter-spacing: 0.08em; color: var(--muted); margin: 0 0 2px; text-transform: uppercase; }
+.dir-a .timer .t-val { font: 900 44px/0.9 var(--font-display); color: var(--accent2); margin: 0; }
+.dir-a .timer .t-bar { grid-column: 1 / -1; height: 4px; background: var(--surface-2); }
+.dir-a .timer .t-bar i { display: block; height: 100%; background: var(--accent2); transition: width 1s linear; }
+.dir-a .timer .t-act { display: flex; gap: 6px; }
+.dir-a .timer .btn { min-height: 44px; padding: 0 12px; font-size: 17px; }
+.dir-a .form { }
+.dir-a .form .f-lbl { font: 500 12px/1.3 var(--font-num); letter-spacing: 0.04em; color: var(--muted); margin: 0 0 6px; text-transform: uppercase; }
+.dir-a .pair { display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; gap: 4px; }
+.dir-a .pair .x { font: 800 28px/1 var(--font-display); color: var(--muted); }
+.dir-a .unit { display: block; text-align: center; font: 500 11px/1 var(--font-num); letter-spacing: 0.08em; color: var(--muted); margin-top: 2px; }
+.dir-a .stepper { grid-template-columns: 1fr; gap: 4px; }
+.dir-a .stepper input { font: 900 68px/0.95 var(--font-display); height: 66px; order: 1; }
+.dir-a .stepper .btns { order: 2; display: grid; grid-template-columns: 1fr 1fr; gap: 4px; }
+.dir-a .stepper button { width: 100%; }
+.dir-a .log { margin-top: 8px; min-height: 60px; font-size: 26px; }
+.dir-a .foot { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; }
+.dir-a .foot .btn { min-height: 44px; font-size: 16px; padding: 0 8px; }
+.dir-a .alldone { background: var(--surface); border: 1px solid var(--border); padding: 14px; display: grid; gap: 10px; }
+.dir-a .alldone p { margin: 0; font: 800 24px/1 var(--font-display); text-transform: uppercase; }
+
+/* ==========================================================================
+   B — Logbook: specifics
+   ========================================================================== */
+.dir-b .intro h2 { font-size: 52px; line-height: 1; font-weight: 400; letter-spacing: -0.02em; }
+.dir-b .intro h2 em { font-style: italic; }
+.dir-b .lbl { font-family: var(--font-body); }
+.dir-b .comp { border-width: 1px 0 0; padding: 18px 0 0; background: transparent; }
+.dir-b .btn { font-weight: 500; }
+.dir-b .stat .fig { font-family: var(--font-display); font-weight: 400; font-size: 52px; letter-spacing: -0.02em; }
+
+.dir-b .scr { padding: 14px 18px 16px; }
+.dir-b .b-top { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+.dir-b .b-top .back { display: inline-flex; align-items: center; gap: 2px; min-height: 44px; padding: 0 8px 0 0; background: none; border: 0; font-weight: 500; }
+.dir-b .b-top .clock { font: 500 14px/1 var(--font-num); color: var(--muted); }
+.dir-b .b-top .edit { background: none; border: 1px solid var(--border); border-radius: var(--r-ctl); min-height: 44px; padding: 0 12px; display: inline-flex; gap: 6px; align-items: center; font-size: 14px; font-weight: 500; }
+.dir-b .b-top .edit svg.i { width: 16px; height: 16px; }
+.dir-b .b-prog { margin: 14px 0 0; font-size: 13px; color: var(--muted); }
+.dir-b .b-name { margin: 4px 0 0; font: 400 34px/1.05 var(--font-display); letter-spacing: -0.015em; }
+.dir-b .b-meta { margin: 6px 0 0; font-size: 13px; color: var(--muted); letter-spacing: 0.02em; }
+.dir-b .b-cue { margin: 12px 0 0; font: italic 400 17px/1.4 var(--font-display); color: var(--fg); }
+.dir-b .ledger { margin-top: 16px; position: relative; border-top: 2px solid var(--fg); }
+.dir-b .ledger::before { content: ""; position: absolute; top: 0; bottom: 0; left: 38px; width: 1px; background: color-mix(in srgb, var(--accent2) 55%, transparent); }
+.dir-b .lrow { display: grid; grid-template-columns: 38px 1fr 1fr 28px; align-items: center; min-height: 44px; border-bottom: 1px solid var(--border); font: 500 16px/1 var(--font-num); font-variant-numeric: tabular-nums; }
+.dir-b .lrow > * { padding: 0 8px; }
+.dir-b .lrow .n { color: var(--muted); padding-left: 2px; }
+.dir-b .lrow.head { min-height: 32px; font: 500 11px/1.2 var(--font-body); letter-spacing: 0.06em; text-transform: uppercase; color: var(--muted); }
+.dir-b .lrow .last { color: var(--muted); }
+.dir-b .lrow.now { background: var(--surface); }
+.dir-b .lrow.now .today { color: var(--primary-text); text-decoration: underline; text-decoration-style: dotted; text-underline-offset: 4px; }
+.dir-b .lrow .st { display: grid; place-items: center; padding: 0; }
+.dir-b .lrow .st svg.i { width: 18px; height: 18px; }
+.dir-b .ok { color: var(--success); }
+.dir-b .pend { color: var(--warning); }
+.dir-b .pendtext { grid-column: 2 / -1; font: 500 12px/1.2 var(--font-body); color: var(--warning); padding: 0 8px 8px; margin-top: -6px; }
+.dir-b .timer { margin-top: 0; display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 8px 12px; align-items: end; }
+.dir-b .timer .t-lbl { font-size: 13px; color: var(--muted); margin: 0; }
+.dir-b .timer .t-val { font: 400 44px/1 var(--font-display); letter-spacing: -0.02em; margin: 2px 0 0; font-variant-numeric: tabular-nums lining-nums; }
+.dir-b .timer .t-act { display: flex; gap: 4px; }
+.dir-b .timer .btn { min-height: 44px; padding: 0 12px; font-size: 14px; }
+.dir-b .timer .t-bar { grid-column: 1 / -1; height: 2px; background: var(--border); }
+.dir-b .timer .t-bar i { display: block; height: 100%; background: var(--fg); transition: width 1s linear; }
+.dir-b .form { }
+.dir-b .fields { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+.dir-b .fields .f-lbl { display: block; font-size: 13px; color: var(--muted); margin-bottom: 6px; }
+.dir-b .stepper { grid-template-columns: 44px minmax(0, 1fr) 44px; gap: 4px; border-bottom: 2px solid var(--fg); padding-bottom: 4px; }
+.dir-b .stepper button { width: 44px; height: 44px; background: transparent; border-color: transparent; }
+.dir-b .stepper button:hover { background: var(--surface-2); }
+.dir-b .stepper input { font: 500 30px/1 var(--font-num); height: 44px; }
+.dir-b .log { margin-top: 12px; min-height: 56px; font-size: 17px; }
+.dir-b .log .num { font-weight: 400; opacity: 0.85; }
+.dir-b .foot { display: flex; justify-content: space-between; }
+.dir-b .foot .btn { min-height: 44px; padding: 0 8px; font-size: 14px; }
+.dir-b .alldone { border-top: 2px solid var(--fg); padding-top: 12px; display: grid; gap: 12px; }
+.dir-b .alldone p { margin: 0; font: italic 400 22px/1.2 var(--font-display); }
+
+/* ==========================================================================
+   C — Plate Stack: specifics
+   ========================================================================== */
+.dir-c .intro h2 { font-size: 56px; line-height: 0.95; font-weight: 800; letter-spacing: -0.03em; }
+.dir-c .lbl { text-transform: none; letter-spacing: 0; font-size: 14px; font-weight: 700; color: var(--fg); }
+.dir-c .comp { border: 0; background: var(--surface); }
+.dir-c .btn { font-weight: 700; padding: 0 24px; }
+.dir-c .btn-secondary { border-color: transparent; }
+.dir-c .field input { border-radius: 14px; }
+.dir-c .swatches { border-radius: 18px; }
+.dir-c .stat .fig { font-family: var(--font-display); font-weight: 800; font-size: 52px; letter-spacing: -0.03em; }
+
+.dir-c .scr { padding: 12px; gap: 10px; }
+.dir-c .c-top { display: flex; align-items: center; gap: 8px; }
+.dir-c .c-top .pill { flex: 1; min-width: 0; min-height: 48px; display: flex; align-items: center; justify-content: center; gap: 8px; background: var(--surface); border-radius: 999px; font-weight: 700; font-size: 14px; }
+.dir-c .c-top .pill .num { font-weight: 600; color: var(--muted); }
+.dir-c .iconbtn { border: 0; border-radius: 999px; }
+.dir-c .card { background: var(--surface); border-radius: 22px; padding: 16px; display: grid; gap: 10px; }
+.dir-c .c-kicker { display: flex; align-items: center; justify-content: space-between; gap: 8px; font-size: 13px; font-weight: 600; color: var(--muted); }
+.dir-c .split { display: inline-flex; align-items: center; gap: 6px; padding: 4px 10px 4px 6px; border-radius: 999px; background: color-mix(in srgb, var(--plate-red) 14%, transparent); color: var(--fg); font-weight: 700; }
+.dir-c .split i { width: 12px; height: 12px; border-radius: 50%; background: var(--plate-red); }
+.dir-c .c-name { margin: 0; font: 800 30px/1 var(--font-display); letter-spacing: -0.025em; }
+.dir-c .c-meta { margin: 0; font-size: 14px; color: var(--muted); font-weight: 500; }
+.dir-c .c-cue { margin: 0; font-size: 14px; line-height: 1.45; background: var(--surface-2); padding: 10px 12px; border-radius: 14px; }
+.dir-c .bar { display: grid; gap: 6px; }
+.dir-c .bar svg { width: 100%; height: 64px; display: block; }
+.dir-c .bar .cap { display: flex; justify-content: space-between; font-size: 13px; font-weight: 600; color: var(--muted); }
+.dir-c .bar .cap b { color: var(--fg); }
+.dir-c .last { display: flex; gap: 6px; flex-wrap: wrap; }
+.dir-c .last span { font: 600 14px/1 var(--font-num); font-variant-numeric: tabular-nums; padding: 8px 10px; border-radius: 999px; background: var(--surface-2); color: var(--muted); }
+.dir-c .last span.is-done { color: var(--fg); text-decoration: line-through; text-decoration-color: var(--muted); }
+.dir-c .last span.is-next { background: var(--fg); color: var(--bg); }
+.dir-c .pendline { display: flex; align-items: center; gap: 8px; font-size: 13px; font-weight: 600; color: var(--warning); }
+.dir-c .pendline svg.i { width: 16px; height: 16px; }
+.dir-c .timer { background: var(--timer-bg); color: var(--timer-fg); border-radius: 22px; padding: 12px 12px 12px 18px; display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 8px; align-items: center; }
+.dir-c .timer .t-lbl { font-size: 13px; font-weight: 700; opacity: 0.75; margin: 0; }
+.dir-c .timer .t-val { font: 800 44px/1 var(--font-display); letter-spacing: -0.03em; margin: 0; font-variant-numeric: tabular-nums; }
+.dir-c .timer .t-act { display: flex; gap: 6px; }
+.dir-c .timer .btn { min-height: 48px; padding: 0 16px; font-size: 15px; background: color-mix(in srgb, var(--timer-fg) 14%, transparent); color: var(--timer-fg); border: 0; }
+.dir-c .timer .t-bar { grid-column: 1 / -1; height: 8px; border-radius: 99px; background: color-mix(in srgb, var(--timer-fg) 18%, transparent); overflow: hidden; }
+.dir-c .timer .t-bar i { display: block; height: 100%; background: var(--plate-yellow); border-radius: 99px; transition: width 1s linear; }
+.dir-c .fields { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+.dir-c .tilein { background: var(--surface); border-radius: 22px; padding: 10px; display: grid; gap: 4px; }
+.dir-c .tilein .f-lbl { text-align: center; font-size: 13px; font-weight: 700; color: var(--muted); }
+.dir-c .stepper { grid-template-columns: 1fr; }
+.dir-c .stepper input { font: 800 48px/1 var(--font-num); letter-spacing: -0.03em; height: 56px; }
+.dir-c .stepper .btns { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; }
+.dir-c .stepper button { width: 100%; height: 48px; border: 0; border-radius: 999px; background: var(--surface-2); }
+.dir-c .log { min-height: 64px; font-size: 19px; }
+.dir-c .foot { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 6px; }
+.dir-c .foot .btn { min-height: 48px; padding: 0 8px; font-size: 14px; background: var(--surface); }
+.dir-c .alldone { background: var(--surface); border-radius: 22px; padding: 16px; display: grid; gap: 12px; }
+.dir-c .alldone p { margin: 0; font: 800 24px/1.05 var(--font-display); letter-spacing: -0.02em; }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { transition-duration: 0.01ms !important; animation-duration: 0.01ms !important; }
+}
+</style>
+</head>
+<body>
+
+<!-- Icon sprite: Lucide paths, 2px stroke, one set only -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-check" viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></symbol>
+  <symbol id="i-left" viewBox="0 0 24 24"><path d="m15 18-6-6 6-6"/></symbol>
+  <symbol id="i-right" viewBox="0 0 24 24"><path d="m9 18 6-6-6-6"/></symbol>
+  <symbol id="i-plus" viewBox="0 0 24 24"><path d="M5 12h14M12 5v14"/></symbol>
+  <symbol id="i-minus" viewBox="0 0 24 24"><path d="M5 12h14"/></symbol>
+  <symbol id="i-pencil" viewBox="0 0 24 24"><path d="M21.17 6.81a1 1 0 0 0-3.99-3.99L3.84 16.17a2 2 0 0 0-.5.83l-1.32 4.35a.5.5 0 0 0 .62.62l4.35-1.32a2 2 0 0 0 .83-.5z"/></symbol>
+  <symbol id="i-cloudoff" viewBox="0 0 24 24"><path d="m2 2 20 20"/><path d="M5.78 5.78A7 7 0 0 0 9 19h8.5a4.5 4.5 0 0 0 1.31-.19"/><path d="M21.53 16.5A4.5 4.5 0 0 0 17.5 10h-1.79A7 7 0 0 0 10 5.07"/></symbol>
+  <symbol id="i-swap" viewBox="0 0 24 24"><path d="M8 3 4 7l4 4"/><path d="M4 7h16"/><path d="m16 21 4-4-4-4"/><path d="M20 17H4"/></symbol>
+  <symbol id="i-play" viewBox="0 0 24 24"><path d="M6 4v16l14-8z"/></symbol>
+</svg>
+
+<header class="doc-head">
+  <p class="meta">redesign / style-tiles.html · Phase 2 · pick one direction</p>
+  <h1>Three directions for Fitness Gym Companion</h1>
+  <p>Each tile shows its palette in light and dark (with live WCAG contrast ratios), the type scale with real product copy, core components, and a working version of the priority screen: <strong>logging a set in Gym Mode</strong>. The phone screens are interactive: use the steppers, log a set, and watch the rest timer.</p>
+</header>
+
+<nav class="tabbar" aria-label="Directions">
+  <div class="tabbar-inner" role="tablist">
+    <button class="tab" role="tab" id="tab-a" aria-controls="dir-a" aria-selected="true"><span class="k">A</span>Scoreboard</button>
+    <button class="tab" role="tab" id="tab-b" aria-controls="dir-b" aria-selected="false" tabindex="-1"><span class="k">B</span>Logbook</button>
+    <button class="tab" role="tab" id="tab-c" aria-controls="dir-c" aria-selected="false" tabindex="-1"><span class="k">C</span>Plate Stack</button>
+    <button class="page-theme" type="button" id="page-theme">Page: auto</button>
+  </div>
+</nav>
+
+<!-- ======================================================================
+     A — SCOREBOARD
+     ====================================================================== -->
+<section class="dir dir-a" id="dir-a" role="tabpanel" aria-labelledby="tab-a" data-theme="dark">
+  <div class="tile-grid">
+    <div class="tile-info">
+      <div class="intro">
+        <span class="letter">Direction A</span>
+        <h2>Scoreboard</h2>
+        <p class="words">Loud, exact, relentless.</p>
+        <p>A night-session gym scoreboard. The signature is <strong>oversized condensed numerals</strong>: the weight and reps you're about to lift are the largest thing on every screen, readable from a bench two metres away. Everything else is hairlines, uppercase labels and one signal-lime colour that only appears on the action you take next.</p>
+        <p class="fonts">Big Shoulders Display · IBM Plex Sans · JetBrains Mono — 2px corners, dense, dark-first.</p>
+        <div class="theme-switch" role="group" aria-label="Tile theme">
+          <button type="button" data-set-theme="dark" aria-pressed="true">Dark / Gym Mode</button>
+          <button type="button" data-set-theme="light" aria-pressed="false">Light</button>
+        </div>
+      </div>
+
+      <section><h3 class="lbl">Palette</h3>
+        <div class="palettes">
+          <div class="swatches" data-theme="dark" data-name="Dark / Gym Mode"></div>
+          <div class="swatches" data-theme="light" data-name="Light"></div>
+        </div>
+      </section>
+
+      <section><h3 class="lbl">Type scale · 1.333</h3>
+        <div class="scale">
+          <div class="scale-row"><span class="spec">Figure 76/0.95<br>Big Shoulders 900</span><span style="font:900 76px/0.95 var(--font-display)">80 × 8</span></div>
+          <div class="scale-row"><span class="spec">H1 40/0.92<br>Big Shoulders 900</span><span style="font:900 40px/0.92 var(--font-display);text-transform:uppercase">Barbell Bench Press</span></div>
+          <div class="scale-row"><span class="spec">H2 24/1.1<br>Big Shoulders 800</span><span style="font:800 24px/1.1 var(--font-display);text-transform:uppercase">Last time · Mon 22 Sep</span></div>
+          <div class="scale-row"><span class="spec">Body 16/1.5<br>Plex Sans 400</span><span style="font:400 16px/1.5 var(--font-body)">Pin your shoulder blades, touch the bar to your lower chest, then drive up and slightly back.</span></div>
+          <div class="scale-row"><span class="spec">Label 12/1.3<br>JetBrains Mono 500</span><span style="font:500 12px/1.3 var(--font-num);letter-spacing:.06em">SET 3 OF 4 · TARGET 6–8 REPS · REST 2:30</span></div>
+        </div>
+      </section>
+
+      <section><h3 class="lbl">Components</h3>
+        <div class="comp-grid">
+          <div class="comp">
+            <span class="lbl" style="margin:0">Buttons</span>
+            <div class="btn-row">
+              <button class="btn btn-primary" type="button">Log set 3</button>
+              <button class="btn btn-secondary" type="button">Add exercise</button>
+              <button class="btn btn-ghost" type="button">Skip rest</button>
+            </div>
+          </div>
+          <div class="comp">
+            <div class="field">
+              <label for="a-w">Weight (kg)</label>
+              <input id="a-w" inputmode="decimal" value="0" aria-invalid="true" aria-describedby="a-w-err">
+              <p class="err" id="a-w-err">Enter a weight above 0 to log this set.</p>
+            </div>
+          </div>
+          <div class="comp">
+            <div class="row">
+              <div class="grow">
+                <span class="tag">Scheduled today</span>
+                <p class="title" style="font:800 24px/1 var(--font-display);text-transform:uppercase;margin-top:6px">Upper A</p>
+                <p class="sub num">6 exercises · ~52 min</p>
+              </div>
+              <button class="btn btn-primary" type="button" aria-label="Start Upper A"><svg class="i"><use href="#i-play"/></svg>Start</button>
+            </div>
+          </div>
+          <div class="comp stat">
+            <span class="lbl" style="margin:0">Bench press · est. 1RM</span>
+            <p class="fig num">101.5<small>kg</small></p>
+            <p class="delta">+3.5 kg since 25 Aug</p>
+            <svg class="spark" viewBox="0 0 200 44" preserveAspectRatio="none" aria-hidden="true"><path class="base" d="M0 43H200"/><path d="M0 34 L33 31 L66 32 L100 24 L133 20 L166 16 L200 9"/></svg>
+          </div>
+        </div>
+      </section>
+    </div>
+
+    <div class="tile-screen">
+      <p class="phone-cap">Key screen · F2 Log a set · 375 × 780</p>
+      <div class="phone" data-dir="a" aria-label="Direction A key screen: active workout"></div>
+      <button class="reset-demo" type="button" data-reset="a">Reset screen</button>
+    </div>
+  </div>
+</section>
+
+<!-- ======================================================================
+     B — LOGBOOK
+     ====================================================================== -->
+<section class="dir dir-b" id="dir-b" role="tabpanel" aria-labelledby="tab-b" data-theme="light" hidden>
+  <div class="tile-grid">
+    <div class="tile-info">
+      <div class="intro">
+        <span class="letter">Direction B</span>
+        <h2>The <em>Logbook</em></h2>
+        <p class="words">Calm, literate, methodical.</p>
+        <p>A well-kept paper training log, made digital. The signature is the <strong>ruled log row with a margin rule</strong>: last time and today sit on the same line, the way lifters have written it in notebooks for decades. A serif for names and cues gives it a considered voice; everything numeric is monospaced so columns line up.</p>
+        <p class="fonts">Newsreader · Geist · Geist Mono — square corners, ruled lines, generous space, light-first.</p>
+        <div class="theme-switch" role="group" aria-label="Tile theme">
+          <button type="button" data-set-theme="light" aria-pressed="true">Light</button>
+          <button type="button" data-set-theme="dark" aria-pressed="false">Dark / Gym Mode</button>
+        </div>
+      </div>
+
+      <section><h3 class="lbl">Palette</h3>
+        <div class="palettes">
+          <div class="swatches" data-theme="light" data-name="Light"></div>
+          <div class="swatches" data-theme="dark" data-name="Dark / Gym Mode"></div>
+        </div>
+      </section>
+
+      <section><h3 class="lbl">Type scale · 1.25</h3>
+        <div class="scale">
+          <div class="scale-row"><span class="spec">Figure 52/1<br>Newsreader 400</span><span style="font:400 52px/1 var(--font-display);letter-spacing:-.02em">80 kg × 8</span></div>
+          <div class="scale-row"><span class="spec">H1 34/1.05<br>Newsreader 400</span><span style="font:400 34px/1.05 var(--font-display);letter-spacing:-.015em">Barbell Bench Press</span></div>
+          <div class="scale-row"><span class="spec">H2 20/1.2<br>Geist 600</span><span style="font:600 20px/1.2 var(--font-body)">Last time · Mon 22 Sep</span></div>
+          <div class="scale-row"><span class="spec">Body 16/1.55<br>Geist 400</span><span style="font:400 16px/1.55 var(--font-body)">Pin your shoulder blades, touch the bar to your lower chest, then drive up and slightly back.</span></div>
+          <div class="scale-row"><span class="spec">Data 16/1<br>Geist Mono 500</span><span style="font:500 16px/1 var(--font-num)">80 × 8 · 80 × 7 · 80 × 6 · 77.5 × 7</span></div>
+        </div>
+      </section>
+
+      <section><h3 class="lbl">Components</h3>
+        <div class="comp-grid">
+          <div class="comp">
+            <span class="lbl" style="margin:0">Buttons</span>
+            <div class="btn-row">
+              <button class="btn btn-primary" type="button">Log set 3</button>
+              <button class="btn btn-secondary" type="button">Add exercise</button>
+              <button class="btn btn-ghost" type="button">Skip rest</button>
+            </div>
+          </div>
+          <div class="comp">
+            <div class="field">
+              <label for="b-w">Weight (kg)</label>
+              <input id="b-w" inputmode="decimal" value="0" aria-invalid="true" aria-describedby="b-w-err">
+              <p class="err" id="b-w-err">Enter a weight above 0 to log this set.</p>
+            </div>
+          </div>
+          <div class="comp">
+            <div class="row">
+              <div class="grow">
+                <span class="tag">Scheduled today</span>
+                <p class="title" style="font:400 24px/1.1 var(--font-display);margin-top:4px">Upper A</p>
+                <p class="sub num">6 exercises · ~52 min</p>
+              </div>
+              <button class="btn btn-primary" type="button" aria-label="Start Upper A"><svg class="i"><use href="#i-play"/></svg>Start</button>
+            </div>
+          </div>
+          <div class="comp stat">
+            <span class="lbl" style="margin:0">Bench press · est. 1RM</span>
+            <p class="fig num">101.5<small>kg</small></p>
+            <p class="delta">+3.5 kg since 25 Aug</p>
+            <svg class="spark" viewBox="0 0 200 44" preserveAspectRatio="none" aria-hidden="true"><path class="base" d="M0 43H200"/><path d="M0 34 L33 31 L66 32 L100 24 L133 20 L166 16 L200 9"/></svg>
+          </div>
+        </div>
+      </section>
+    </div>
+
+    <div class="tile-screen">
+      <p class="phone-cap">Key screen · F2 Log a set · 375 × 780</p>
+      <div class="phone" data-dir="b" aria-label="Direction B key screen: active workout"></div>
+      <button class="reset-demo" type="button" data-reset="b">Reset screen</button>
+    </div>
+  </div>
+</section>
+
+<!-- ======================================================================
+     C — PLATE STACK
+     ====================================================================== -->
+<section class="dir dir-c" id="dir-c" role="tabpanel" aria-labelledby="tab-c" data-theme="light" hidden>
+  <div class="tile-grid">
+    <div class="tile-info">
+      <div class="intro">
+        <span class="letter">Direction C</span>
+        <h2>Plate Stack</h2>
+        <p class="words">Bold, warm, fast.</p>
+        <p>Loading a bar: chunky, tactile, friendly. The signature is <strong>sets drawn as plates on a bar</strong>, colour-coded by the competition plate code (red push, blue pull, yellow legs, green mobility). Every logged set adds a plate, so progress through a workout is visible at a glance. Big pill controls and borderless stone tiles feel like equipment in the hand.</p>
+        <p class="fonts">Bricolage Grotesque · Manrope — 22px tiles, pill controls, medium density, light-first.</p>
+        <div class="theme-switch" role="group" aria-label="Tile theme">
+          <button type="button" data-set-theme="light" aria-pressed="true">Light</button>
+          <button type="button" data-set-theme="dark" aria-pressed="false">Dark / Gym Mode</button>
+        </div>
+      </div>
+
+      <section><h3 class="lbl">Palette</h3>
+        <div class="palettes">
+          <div class="swatches" data-theme="light" data-name="Light" data-plates="1"></div>
+          <div class="swatches" data-theme="dark" data-name="Dark / Gym Mode" data-plates="1"></div>
+        </div>
+      </section>
+
+      <section><h3 class="lbl">Type scale · 1.25</h3>
+        <div class="scale">
+          <div class="scale-row"><span class="spec">Figure 48/1<br>Bricolage 800</span><span style="font:800 48px/1 var(--font-display);letter-spacing:-.03em">80 kg × 8</span></div>
+          <div class="scale-row"><span class="spec">H1 30/1<br>Bricolage 800</span><span style="font:800 30px/1 var(--font-display);letter-spacing:-.025em">Barbell Bench Press</span></div>
+          <div class="scale-row"><span class="spec">H2 20/1.2<br>Bricolage 700</span><span style="font:700 20px/1.2 var(--font-display)">Last time · Mon 22 Sep</span></div>
+          <div class="scale-row"><span class="spec">Body 16/1.5<br>Manrope 500</span><span style="font:500 16px/1.5 var(--font-body)">Pin your shoulder blades, touch the bar to your lower chest, then drive up and slightly back.</span></div>
+          <div class="scale-row"><span class="spec">Label 13/1.3<br>Manrope 700</span><span style="font:700 13px/1.3 var(--font-body)">Set 3 of 4 · target 6–8 reps · rest 2:30</span></div>
+        </div>
+      </section>
+
+      <section><h3 class="lbl">Components</h3>
+        <div class="comp-grid">
+          <div class="comp">
+            <span class="lbl" style="margin:0">Buttons</span>
+            <div class="btn-row">
+              <button class="btn btn-primary" type="button">Log set 3</button>
+              <button class="btn btn-secondary" type="button">Add exercise</button>
+              <button class="btn btn-ghost" type="button">Skip rest</button>
+            </div>
+          </div>
+          <div class="comp">
+            <div class="field">
+              <label for="c-w">Weight (kg)</label>
+              <input id="c-w" inputmode="decimal" value="0" aria-invalid="true" aria-describedby="c-w-err">
+              <p class="err" id="c-w-err">Enter a weight above 0 to log this set.</p>
+            </div>
+          </div>
+          <div class="comp">
+            <div class="row">
+              <div class="grow">
+                <span class="tag">Scheduled today</span>
+                <p class="title" style="font:800 24px/1 var(--font-display);letter-spacing:-.02em;margin-top:6px">Upper A</p>
+                <p class="sub num">6 exercises · ~52 min</p>
+              </div>
+              <button class="btn btn-primary" type="button" aria-label="Start Upper A"><svg class="i"><use href="#i-play"/></svg>Start</button>
+            </div>
+          </div>
+          <div class="comp stat">
+            <span class="lbl" style="margin:0">Bench press · est. 1RM</span>
+            <p class="fig num">101.5<small>kg</small></p>
+            <p class="delta">+3.5 kg since 25 Aug</p>
+            <svg class="spark" viewBox="0 0 200 44" preserveAspectRatio="none" aria-hidden="true"><path class="base" d="M0 43H200"/><path d="M0 34 L33 31 L66 32 L100 24 L133 20 L166 16 L200 9"/></svg>
+          </div>
+        </div>
+      </section>
+    </div>
+
+    <div class="tile-screen">
+      <p class="phone-cap">Key screen · F2 Log a set · 375 × 780</p>
+      <div class="phone" data-dir="c" aria-label="Direction C key screen: active workout"></div>
+      <button class="reset-demo" type="button" data-reset="c">Reset screen</button>
+    </div>
+  </div>
+</section>
+
+<!-- Mock data — shaped like WorkoutSession / SessionExercise / SetLog + previous performance -->
+<script type="application/json" id="mock-data">
+{
+  "session": { "id": "cmg8x2k1p0003", "workoutName": "Upper A", "elapsedSeconds": 1458, "status": "IN_PROGRESS" },
+  "exerciseIndex": 1,
+  "exerciseCount": 6,
+  "nextExerciseName": "Weighted Pull-up",
+  "sessionExercise": {
+    "id": "cmg8x2k1p0011",
+    "exercise": {
+      "name": "Barbell Bench Press",
+      "slug": "barbell-bench-press",
+      "splitCategory": "PUSH",
+      "primaryMuscle": "CHEST",
+      "secondaryMuscles": ["TRICEPS", "FRONT_DELTS"],
+      "quickCue": "Pin your shoulder blades, touch the bar to your lower chest, then drive up and slightly back.",
+      "trackingType": "WEIGHT_REPS"
+    },
+    "targetSets": 4, "targetRepMin": 6, "targetRepMax": 8, "targetWeight": 80, "restSeconds": 150,
+    "setLogs": [
+      { "id": "cmg8x2m9a0020", "setNumber": 1, "weight": 80, "reps": 8, "pending": false },
+      { "id": "4b1f0c2e-7d7a-4d4f-9c1a-2f6f6b1f9a11", "setNumber": 2, "weight": 80, "reps": 7, "pending": true }
+    ],
+    "previousPerformance": {
+      "date": "2026-09-22", "dateLabel": "Mon 22 Sep",
+      "sets": [ { "weight": 80, "reps": 8 }, { "weight": 80, "reps": 7 }, { "weight": 80, "reps": 6 }, { "weight": 77.5, "reps": 7 } ]
+    }
+  },
+  "muscleLabels": { "CHEST": "Chest", "TRICEPS": "Triceps", "FRONT_DELTS": "Front delts" }
+}
+</script>
+
+<script>
+(() => {
+  const DATA = JSON.parse(document.getElementById("mock-data").textContent);
+  const SE = DATA.sessionExercise;
+  const PREV = SE.previousPerformance.sets;
+
+  const ic = (n) => `<svg class="i" aria-hidden="true"><use href="#i-${n}"/></svg>`;
+  const fmtW = (w) => (Number.isInteger(w) ? String(w) : w.toFixed(1));
+  const mmss = (s) => `${Math.floor(s / 60)}:${String(s % 60).padStart(2, "0")}`;
+  const muscles = [SE.exercise.primaryMuscle, ...SE.exercise.secondaryMuscles].map((m) => DATA.muscleLabels[m]);
+  const pendingCount = (s) => s.logged.filter((x) => x.pending).length;
+  const syncText = (n) => `${n} set${n === 1 ? "" : "s"} waiting to sync`;
+
+  /* ---------------- Tabs ---------------- */
+  const tabs = [...document.querySelectorAll('[role="tab"]')];
+  function selectTab(tab, focus) {
+    tabs.forEach((t) => {
+      const on = t === tab;
+      t.setAttribute("aria-selected", String(on));
+      t.tabIndex = on ? 0 : -1;
+      document.getElementById(t.getAttribute("aria-controls")).hidden = !on;
+    });
+    if (focus) tab.focus();
+    try { history.replaceState(null, "", "#" + tab.id.slice(4)); } catch (e) {}
+  }
+  tabs.forEach((t, i) => {
+    t.addEventListener("click", () => selectTab(t));
+    t.addEventListener("keydown", (e) => {
+      if (e.key === "ArrowRight" || e.key === "ArrowLeft") {
+        const n = tabs[(i + (e.key === "ArrowRight" ? 1 : tabs.length - 1)) % tabs.length];
+        selectTab(n, true);
+      }
+    });
+  });
+  const initial = tabs.find((t) => "#" + t.id.slice(4) === location.hash);
+  if (initial) selectTab(initial);
+
+  /* ---------------- Page theme toggle ---------------- */
+  const pageBtn = document.getElementById("page-theme");
+  const modes = ["auto", "light", "dark"];
+  let pm = 0;
+  pageBtn.addEventListener("click", () => {
+    pm = (pm + 1) % 3;
+    if (modes[pm] === "auto") document.documentElement.removeAttribute("data-theme");
+    else document.documentElement.setAttribute("data-theme", modes[pm]);
+    pageBtn.textContent = "Page: " + modes[pm];
+  });
+
+  /* ---------------- Per-tile theme switch ---------------- */
+  document.querySelectorAll(".dir").forEach((dir) => {
+    dir.querySelectorAll("[data-set-theme]").forEach((b) => {
+      b.addEventListener("click", () => {
+        dir.dataset.theme = b.dataset.setTheme;
+        dir.querySelectorAll("[data-set-theme]").forEach((x) => x.setAttribute("aria-pressed", String(x === b)));
+      });
+    });
+  });
+
+  /* ---------------- Palettes + live contrast ---------------- */
+  const lum = (hex) => {
+    const c = [1, 3, 5].map((i) => parseInt(hex.slice(i, i + 2), 16) / 255)
+      .map((v) => (v <= 0.03928 ? v / 12.92 : ((v + 0.055) / 1.055) ** 2.4));
+    return 0.2126 * c[0] + 0.7152 * c[1] + 0.0722 * c[2];
+  };
+  const ratio = (a, b) => { const [x, y] = [lum(a), lum(b)].sort((m, n) => n - m); return (x + 0.05) / (y + 0.05); };
+  const SW = ["bg", "surface", "surface-2", "border", "fg", "muted", "primary", "primary-text", "accent2", "success", "danger", "warning"];
+  const PAIRS = [
+    ["fg", "bg", "Text on background", 4.5],
+    ["muted", "surface", "Muted on surface", 4.5],
+    ["primary-fg", "primary", "Primary button label", 4.5],
+    ["primary-text", "surface", "Primary as text", 4.5],
+    ["accent2", "surface", "Secondary accent", 3],
+    ["danger", "surface", "Error text", 4.5],
+    ["border", "bg", "Border (decorative)", 0],
+  ];
+  document.querySelectorAll(".swatches").forEach((el) => {
+    const cs = getComputedStyle(el);
+    const v = (k) => cs.getPropertyValue("--" + k).trim();
+    const keys = el.dataset.plates ? [...SW, "plate-red", "plate-blue", "plate-yellow", "plate-green"] : SW;
+    const chips = keys.map((k) => `<div class="chip"><span style="background:${v(k)}"></span><b>${k}</b>${v(k)}</div>`).join("");
+    const rows = PAIRS.map(([a, b, label, min]) => {
+      const r = ratio(v(a), v(b));
+      const cls = min === 0 ? "" : r >= min ? "pass" : "fail";
+      const verdict = min === 0 ? "" : r >= min ? " AA" : " fail";
+      return `<li><span>${label}</span><span class="${cls}">${r.toFixed(2)}:1${verdict}</span></li>`;
+    }).join("");
+    el.innerHTML = `<h3>${el.dataset.name}</h3><div class="chips">${chips}</div><ul class="ratios">${rows}</ul>`;
+  });
+
+  /* ---------------- Key screen state ---------------- */
+  const fresh = () => {
+    const logged = SE.setLogs.map((s) => ({ w: s.weight, r: s.reps, pending: s.pending }));
+    const last = logged[logged.length - 1];
+    return { weight: last.w, reps: last.r, logged, timer: null, error: null, note: "", iv: null };
+  };
+
+  /* Shared fragments */
+  const stepper = (field, value, label, step, unit) => `
+    <div class="stepper">
+      <input data-field="${field}" inputmode="decimal" aria-label="${label}" value="${fmtW(value)}">
+      <div class="btns">
+        <button type="button" data-act="${field}-" aria-label="Decrease ${label.toLowerCase()} by ${step}">${ic("minus")}</button>
+        <button type="button" data-act="${field}+" aria-label="Increase ${label.toLowerCase()} by ${step}">${ic("plus")}</button>
+      </div>
+    </div>`;
+  const timerBlock = (s, extra = "") => {
+    if (!s.timer) return "";
+    const pct = (s.timer.remaining / s.timer.total) * 100;
+    return `<div class="timer" role="timer" aria-label="Rest timer">
+      <div><p class="t-lbl">Rest${extra}</p><p class="t-val num" data-timer-value>${mmss(s.timer.remaining)}</p></div>
+      <div class="t-act">
+        <button class="btn btn-secondary" type="button" data-act="add30">+30 s</button>
+        <button class="btn btn-ghost" type="button" data-act="skip">Skip rest</button>
+      </div>
+      <div class="t-bar" aria-hidden="true"><i data-timer-bar style="width:${pct}%"></i></div>
+    </div>`;
+  };
+
+  /* ---------------- A — Scoreboard ---------------- */
+  function renderA(s) {
+    const n = s.logged.length;
+    const done = n >= SE.targetSets;
+    const segs = Array.from({ length: DATA.exerciseCount }, (_, i) =>
+      `<span class="${i < DATA.exerciseIndex ? "is-done" : i === DATA.exerciseIndex ? "is-now" : ""}"></span>`).join("");
+    const rows = Array.from({ length: SE.targetSets }, (_, i) => {
+      const p = PREV[i];
+      const l = s.logged[i];
+      const now = i === n && !done;
+      const today = l ? `${fmtW(l.w)} × ${l.r}` : now ? `${fmtW(s.weight)} × ${s.reps}` : "—";
+      const st = l ? (l.pending ? `<span class="pend">SYNCING</span>` : `<span class="ok">${ic("check")}</span>`) : now ? "NOW" : "";
+      return `<tr class="${now ? "now" : ""}"><td>${i + 1}</td><td>${p ? `${fmtW(p.weight)} × ${p.reps}` : "—"}</td><td>${today}</td><td class="st">${st}</td></tr>`;
+    }).join("");
+    const pc = pendingCount(s);
+    return `<div class="scr">
+      <div class="a-top">
+        <button class="iconbtn" type="button" aria-label="Back to workout overview">${ic("left")}</button>
+        <div class="mid"><span class="wk">${DATA.session.workoutName} · Ex ${DATA.exerciseIndex + 1}/${DATA.exerciseCount}</span><span class="clock">${mmss(DATA.session.elapsedSeconds)}</span></div>
+        <button class="iconbtn" type="button" aria-label="Edit targets for ${SE.exercise.name}">${ic("pencil")}</button>
+      </div>
+      <div class="segs" aria-hidden="true">${segs}</div>
+      <h1 class="a-name">${SE.exercise.name}</h1>
+      <p class="a-meta">${muscles.join(" · ")}</p>
+      <p class="a-cue">${SE.exercise.quickCue}</p>
+      <table><caption class="sr-only">Sets: last time and today</caption>
+        <thead><tr><th scope="col">SET</th><th scope="col">LAST · ${SE.previousPerformance.dateLabel.toUpperCase()}</th><th scope="col">TODAY</th><th scope="col" class="st"><span class="sr-only">Status</span></th></tr></thead>
+        <tbody>${rows}</tbody></table>
+      ${pc ? `<p class="syncnote">${ic("cloudoff")}${syncText(pc)} — saved on this phone</p>` : ""}
+      <div class="spacer"></div>
+      <div class="thumb">
+      ${timerBlock(s)}
+      ${done ? `<div class="alldone"><p>All ${SE.targetSets} sets logged</p><button class="btn btn-primary btn-block" type="button" data-act="next">Next: ${DATA.nextExerciseName} ${ic("right")}</button></div>` : `
+      <div class="form">
+        <p class="f-lbl">Set ${n + 1} of ${SE.targetSets} · target ${SE.targetRepMin}–${SE.targetRepMax} @ ${SE.targetWeight} kg</p>
+        <div class="pair">
+          <div>${stepper("w", s.weight, "Weight", 2.5)}<span class="unit">KG</span></div>
+          <span class="x" aria-hidden="true">×</span>
+          <div>${stepper("r", s.reps, "Reps", 1)}<span class="unit">REPS</span></div>
+        </div>
+        ${s.error ? `<p class="formerr" role="alert">${s.error}</p>` : ""}
+        <button class="btn btn-primary btn-block log" type="button" data-act="log">Log set ${n + 1}</button>
+      </div>`}
+      <div class="foot">
+        <button class="btn btn-ghost" type="button" data-act="prev">${ic("left")}Prev</button>
+        <button class="btn btn-ghost" type="button" data-act="swap">${ic("swap")}Swap</button>
+        <button class="btn btn-ghost" type="button" data-act="next">Next${ic("right")}</button>
+      </div>
+      <p class="note" aria-live="polite">${s.note}</p>
+      </div>
+    </div>`;
+  }
+
+  /* ---------------- B — Logbook ---------------- */
+  function renderB(s) {
+    const n = s.logged.length;
+    const done = n >= SE.targetSets;
+    const rows = Array.from({ length: SE.targetSets }, (_, i) => {
+      const p = PREV[i];
+      const l = s.logged[i];
+      const now = i === n && !done;
+      const today = l ? `${fmtW(l.w)} × ${l.r}` : now ? `${fmtW(s.weight)} × ${s.reps}` : "";
+      const st = l ? (l.pending ? `<span class="pend" title="Waiting to sync">${ic("cloudoff")}</span>` : `<span class="ok">${ic("check")}</span>`) : "";
+      const stLabel = l ? (l.pending ? "waiting to sync" : "saved") : now ? "current set" : "not logged";
+      return `<div class="lrow${now ? " now" : ""}" role="row">
+          <span class="n" role="cell">${i + 1}</span>
+          <span class="last" role="cell">${p ? `${fmtW(p.weight)} × ${p.reps}` : "—"}</span>
+          <span class="today" role="cell">${today}</span>
+          <span class="st" role="cell"><span class="sr-only">${stLabel}</span>${st}</span>
+        </div>`;
+    }).join("");
+    const pc = pendingCount(s);
+    return `<div class="scr">
+      <div class="b-top">
+        <button class="back" type="button" aria-label="Back to workout overview">${ic("left")}${DATA.session.workoutName}</button>
+        <span class="clock num" aria-label="Elapsed time">${mmss(DATA.session.elapsedSeconds)}</span>
+        <button class="edit" type="button">${ic("pencil")}Edit targets</button>
+      </div>
+      <p class="b-prog">Exercise ${DATA.exerciseIndex + 1} of ${DATA.exerciseCount} · next: ${DATA.nextExerciseName}</p>
+      <h1 class="b-name">${SE.exercise.name}</h1>
+      <p class="b-meta">${muscles.join(" · ")} · target ${SE.targetSets} × ${SE.targetRepMin}–${SE.targetRepMax} @ ${SE.targetWeight} kg</p>
+      <p class="b-cue">“${SE.exercise.quickCue}”</p>
+      <div class="ledger" role="table" aria-label="Sets: last time and today">
+        <div class="lrow head" role="row"><span class="n" role="columnheader">Set</span><span role="columnheader">${SE.previousPerformance.dateLabel}</span><span role="columnheader">Today</span><span role="columnheader"><span class="sr-only">Status</span></span></div>
+        ${rows}
+      </div>
+      ${pc ? `<p class="syncnote" style="margin-top:8px">${ic("cloudoff")}${syncText(pc)}. Saved on this phone; it uploads when you're back online.</p>` : ""}
+      <div class="spacer"></div>
+      <div class="thumb">
+      ${timerBlock(s, ` · next set ${Math.min(n + 1, SE.targetSets)}`)}
+      ${done ? `<div class="alldone"><p>All ${SE.targetSets} sets written down.</p><button class="btn btn-primary btn-block" type="button" data-act="next">Next: ${DATA.nextExerciseName} ${ic("right")}</button></div>` : `
+      <div class="form">
+        <div class="fields">
+          <div><span class="f-lbl">Weight, kg</span>${stepperB("w", s.weight, "Weight", 2.5)}</div>
+          <div><span class="f-lbl">Reps</span>${stepperB("r", s.reps, "Reps", 1)}</div>
+        </div>
+        ${s.error ? `<p class="formerr" role="alert">${s.error}</p>` : ""}
+        <button class="btn btn-primary btn-block log" type="button" data-act="log">Log set ${n + 1} <span class="num">· ${fmtW(s.weight)} × ${s.reps}</span></button>
+      </div>`}
+      <div class="foot">
+        <button class="btn btn-ghost" type="button" data-act="prev">${ic("left")}Previous</button>
+        <button class="btn btn-ghost" type="button" data-act="swap">${ic("swap")}Swap exercise</button>
+        <button class="btn btn-ghost" type="button" data-act="next">Next${ic("right")}</button>
+      </div>
+      <p class="note" aria-live="polite">${s.note}</p>
+      </div>
+    </div>`;
+  }
+  const stepperB = (field, value, label, step) => `
+    <div class="stepper">
+      <button type="button" data-act="${field}-" aria-label="Decrease ${label.toLowerCase()} by ${step}">${ic("minus")}</button>
+      <input data-field="${field}" inputmode="decimal" aria-label="${label}" value="${fmtW(value)}">
+      <button type="button" data-act="${field}+" aria-label="Increase ${label.toLowerCase()} by ${step}">${ic("plus")}</button>
+    </div>`;
+
+  /* ---------------- C — Plate Stack ---------------- */
+  function barSvg(s) {
+    // A barbell sleeve seen side-on: logged sets are solid plates, pending ones outlined, remaining ones ghosted.
+    const plates = Array.from({ length: SE.targetSets }, (_, i) => {
+      const x = 118 + i * 30;
+      const l = s.logged[i];
+      if (l && !l.pending) return `<rect x="${x}" y="6" width="22" height="52" rx="5" fill="var(--plate-red)"/>`;
+      if (l && l.pending) return `<rect x="${x + 1.5}" y="7.5" width="19" height="49" rx="4" fill="none" stroke="var(--plate-red)" stroke-width="3" stroke-dasharray="5 4"/>`;
+      return `<rect x="${x + 1}" y="7" width="20" height="50" rx="5" fill="none" stroke="var(--border)" stroke-width="2"/>`;
+    }).join("");
+    return `<svg viewBox="0 0 280 64" role="img" aria-label="${s.logged.length} of ${SE.targetSets} sets loaded on the bar">
+      <rect x="0" y="28" width="104" height="8" rx="2" fill="var(--muted)"/>
+      <rect x="100" y="18" width="10" height="28" rx="2" fill="var(--fg)"/>
+      <rect x="110" y="26" width="170" height="12" rx="3" fill="var(--surface-2)"/>
+      ${plates}
+    </svg>`;
+  }
+  function renderC(s) {
+    const n = s.logged.length;
+    const done = n >= SE.targetSets;
+    const pc = pendingCount(s);
+    const lastChips = PREV.map((p, i) => `<span class="${i < n ? "is-done" : i === n ? "is-next" : ""}">${fmtW(p.weight)}×${p.reps}</span>`).join("");
+    return `<div class="scr">
+      <div class="c-top">
+        <button class="iconbtn" type="button" aria-label="Back to workout overview">${ic("left")}</button>
+        <div class="pill">${DATA.session.workoutName} <span class="num">${mmss(DATA.session.elapsedSeconds)}</span></div>
+        <button class="iconbtn" type="button" aria-label="Edit targets for ${SE.exercise.name}">${ic("pencil")}</button>
+      </div>
+      <div class="card">
+        <div class="c-kicker"><span class="split"><i aria-hidden="true"></i>Push</span><span>Exercise ${DATA.exerciseIndex + 1} of ${DATA.exerciseCount}</span></div>
+        <h1 class="c-name">${SE.exercise.name}</h1>
+        <p class="c-meta">${muscles.join(" · ")}</p>
+        <p class="c-cue">${SE.exercise.quickCue}</p>
+        <div class="bar">
+          ${barSvg(s)}
+          <div class="cap"><span><b>${n} of ${SE.targetSets}</b> sets</span><span>Target ${SE.targetRepMin}–${SE.targetRepMax} @ ${SE.targetWeight} kg</span></div>
+        </div>
+        <div><p class="c-meta" style="margin-bottom:6px">Last time · ${SE.previousPerformance.dateLabel}</p><div class="last">${lastChips}</div></div>
+        ${pc ? `<p class="pendline">${ic("cloudoff")}${syncText(pc)}</p>` : ""}
+      </div>
+      <div class="spacer"></div>
+      <div class="thumb">
+      ${timerBlock(s)}
+      ${done ? `<div class="alldone"><p>Bar's full. All ${SE.targetSets} sets logged.</p><button class="btn btn-primary btn-block" type="button" data-act="next">Next: ${DATA.nextExerciseName} ${ic("right")}</button></div>` : `
+      <div class="fields">
+        <div class="tilein"><span class="f-lbl">Weight · kg</span>${stepper("w", s.weight, "Weight", 2.5)}</div>
+        <div class="tilein"><span class="f-lbl">Reps</span>${stepper("r", s.reps, "Reps", 1)}</div>
+      </div>
+      ${s.error ? `<p class="formerr" role="alert">${s.error}</p>` : ""}
+      <button class="btn btn-primary btn-block log" type="button" data-act="log">Log set ${n + 1}</button>`}
+      <div class="foot">
+        <button class="btn btn-ghost" type="button" data-act="prev">${ic("left")}Prev</button>
+        <button class="btn btn-ghost" type="button" data-act="swap">${ic("swap")}Swap</button>
+        <button class="btn btn-ghost" type="button" data-act="next">Next${ic("right")}</button>
+      </div>
+      <p class="note" aria-live="polite" style="margin:0 4px">${s.note}</p>
+      </div>
+    </div>`;
+  }
+
+  const RENDER = { a: renderA, b: renderB, c: renderC };
+
+  /* ---------------- Behaviour (shared) ---------------- */
+  document.querySelectorAll(".phone").forEach((root) => {
+    const dir = root.dataset.dir;
+    let s = fresh();
+
+    const render = () => {
+      const focusAct = document.activeElement && root.contains(document.activeElement) ? document.activeElement.dataset.act : null;
+      root.innerHTML = RENDER[dir](s);
+      if (focusAct) { const el = root.querySelector(`[data-act="${focusAct}"]`); if (el) el.focus(); }
+    };
+    const stopTimer = () => { if (s.iv) clearInterval(s.iv); s.iv = null; };
+    const startTimer = (secs) => {
+      stopTimer();
+      s.timer = { total: secs, remaining: secs };
+      s.iv = setInterval(() => {
+        if (!s.timer) return stopTimer();
+        s.timer.remaining = Math.max(0, s.timer.remaining - 1);
+        if (s.timer.remaining === 0) { stopTimer(); s.timer = null; s.note = "Rest over — time for your next set."; render(); return; }
+        const v = root.querySelector("[data-timer-value]"); if (v) v.textContent = mmss(s.timer.remaining);
+        const b = root.querySelector("[data-timer-bar]"); if (b) b.style.width = (s.timer.remaining / s.timer.total) * 100 + "%";
+      }, 1000);
+    };
+
+    root.addEventListener("input", (e) => {
+      const f = e.target.dataset.field;
+      if (!f) return;
+      const v = parseFloat(e.target.value);
+      if (f === "w") s.weight = Number.isFinite(v) ? v : 0;
+      if (f === "r") s.reps = Number.isFinite(v) ? Math.round(v) : 0;
+      s.error = null;
+    });
+
+    root.addEventListener("click", (e) => {
+      const t = e.target.closest("[data-act]");
+      if (!t) return;
+      const act = t.dataset.act;
+      s.note = "";
+      if (act === "w-") s.weight = Math.max(0, s.weight - 2.5);
+      if (act === "w+") s.weight = s.weight + 2.5;
+      if (act === "r-") s.reps = Math.max(0, s.reps - 1);
+      if (act === "r+") s.reps = s.reps + 1;
+      if (act === "add30" && s.timer) { s.timer.total += 30; s.timer.remaining += 30; }
+      if (act === "skip") { stopTimer(); s.timer = null; }
+      if (act === "prev" || act === "next" || act === "swap") {
+        s.note = act === "swap" ? "Opens alternatives for Barbell Bench Press without leaving the workout (full prototype)." : `Moves to the ${act === "next" ? "next" : "previous"} exercise (full prototype).`;
+      }
+      if (act === "log") {
+        if (!(s.weight > 0)) s.error = "Enter a weight above 0 to log this set.";
+        else if (!(s.reps > 0)) s.error = "Enter at least 1 rep to log this set.";
+        else {
+          s.error = null;
+          const set = { w: s.weight, r: s.reps, pending: true };
+          s.logged.push(set);
+          // Simulate the sync queue reconciling the optimistic set a moment later.
+          setTimeout(() => { set.pending = false; if (!root.querySelector("input:focus")) render(); }, 1600);
+          startTimer(SE.restSeconds);
+        }
+      }
+      render();
+    });
+
+    document.querySelector(`[data-reset="${dir}"]`).addEventListener("click", () => { stopTimer(); s = fresh(); render(); });
+    render();
+  });
+})();
+</script>
+</body>
+</html>

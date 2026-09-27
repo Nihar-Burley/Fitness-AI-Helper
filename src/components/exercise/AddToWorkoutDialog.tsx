@@ -11,7 +11,6 @@ import { Spinner } from "@/components/ui/spinner";
 import { Input } from "@/components/ui/input";
 import { Dialog, DialogContent, DialogHeader, DialogTitle } from "@/components/ui/dialog";
 import { Separator } from "@/components/ui/separator";
-import { Magnetic } from "@/components/ui/magnetic";
 
 interface WorkoutSummary {
   id: string;
@@ -82,12 +81,12 @@ export function AddToWorkoutDialog({ exerciseId, exerciseName }: { exerciseId: s
 
   return (
     <>
-      <Magnetic className="w-full">
+      <div className="w-full">
         <Button size="lg" className="w-full" onClick={handleOpen}>
           <Plus aria-hidden />
           Add to Workout
         </Button>
-      </Magnetic>
+      </div>
 
       <Dialog open={open} onOpenChange={setOpen}>
         <DialogContent aria-describedby={undefined}>

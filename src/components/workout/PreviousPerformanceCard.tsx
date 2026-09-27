@@ -25,7 +25,7 @@ export function PreviousPerformanceCard({
 
   return (
     <div className="rounded-xl border border-border bg-card p-3">
-      <p className="flex items-center gap-1.5 text-xs font-semibold uppercase tracking-wide text-muted-foreground">
+      <p className="flex items-center gap-1.5 text-sm font-bold text-muted-foreground">
         <History className="size-3.5" aria-hidden />
         Last time - {format(new Date(data.performedAt), "d MMM yyyy")}
       </p>

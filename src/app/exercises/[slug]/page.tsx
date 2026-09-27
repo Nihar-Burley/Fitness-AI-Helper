@@ -1,7 +1,6 @@
 import { notFound } from "next/navigation";
 import type { Metadata } from "next";
 import Link from "next/link";
-import { Bricolage_Grotesque } from "next/font/google";
 import {
   ChevronLeft,
   PlayCircle,
@@ -39,32 +38,29 @@ import {
 } from "@/lib/exercises/taxonomy";
 import { TRACKING_TYPE_LABELS } from "@/lib/exercises/trackingType";
 import { CATEGORY_LABELS } from "@/lib/exercises/taxonomy";
-import { cn } from "@/lib/utils";
 
-// Same display face as the exercise cards, so the catalog and this page read as one product.
-const display = Bricolage_Grotesque({ subsets: ["latin"], weight: ["600", "700", "800"] });
 
 function SectionHeading({ icon: Icon, children }: { icon: LucideIcon; children: React.ReactNode }) {
   return (
-    <h2 className={cn(display.className, "mb-3 flex items-center gap-2 text-base text-foreground")}>
+    <h2 className="mb-3 flex items-center gap-2 text-[17px] font-semibold text-foreground">
       <Icon className="size-4.5 text-primary" aria-hidden />
       {children}
     </h2>
   );
 }
 
-/** Small-caps meta label, used for every field label on the page so the hierarchy between
+/** Meta label, used for every field label on the page so the hierarchy between
  * "what this is" and "the value" is consistent from the hero down to the sidebar. */
 function MetaLabel({ children }: { children: React.ReactNode }) {
-  return <p className="text-[11px] font-semibold uppercase tracking-wide text-muted-foreground">{children}</p>;
+  return <p className="text-sm font-bold text-muted-foreground">{children}</p>;
 }
 
 function StepList({ steps }: { steps: string[] }) {
   return (
     <ol className="flex flex-col gap-3">
       {steps.map((step, i) => (
-        <li key={i} className="flex items-start gap-3 text-sm text-foreground/90">
-          <span className="mt-0.5 flex size-5.5 shrink-0 items-center justify-center rounded-full bg-primary/10 text-xs font-semibold text-primary">
+        <li key={i} className="flex items-start gap-3 text-foreground">
+          <span className="mt-0.5 flex size-6.5 shrink-0 items-center justify-center rounded-full bg-primary-soft text-[13px] font-bold text-primary">
             {i + 1}
           </span>
           <span className="leading-relaxed">{step}</span>
@@ -93,12 +89,12 @@ function HowToCard({
     <Card className="gap-0 py-0">
       <CardContent className="flex flex-col gap-4 p-5">
         <div className="flex items-center gap-2.5">
-          <span className="flex size-8 shrink-0 items-center justify-center rounded-lg bg-primary/10">
+          <span className="flex size-9 shrink-0 items-center justify-center rounded-md bg-primary-soft">
             <Icon className="size-4 text-primary" aria-hidden />
           </span>
-          <h2 className={cn(display.className, "flex-1 text-base text-foreground")}>{title}</h2>
+          <h2 className="flex-1 text-[17px] font-semibold text-foreground">{title}</h2>
           {typeof count === "number" && count > 0 && (
-            <span className="text-[11px] font-semibold uppercase tracking-wide text-muted-foreground">
+            <span className="text-sm font-bold text-muted-foreground">
               {count} {count === 1 ? "step" : "steps"}
             </span>
           )}
@@ -109,9 +105,9 @@ function HowToCard({
   );
 }
 
-const TABS_LIST_CLASS = "h-auto w-full justify-start gap-6 rounded-none border-b border-border bg-transparent p-0";
-const TAB_TRIGGER_CLASS =
-  "flex-none rounded-none border-b-2 border-transparent px-0.5 pb-3 text-muted-foreground shadow-none data-[state=active]:border-primary data-[state=active]:bg-transparent data-[state=active]:text-foreground data-[state=active]:shadow-none";
+// Segmented tabs, full width (see ui/tabs).
+const TABS_LIST_CLASS = "w-full";
+const TAB_TRIGGER_CLASS = "";
 
 export async function generateMetadata({
   params,
@@ -188,10 +184,8 @@ export default async function ExerciseDetailPage({
         Back to Exercises
       </Link>
 
-      {/* Editorial hero - the demo clip is the backdrop, the name sits on it. Same language as
-          the exercise cards in the catalog, so arriving here feels like the card opening up
-          rather than landing on an unrelated layout. */}
-      <section className="relative mb-6 overflow-hidden rounded-2xl bg-muted">
+      {/* Media in a soft frame, then the name and key facts below it in normal text. */}
+      <section className="mb-5 overflow-hidden rounded-2xl bg-primary-soft">
         <div className="h-60 w-full sm:h-72">
           {videoMedia ? (
             <video
@@ -210,44 +204,37 @@ export default async function ExerciseDetailPage({
               alt={`${exercise.name} — exercise demonstration`}
             />
           ) : (
-            <div className="flex size-full flex-col items-center justify-center gap-2 bg-gradient-to-br from-muted to-muted/40 text-muted-foreground">
+            <div className="flex size-full flex-col items-center justify-center gap-2 text-primary">
               <PlayCircle className="size-10" aria-hidden />
-              <p className="text-xs">Demonstration video coming soon</p>
+              <p className="text-sm font-semibold">Video coming soon</p>
             </div>
-          )}
-        </div>
-
-        <div
-          aria-hidden
-          className="absolute inset-0"
-          style={{ background: "linear-gradient(to top, rgba(0,0,0,0.82) 0%, rgba(0,0,0,0.25) 45%, transparent 75%)" }}
-        />
-
-        <div className="absolute inset-x-5 bottom-5 flex flex-col gap-2.5">
-          <div className="flex flex-wrap items-center gap-1.5">
-            <Badge variant="solid">{SPLIT_LABELS[exercise.splitCategory]}</Badge>
-            <Badge variant={DIFFICULTY_BADGE_VARIANT[exercise.difficulty]}>
-              {DIFFICULTY_LABELS[exercise.difficulty]}
-            </Badge>
-          </div>
-          <h1 className={cn(display.className, "text-3xl leading-tight text-white drop-shadow-sm sm:text-4xl")}>
-            {exercise.name}
-          </h1>
-          {session?.user && (
-            <Link
-              href={`/progress/exercise/${exercise.slug}`}
-              className="flex w-fit items-center gap-1 text-xs font-medium text-white/80 transition-colors hover:text-white"
-            >
-              <TrendingUp className="size-3.5" aria-hidden />
-              My progress
-            </Link>
           )}
         </div>
       </section>
 
-      <div className="mb-6 flex items-center gap-2.5 rounded-xl bg-primary/10 px-4 py-3.5">
-        <Zap className="size-4.5 shrink-0 text-primary" aria-hidden />
-        <p className="text-sm font-semibold text-foreground">{exercise.quickCue}</p>
+      <div className="mb-5 flex flex-col gap-3">
+        <div className="flex flex-wrap items-center gap-1.5">
+          <Badge>{SPLIT_LABELS[exercise.splitCategory]}</Badge>
+          <Badge variant={DIFFICULTY_BADGE_VARIANT[exercise.difficulty]}>{DIFFICULTY_LABELS[exercise.difficulty]}</Badge>
+        </div>
+        <h1 className="text-[30px] font-bold leading-tight text-foreground sm:text-4xl">{exercise.name}</h1>
+        {session?.user && (
+          <Link
+            href={`/progress/exercise/${exercise.slug}`}
+            className="flex w-fit items-center gap-1.5 rounded-md px-2 py-1 -ml-2 text-[15px] font-bold text-primary hover:bg-primary-soft"
+          >
+            <TrendingUp className="size-4" aria-hidden />
+            See my progress
+          </Link>
+        )}
+      </div>
+
+      <div className="mb-6 flex items-start gap-2.5 rounded-xl bg-primary-soft px-4 py-3.5">
+        <Zap className="mt-0.5 size-5 shrink-0 text-primary" aria-hidden />
+        <p className="text-foreground">
+          <span className="font-bold">Tip: </span>
+          {exercise.quickCue}
+        </p>
       </div>
 
       <div className="lg:grid lg:grid-cols-[1fr_320px] lg:items-start lg:gap-8">
@@ -394,7 +381,7 @@ export default async function ExerciseDetailPage({
               <HowToCard icon={AlertTriangle} title="Common mistakes">
                 <ul className="flex flex-col gap-2.5">
                   {exercise.commonMistakes.map((mistake, i) => (
-                    <li key={i} className="flex items-start gap-3 text-sm text-foreground/90">
+                    <li key={i} className="flex items-start gap-3 text-foreground">
                       <span className="mt-1.5 size-1.5 shrink-0 rounded-full bg-destructive/70" aria-hidden />
                       <span className="leading-relaxed">{mistake}</span>
                     </li>
@@ -409,7 +396,7 @@ export default async function ExerciseDetailPage({
                       <span className="flex size-8 shrink-0 items-center justify-center rounded-lg bg-warning/20">
                         <ShieldAlert className="size-4 text-warning-foreground" aria-hidden />
                       </span>
-                      <h2 className={cn(display.className, "text-base text-warning-foreground")}>Safety notes</h2>
+                      <h2 className="text-[17px] font-semibold text-warning-foreground">Stay safe</h2>
                     </div>
                     <ul className="flex flex-col gap-2.5">
                       {exercise.safetyNotes.map((note, i) => (

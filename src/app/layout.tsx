@@ -1,6 +1,6 @@
 import type { Metadata, Viewport } from "next";
 import { headers } from "next/headers";
-import { Archivo } from "next/font/google";
+import { Manrope, Outfit } from "next/font/google";
 import "./globals.css";
 import { ThemeScript } from "@/components/providers/ThemeScript";
 import { ThemeProvider } from "@/components/providers/ThemeProvider";
@@ -12,15 +12,17 @@ import { TooltipProvider } from "@/components/ui/tooltip";
 import { CommandPalette } from "@/components/command/CommandPalette";
 import { MotionProvider } from "@/components/providers/MotionProvider";
 
-// Deliberately not Geist/Inter/Plus Jakarta Sans - Archivo's condensed-adjacent, slightly
-// industrial grotesk character (closer to gym signage and plate stenciling than a friendly
-// "SaaS" geometric sans) carries the product's identity through its black/bold weights on
-// numbers and headlines, while its regular/medium weights stay clean for body text. One
-// family, per "Iron & Chalk" - see globals.css for the palette half of that direction.
-const fontSans = Archivo({
-  variable: "--font-app-sans",
+// "Soft & friendly" type pairing (see redesign/02-direction.md): Outfit for headings and figures,
+// Manrope for body text, buttons and labels. Both self-hosted by next/font (no layout shift).
+const fontHeading = Outfit({
+  variable: "--font-app-heading",
   subsets: ["latin"],
-  weight: ["400", "500", "600", "700", "800", "900"],
+  weight: ["500", "600", "700"],
+});
+const fontBody = Manrope({
+  variable: "--font-app-body",
+  subsets: ["latin"],
+  weight: ["400", "500", "600", "700"],
 });
 
 export const metadata: Metadata = {
@@ -46,8 +48,8 @@ export const viewport: Viewport = {
   initialScale: 1,
   maximumScale: 5,
   themeColor: [
-    { media: "(prefers-color-scheme: light)", color: "#fdfdff" },
-    { media: "(prefers-color-scheme: dark)", color: "#0b0c16" },
+    { media: "(prefers-color-scheme: light)", color: "#f5f6f8" },
+    { media: "(prefers-color-scheme: dark)", color: "#0f1115" },
   ],
 };
 
@@ -57,7 +59,7 @@ export default async function RootLayout({ children }: { children: React.ReactNo
   return (
     <html
       lang="en"
-      className={`${fontSans.variable} h-full antialiased`}
+      className={`${fontHeading.variable} ${fontBody.variable} h-full antialiased`}
       suppressHydrationWarning
     >
       <head>

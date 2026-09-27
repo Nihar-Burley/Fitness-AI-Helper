@@ -29,6 +29,7 @@ import { syncManager } from "@/lib/offline/syncManager";
 import { track } from "@/lib/analytics/track";
 import { SyncStatusBadge } from "@/components/offline/SyncStatusBadge";
 import { cn } from "@/lib/utils";
+import { useTheme } from "@/components/providers/ThemeProvider";
 import {
   TRACKING_FIELDS,
   formatSet,
@@ -96,6 +97,7 @@ export function ActiveWorkout({
   initialPrQueue?: UnseenPr[];
 }) {
   const router = useRouter();
+  const { gymMode } = useTheme();
 
   const [exercises, setExercises] = useState(initialExercises);
   const [currentIndex, setCurrentIndex] = useState(() => {
@@ -340,10 +342,10 @@ export function ActiveWorkout({
   }, []);
 
   return (
-    // Scoped "gym" class (not the global theme toggle) - Gym Mode always applies here regardless
-    // of the user's site-wide light/dark/gym preference, and never leaks to other pages since it's
-    // not global state (a hard navigation away can't leave it "stuck" on).
-    <div ref={setGymRoot} className="gym min-h-dvh bg-background text-foreground">
+    // Gym Mode is an optional setting (Profile) scoped to this screen only: extra-dark and bigger
+    // controls. Without it the workout follows the normal light/dark theme. The wrapper is also the
+    // portal container for dialogs/sheets, so they pick up the same theme.
+    <div ref={setGymRoot} className={cn("min-h-dvh bg-background text-foreground", gymMode && "gym")}>
     <div className="mx-auto flex min-h-dvh max-w-lg flex-col px-4 pb-8 pt-4">
       <div className="mb-2 flex justify-end">
         <SyncStatusBadge />
@@ -391,7 +393,7 @@ export function ActiveWorkout({
           exit={{ opacity: 0, x: -16 }}
           transition={{ duration: 0.22, ease: [0.22, 1, 0.36, 1] }}
         >
-          <h1 className="text-2xl font-bold uppercase tracking-tight text-foreground">{current.exercise.name}</h1>
+          <h1 className="text-[28px] font-bold leading-tight text-foreground">{current.exercise.name}</h1>
 
           <div className="mt-3 flex justify-center">
             <MuscleMap

@@ -86,7 +86,7 @@ export function WorkoutListItem({ workout }: { workout: WorkoutListData }) {
       <div className="flex items-start justify-between gap-3">
         <div className="min-w-0">
           <WorkoutOriginBadge origin={workout.origin} className="mb-1.5" />
-          <Link href={`/workouts/${workout.id}`} className="font-semibold text-foreground hover:text-primary">
+          <Link href={`/workouts/${workout.id}`} className="block font-heading text-[17px] font-semibold text-foreground hover:underline hover:underline-offset-4">
             {workout.name}
           </Link>
           <p className="text-sm text-muted-foreground">

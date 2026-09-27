@@ -5,27 +5,27 @@ import { cva, type VariantProps } from "class-variance-authority";
 import { cn } from "@/lib/utils";
 
 const buttonVariants = cva(
-  "inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-md text-sm font-medium transition-all disabled:pointer-events-none disabled:opacity-50 [&_svg]:pointer-events-none [&_svg:not([class*='size-'])]:size-4 shrink-0 outline-none focus-visible:ring-[3px] focus-visible:ring-ring/50 active:scale-[0.98]",
+  "inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-lg text-[15px] font-bold transition-[background-color,border-color,color,filter,transform] duration-150 ease-out disabled:pointer-events-none disabled:opacity-50 [&_svg]:pointer-events-none [&_svg:not([class*='size-'])]:size-5 shrink-0 outline-none active:scale-[0.98]",
   {
     variants: {
       variant: {
-        default:
-          "bg-primary text-primary-foreground shadow-sm shadow-primary/20 hover:bg-primary/90 hover:shadow-md hover:shadow-primary/25",
-        destructive:
-          "bg-destructive text-destructive-foreground shadow-sm hover:bg-destructive/90 focus-visible:ring-destructive/30",
-        outline:
-          "border border-input bg-background shadow-xs hover:bg-accent hover:text-accent-foreground",
-        secondary:
-          "bg-secondary text-secondary-foreground shadow-xs hover:bg-secondary/80",
-        ghost: "hover:bg-accent hover:text-accent-foreground",
-        link: "text-primary underline-offset-4 hover:underline",
+        /** Primary: one per screen, for the next thing to do. */
+        default: "bg-primary text-primary-foreground hover:brightness-110",
+        destructive: "bg-destructive text-destructive-foreground hover:brightness-110",
+        outline: "border border-border bg-card text-foreground hover:border-muted-foreground",
+        /** Soft: secondary actions. */
+        secondary: "bg-secondary text-secondary-foreground hover:bg-secondary/70",
+        ghost: "text-foreground hover:bg-accent",
+        /** Text: main-colour text, no fill. */
+        link: "text-primary hover:bg-primary-soft",
       },
       size: {
-        default: "h-10 px-4 py-2 has-[>svg]:px-3.5",
-        sm: "h-9 gap-1.5 rounded-md px-3 has-[>svg]:px-2.5 text-sm",
-        lg: "h-12 rounded-lg px-6 text-base has-[>svg]:px-5",
-        icon: "size-10",
-        "icon-sm": "size-9",
+        default: "h-12 px-5 has-[>svg]:px-4",
+        sm: "h-11 gap-1.5 px-4 has-[>svg]:px-3.5",
+        lg: "h-[58px] rounded-2xl px-6 text-[17px] has-[>svg]:px-5",
+        /** Icon buttons are round and never smaller than 44px. */
+        icon: "size-11 rounded-full",
+        "icon-sm": "size-11 rounded-full",
       },
     },
     defaultVariants: {

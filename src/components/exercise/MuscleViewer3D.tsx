@@ -9,9 +9,10 @@ import type { MuscleGroup } from "@prisma/client";
 import { Maximize2, Minimize2, RotateCcw, ZoomIn, ZoomOut } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { cn } from "@/lib/utils";
-import { PRIMARY_HEX, SECONDARY_HEX, TERTIARY_HEX, BODY_HEX } from "@/lib/exercises/muscleColors";
+import { BODY_HEX, readMuscleHexColors } from "@/lib/exercises/muscleColors";
+import { useTheme } from "@/components/providers/ThemeProvider";
 
-export { PRIMARY_HEX, SECONDARY_HEX, TERTIARY_HEX };
+type MuscleHexColors = ReturnType<typeof readMuscleHexColors>;
 // Unmatched meshes (the ~600-mesh "body") render this transparent, so the matched muscles glow
 // through instead of being buried under them; matched meshes stay fully opaque with a stronger
 // emissive kick so the highlight colour still reads once the surrounding lights are dimmed.
@@ -89,11 +90,13 @@ function AnatomyModel({
   primaryMuscle,
   secondaryMuscles,
   spin,
+  colors,
 }: {
   url: string;
   primaryMuscle: MuscleGroup;
   secondaryMuscles: MuscleGroup[];
   spin: boolean;
+  colors: MuscleHexColors;
 }) {
   const { scene } = useGLTF(url, "/draco/");
   const ref = useSpin(spin);
@@ -102,10 +105,10 @@ function AnatomyModel({
 
   useEffect(() => {
     const wanted: { muscle: MuscleGroup; hex: string }[] = [
-      { muscle: primaryMuscle, hex: PRIMARY_HEX },
+      { muscle: primaryMuscle, hex: colors.primary },
       ...secondaryMuscles
         .filter((m) => m !== primaryMuscle)
-        .map((m) => ({ muscle: m, hex: SECONDARY_HEX })),
+        .map((m) => ({ muscle: m, hex: colors.secondary })),
     ];
 
     cloned.traverse((node) => {
@@ -136,7 +139,7 @@ function AnatomyModel({
       // explicitly so a matched mesh never loses a transparency-sort tie to an unmatched one.
       node.renderOrder = match ? 1 : 0;
     });
-  }, [cloned, primaryMuscle, secondaryMuscles]);
+  }, [cloned, primaryMuscle, secondaryMuscles, colors]);
 
   return <primitive ref={ref} object={cloned} />;
 }
@@ -147,10 +150,12 @@ function ProceduralFigure({
   primaryMuscle,
   secondaryMuscles,
   spin,
+  colors,
 }: {
   primaryMuscle: MuscleGroup;
   secondaryMuscles: MuscleGroup[];
   spin: boolean;
+  colors: MuscleHexColors;
 }) {
   const ref = useSpin(spin);
 
@@ -169,10 +174,10 @@ function ProceduralFigure({
         });
       }
     };
-    push(primaryMuscle, PRIMARY_HEX, 0.98);
-    secondaryMuscles.filter((m) => m !== primaryMuscle).forEach((m) => push(m, SECONDARY_HEX, 0.7));
+    push(primaryMuscle, colors.primary, 0.98);
+    secondaryMuscles.filter((m) => m !== primaryMuscle).forEach((m) => push(m, colors.secondary, 0.7));
     return out;
-  }, [primaryMuscle, secondaryMuscles]);
+  }, [primaryMuscle, secondaryMuscles, colors]);
 
   const body = <meshStandardMaterial color={BODY_HEX} roughness={0.72} metalness={0.04} />;
 
@@ -271,6 +276,10 @@ export default function MuscleViewer3D({
   modelUrl?: string;
   className?: string;
 }) {
+  const { accent, theme } = useTheme();
+  // Re-resolve when the app colour or theme changes; three.js can't read CSS variables itself.
+  // eslint-disable-next-line react-hooks/exhaustive-deps
+  const colors = useMemo(() => readMuscleHexColors(), [accent, theme]);
   const reduceMotion =
     typeof window !== "undefined" && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
   const spin = !reduceMotion;
@@ -347,9 +356,10 @@ export default function MuscleViewer3D({
               primaryMuscle={primaryMuscle}
               secondaryMuscles={secondaryMuscles}
               spin={spin}
+              colors={colors}
             />
           ) : (
-            <ProceduralFigure primaryMuscle={primaryMuscle} secondaryMuscles={secondaryMuscles} spin={spin} />
+            <ProceduralFigure primaryMuscle={primaryMuscle} secondaryMuscles={secondaryMuscles} spin={spin} colors={colors} />
           )}
           <ContactShadows position={[0, FLOOR_Y, 0]} opacity={0.45} scale={6} blur={2.4} far={3} />
         </Suspense>

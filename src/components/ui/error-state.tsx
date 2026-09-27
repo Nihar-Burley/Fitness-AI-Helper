@@ -14,16 +14,16 @@ export function ErrorState({
   return (
     <div
       role="alert"
-      className="flex flex-col items-center justify-center gap-3 rounded-xl border border-destructive/30 bg-destructive/5 px-6 py-10 text-center animate-in fade-in-0 duration-300"
+      className="flex flex-col items-start gap-3 rounded-xl border bg-card px-5 py-6 shadow-card animate-in fade-in-0 duration-200"
     >
-      <div className="flex size-12 items-center justify-center rounded-full bg-destructive/10">
+      <div className="flex size-12 items-center justify-center rounded-lg bg-destructive-soft">
         <AlertTriangle aria-hidden className="size-6 text-destructive" />
       </div>
-      <p className="font-semibold text-destructive">{title}</p>
-      {description && <p className="max-w-sm text-sm text-destructive/80">{description}</p>}
+      <p className="font-heading text-[21px] font-semibold leading-tight text-foreground">{title}</p>
+      {description && <p className="max-w-prose text-muted-foreground">{description}</p>}
       {onRetry && (
-        <Button variant="outline" onClick={onRetry} className="mt-1">
-          Retry
+        <Button onClick={onRetry} className="mt-1">
+          Try again
         </Button>
       )}
     </div>

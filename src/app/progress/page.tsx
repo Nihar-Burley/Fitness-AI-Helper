@@ -9,7 +9,6 @@ import { VolumeChart } from "@/components/progress/VolumeChart";
 import { EmptyState } from "@/components/ui/empty-state";
 import { Card } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
-import { TiltCard } from "@/components/ui/tilt-card";
 import { UnfinishedWorkoutCard } from "@/components/workout/UnfinishedWorkoutCard";
 import { finalizeStaleSessions, getActiveSession } from "@/lib/workouts/unfinishedSessions";
 
@@ -83,26 +82,24 @@ export default async function ProgressPage() {
           <ul className="flex flex-col gap-2">
             {overview.recentPrs.map((pr) => (
               <li key={pr.id}>
-                <TiltCard maxTilt={4}>
-                  <Link
-                    href={`/progress/exercise/${pr.exerciseSlug}`}
-                    className="card-interactive flex items-center justify-between gap-3 rounded-xl border border-highlight/30 bg-highlight/10 p-3.5"
-                  >
-                    <div className="flex items-center gap-3">
-                      <span className="flex size-9 shrink-0 items-center justify-center rounded-full bg-highlight/20 text-highlight">
-                        <Trophy className="size-4.5" aria-hidden />
-                      </span>
-                      <div>
-                        <p className="font-semibold text-foreground">{pr.exerciseName}</p>
-                        <p className="text-sm text-muted-foreground">
-                          {formatSet(pr, pr.trackingType)}
-                          {pr.trackingType === "WEIGHT_REPS" && <> &middot; Est. 1RM {pr.estimated1RM} kg</>}
-                        </p>
-                      </div>
+                <Link
+                  href={`/progress/exercise/${pr.exerciseSlug}`}
+                  className="card-interactive flex items-center justify-between gap-3 rounded-xl border border-highlight/30 bg-highlight/10 p-3.5"
+                >
+                  <div className="flex items-center gap-3">
+                    <span className="flex size-9 shrink-0 items-center justify-center rounded-full bg-highlight/20 text-highlight">
+                      <Trophy className="size-4.5" aria-hidden />
+                    </span>
+                    <div>
+                      <p className="font-semibold text-foreground">{pr.exerciseName}</p>
+                      <p className="text-sm text-muted-foreground">
+                        {formatSet(pr, pr.trackingType)}
+                        {pr.trackingType === "WEIGHT_REPS" && <> &middot; Est. 1RM {pr.estimated1RM} kg</>}
+                      </p>
                     </div>
-                    <p className="shrink-0 text-xs text-muted-foreground">{format(pr.achievedAt, "d MMM")}</p>
-                  </Link>
-                </TiltCard>
+                  </div>
+                  <p className="shrink-0 text-xs text-muted-foreground">{format(pr.achievedAt, "d MMM")}</p>
+                </Link>
               </li>
             ))}
           </ul>

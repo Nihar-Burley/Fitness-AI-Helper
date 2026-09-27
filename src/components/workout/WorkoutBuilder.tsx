@@ -17,7 +17,6 @@ import { toast } from "sonner";
 
 import { Button } from "@/components/ui/button";
 import { EmptyState } from "@/components/ui/empty-state";
-import { Magnetic } from "@/components/ui/magnetic";
 import {
   AlertDialog,
   AlertDialogAction,
@@ -277,12 +276,12 @@ export function WorkoutBuilder({
 
       {exercises.length > 0 && (
         <div className="fixed inset-x-0 bottom-16 z-30 border-t border-border bg-background/95 p-3 backdrop-blur-lg md:static md:mt-6 md:border-0 md:bg-transparent md:p-0 md:backdrop-blur-none">
-          <Magnetic className="mx-auto w-full max-w-2xl">
+          <div className="mx-auto w-full max-w-2xl">
             <Button size="lg" className="w-full" onClick={handleStart} disabled={starting}>
               {starting ? <Loader2 className="animate-spin" /> : <Play />}
               {starting ? "Starting..." : "Start Workout"}
             </Button>
-          </Magnetic>
+          </div>
         </div>
       )}
 

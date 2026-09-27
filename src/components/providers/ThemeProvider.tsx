@@ -3,10 +3,15 @@
 import { createContext, useCallback, useContext, useEffect, useMemo, useState } from "react";
 
 type ThemePref = "system" | "light" | "dark";
+export type AccentColor = "teal" | "blue" | "orange";
+export const ACCENT_COLORS: AccentColor[] = ["teal", "blue", "orange"];
 
 interface ThemeContextValue {
   theme: ThemePref;
   setTheme: (theme: ThemePref) => void;
+  accent: AccentColor;
+  setAccent: (accent: AccentColor) => void;
+  /** Gym Mode only changes the active-workout screen (extra-dark, bigger controls). */
   gymMode: boolean;
   setGymMode: (value: boolean) => void;
   toggleGymMode: () => void;
@@ -14,52 +19,74 @@ interface ThemeContextValue {
 
 const ThemeContext = createContext<ThemeContextValue | null>(null);
 
+// Keep in sync with ThemeScript.
 const THEME_KEY = "fgc-theme";
+const ACCENT_KEY = "fgc-accent";
 const GYM_MODE_KEY = "fgc-gym-mode";
 
-function applyClasses(theme: ThemePref, gymMode: boolean) {
-  const root = document.documentElement;
+function isAccent(value: string | null): value is AccentColor {
+  return value !== null && (ACCENT_COLORS as string[]).includes(value);
+}
+
+function applyTheme(theme: ThemePref) {
   const systemDark = window.matchMedia("(prefers-color-scheme: dark)").matches;
   const isDark = theme === "dark" || (theme === "system" && systemDark);
+  const root = document.documentElement;
+  root.classList.toggle("dark", isDark);
+  // Gym Mode used to be a site-wide class; it is now scoped to the workout screen.
+  root.classList.remove("gym");
+}
 
-  root.classList.toggle("dark", isDark && !gymMode);
-  root.classList.toggle("gym", gymMode);
+function applyAccent(accent: AccentColor) {
+  document.documentElement.setAttribute("data-accent", accent);
 }
 
 export function ThemeProvider({ children }: { children: React.ReactNode }) {
   const [theme, setThemeState] = useState<ThemePref>("system");
+  const [accent, setAccentState] = useState<AccentColor>("teal");
   const [gymMode, setGymModeState] = useState(false);
 
   useEffect(() => {
     const storedTheme = (localStorage.getItem(THEME_KEY) as ThemePref | null) ?? "system";
-    const storedGym = localStorage.getItem(GYM_MODE_KEY) === "1";
+    const storedAccent = localStorage.getItem(ACCENT_KEY);
+    // Reading persisted preferences on mount is the one place this state can come from.
+    // eslint-disable-next-line react-hooks/set-state-in-effect
     setThemeState(storedTheme);
-    setGymModeState(storedGym);
-    applyClasses(storedTheme, storedGym);
+    setAccentState(isAccent(storedAccent) ? storedAccent : "teal");
+    setGymModeState(localStorage.getItem(GYM_MODE_KEY) === "1");
+    applyTheme(storedTheme);
+  }, []);
 
+  useEffect(() => {
+    if (theme !== "system") return;
     const media = window.matchMedia("(prefers-color-scheme: dark)");
-    const listener = () => applyClasses(storedTheme, storedGym);
+    const listener = () => applyTheme("system");
     media.addEventListener("change", listener);
     return () => media.removeEventListener("change", listener);
-  }, []);
+  }, [theme]);
 
   const setTheme = useCallback((next: ThemePref) => {
     setThemeState(next);
     localStorage.setItem(THEME_KEY, next);
-    applyClasses(next, gymMode);
-  }, [gymMode]);
+    applyTheme(next);
+  }, []);
+
+  const setAccent = useCallback((next: AccentColor) => {
+    setAccentState(next);
+    localStorage.setItem(ACCENT_KEY, next);
+    applyAccent(next);
+  }, []);
 
   const setGymMode = useCallback((value: boolean) => {
     setGymModeState(value);
     localStorage.setItem(GYM_MODE_KEY, value ? "1" : "0");
-    applyClasses(theme, value);
-  }, [theme]);
+  }, []);
 
   const toggleGymMode = useCallback(() => setGymMode(!gymMode), [gymMode, setGymMode]);
 
   const value = useMemo(
-    () => ({ theme, setTheme, gymMode, setGymMode, toggleGymMode }),
-    [theme, setTheme, gymMode, setGymMode, toggleGymMode]
+    () => ({ theme, setTheme, accent, setAccent, gymMode, setGymMode, toggleGymMode }),
+    [theme, setTheme, accent, setAccent, gymMode, setGymMode, toggleGymMode]
   );
 
   return <ThemeContext.Provider value={value}>{children}</ThemeContext.Provider>;

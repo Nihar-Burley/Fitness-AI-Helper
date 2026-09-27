@@ -79,7 +79,7 @@ export function FilterPill({
 function SectionLabel({ children, onClear }: { children: React.ReactNode; onClear?: () => void }) {
   return (
     <div className="mb-2.5 flex items-center justify-between gap-2">
-      <span className="text-[11px] font-semibold uppercase tracking-wide text-muted-foreground">{children}</span>
+      <span className="text-sm font-bold text-muted-foreground">{children}</span>
       {onClear && (
         <button
           type="button"
@@ -122,7 +122,7 @@ function CollapsibleSection({
           type="button"
           onClick={onToggle}
           aria-expanded={expanded}
-          className="flex items-center gap-1.5 py-1 text-[11px] font-semibold uppercase tracking-wide text-muted-foreground transition-colors hover:text-foreground"
+          className="flex items-center gap-1.5 py-1 text-sm font-bold text-muted-foreground transition-colors hover:text-foreground"
         >
           <ChevronRight className={cn("size-3.5 shrink-0 transition-transform", expanded && "rotate-90")} aria-hidden />
           {title}

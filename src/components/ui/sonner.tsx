@@ -11,19 +11,19 @@ const Toaster = ({ ...props }: ToasterProps) => {
       toastOptions={{
         classNames: {
           toast:
-            "group toast group-[.toaster]:bg-popover group-[.toaster]:text-popover-foreground group-[.toaster]:border-border group-[.toaster]:shadow-lg group-[.toaster]:rounded-xl",
-          description: "group-[.toast]:text-muted-foreground",
+            "group toast group-[.toaster]:bg-inverse group-[.toaster]:text-inverse-foreground group-[.toaster]:border-transparent group-[.toaster]:shadow-pop group-[.toaster]:rounded-2xl group-[.toaster]:font-semibold",
+          description: "group-[.toast]:text-inverse-foreground/80",
           actionButton: "group-[.toast]:bg-primary group-[.toast]:text-primary-foreground",
-          cancelButton: "group-[.toast]:bg-muted group-[.toast]:text-muted-foreground",
-          success: "group-[.toaster]:!text-success",
-          error: "group-[.toaster]:!text-destructive",
+          cancelButton: "group-[.toast]:bg-transparent group-[.toast]:text-inverse-foreground",
+          success: "group-[.toaster]:[&_[data-icon]]:!text-success",
+          error: "group-[.toaster]:[&_[data-icon]]:!text-destructive",
         },
       }}
       style={
         {
-          "--normal-bg": "var(--popover)",
-          "--normal-text": "var(--popover-foreground)",
-          "--normal-border": "var(--border)",
+          "--normal-bg": "var(--inverse)",
+          "--normal-text": "var(--inverse-foreground)",
+          "--normal-border": "transparent",
         } as React.CSSProperties
       }
       {...props}

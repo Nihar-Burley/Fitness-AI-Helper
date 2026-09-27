@@ -1,0 +1,140 @@
+/* ==========================================================================
+   Fitness Gym Companion — "Soft & friendly" design tokens (v2, 2026-09-27)
+   Replaces the v1 "Scoreboard" tokens (kept in archive/v1-scoreboard-tokens.css).
+
+   - App colour is a user setting: teal (default), blue, orange → data-accent on <html>
+   - Theme: .dark on <html> (matches the app's current ThemeProvider)
+   - Gym Mode (optional user setting): .gym on the active-workout screen only
+   Names follow shadcn/ui so they drop into src/app/globals.css.
+   All text pairs meet WCAG AA (checked in the prototype, light and dark).
+   ========================================================================== */
+
+:root {
+  /* Accent steps, switched by data-accent. Light step / dark step. */
+  --accent-light: #0B7A6C;  --accent-light-soft: #E3F4F1;   /* teal: white label 5.23:1 */
+  --accent-dark:  #3CC4AE;  --accent-dark-soft:  #143530;   /* dark label 8.73:1 */
+
+  --background: #F5F6F8;
+  --foreground: #15171C;
+  --card: #FFFFFF;
+  --card-foreground: #15171C;
+  --popover: #FFFFFF;
+  --popover-foreground: #15171C;
+  --primary: var(--accent-light);
+  --primary-foreground: #FFFFFF;
+  --primary-soft: var(--accent-light-soft);      /* chips, "now" row, tips */
+  --secondary: #EEF0F3;                           /* soft buttons, steppers */
+  --secondary-foreground: #15171C;
+  --muted: #EEF0F3;
+  --muted-foreground: #5F6673;                    /* 5.78:1 on white */
+  --accent: #EEF0F3;                              /* hover surface */
+  --accent-foreground: #15171C;
+  --border: #E3E6EA;
+  --input: #E3E6EA;
+  --ring: var(--accent-light);
+  --success: #146C35;  --success-soft: #E7F6EC;  /* 5.82:1 on soft */
+  --warning: #9A5B00;  --warning-soft: #FFF4DE;  /* pending sync */
+  --destructive: #C62828; --destructive-soft: #FDECEC;
+  --highlight: #B4540A; --highlight-soft: #FFF1E3; /* personal bests */
+  --inverse: #15171C;  --on-inverse: #FFFFFF;    /* rest timer, toasts */
+  --on-solid: #FFFFFF;
+  --chart-1: var(--accent-light);                 /* single series, latest bar */
+  --chart-muted: #C9CED6;                         /* earlier bars */
+  --chart-grid: #E6E9ED;
+
+  --ff-heading: "Outfit", ui-sans-serif, system-ui, "Segoe UI", sans-serif;
+  --ff-body: "Manrope", ui-sans-serif, system-ui, "Segoe UI", sans-serif;
+  /* Type scale (sentence case everywhere, no all-caps labels) */
+  --text-sm: 0.875rem;   /* 14 / 1.45 — hints, meta */
+  --text-base: 1rem;     /* 16 / 1.5 — body (Manrope 500) */
+  --text-h3: 1.0625rem;  /* 17 / 1.3 — card titles (Outfit 600) */
+  --text-h2: 1.3125rem;  /* 21 / 1.25 */
+  --text-title: 1.875rem;/* 30 / 1.15 — page titles (Outfit 700) */
+  --text-figure: 2.125rem; /* 34 / 1.05 — stats, tabular-nums */
+
+  --radius-card: 18px;
+  --radius-control: 14px;
+  --radius-pill: 999px;
+  --radius: var(--radius-control);                /* shadcn default */
+  --tap: 44px;
+  --shadow-card: 0 1px 2px rgba(21, 23, 28, 0.06);
+  --shadow-pop: 0 16px 40px -16px rgba(21, 23, 28, 0.3);
+  --duration-fast: 120ms; --duration-base: 200ms; --duration-slow: 320ms;
+  --ease-out-soft: cubic-bezier(0.22, 1, 0.36, 1);
+}
+[data-accent="blue"]   { --accent-light: #2463EB; --accent-light-soft: #EAF1FF; --accent-dark: #6EA0FF; --accent-dark-soft: #1E2A44; }
+[data-accent="orange"] { --accent-light: #C2410C; --accent-light-soft: #FDEDE4; --accent-dark: #FF8A4C; --accent-dark-soft: #3A2215; }
+
+.dark, .gym {
+  --background: #0F1115;
+  --foreground: #F2F4F7;
+  --card: #1C1F24;
+  --card-foreground: #F2F4F7;
+  --popover: #1C1F24;
+  --popover-foreground: #F2F4F7;
+  --primary: var(--accent-dark);
+  --primary-foreground: #0F1115;
+  --primary-soft: var(--accent-dark-soft);
+  --secondary: #262A31;
+  --secondary-foreground: #F2F4F7;
+  --muted: #262A31;
+  --muted-foreground: #9CA3AF;                    /* 6.51:1 on card */
+  --accent: #262A31;
+  --accent-foreground: #F2F4F7;
+  --border: #2E333B;
+  --input: #2E333B;
+  --ring: var(--accent-dark);
+  --success: #4ADE80;  --success-soft: #16291E;
+  --warning: #FBBF24;  --warning-soft: #2E2612;
+  --destructive: #FF8A80; --destructive-soft: #3A1B1B;
+  --highlight: #FDBA74; --highlight-soft: #33230F;
+  --inverse: #262A31;  --on-inverse: #F2F4F7;
+  --on-solid: #0F1115;
+  --chart-1: var(--accent-dark);
+  --chart-muted: #3A4049;
+  --chart-grid: #2E333B;
+  --shadow-card: none;
+  --shadow-pop: 0 16px 40px -12px rgba(0, 0, 0, 0.7);
+}
+/* Gym Mode: darker, and bigger steppers for arm's-length use. */
+.gym { --background: #08090B; --card: #16181C; --tap: 56px; }
+
+/* Tailwind v4 mapping — replaces the @theme inline block in src/app/globals.css */
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-primary-soft: var(--primary-soft);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --color-success: var(--success);
+  --color-success-soft: var(--success-soft);
+  --color-warning: var(--warning);
+  --color-warning-soft: var(--warning-soft);
+  --color-destructive: var(--destructive);
+  --color-destructive-soft: var(--destructive-soft);
+  --color-highlight: var(--highlight);
+  --color-highlight-soft: var(--highlight-soft);
+  --color-inverse: var(--inverse);
+  --color-on-inverse: var(--on-inverse);
+  --color-chart-1: var(--chart-1);
+  --color-chart-muted: var(--chart-muted);
+  --font-sans: var(--ff-body);
+  --font-heading: var(--ff-heading);
+  --radius-sm: 10px;
+  --radius-md: var(--radius-control);
+  --radius-lg: var(--radius-card);
+  --radius-xl: 24px;
+}

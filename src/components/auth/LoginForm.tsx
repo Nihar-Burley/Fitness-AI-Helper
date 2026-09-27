@@ -11,7 +11,6 @@ import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Card, CardContent, CardHeader, CardTitle, CardDescription } from "@/components/ui/card";
-import { Magnetic } from "@/components/ui/magnetic";
 import { postLoginRedirect } from "@/lib/auth/postLoginRedirect";
 
 export function LoginForm({ googleEnabled }: { googleEnabled: boolean }) {
@@ -95,12 +94,12 @@ export function LoginForm({ googleEnabled }: { googleEnabled: boolean }) {
                 </p>
               )}
 
-              <Magnetic className="mt-1 w-full">
+              <div className="mt-1 w-full">
                 <Button type="submit" disabled={loading} className="w-full">
                   {loading && <Loader2 className="animate-spin" />}
                   {loading ? "Signing in..." : "Sign in"}
                 </Button>
-              </Magnetic>
+              </div>
             </form>
 
             {googleEnabled && (

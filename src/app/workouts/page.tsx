@@ -5,7 +5,6 @@ import { prisma } from "@/lib/prisma";
 import { auth } from "@/lib/auth";
 import { Button } from "@/components/ui/button";
 import { EmptyState } from "@/components/ui/empty-state";
-import { Magnetic } from "@/components/ui/magnetic";
 import { estimateWorkoutMinutes } from "@/lib/workouts/estimate";
 import { WorkoutListItem } from "@/components/workout/WorkoutListItem";
 import { workoutOrigin } from "@/lib/workouts/templates";
@@ -27,9 +26,9 @@ export default async function WorkoutsPage() {
 
   return (
     <div className="mx-auto max-w-3xl">
-      <div className="mb-5 flex items-center justify-between">
+      <div className="mb-5 flex flex-wrap items-center justify-between gap-3">
         <h1 className="text-2xl font-bold tracking-tight text-foreground sm:text-3xl">My Workouts</h1>
-        <div className="flex gap-2">
+        <div className="flex flex-wrap gap-2">
           <Button asChild variant="outline" size="sm">
             <Link href="/workouts/calendar">
               <CalendarDays /> Calendar
@@ -38,13 +37,11 @@ export default async function WorkoutsPage() {
           <Button asChild variant="outline" size="sm">
             <Link href="/workouts/templates">Templates</Link>
           </Button>
-          <Magnetic strength={10}>
-            <Button asChild size="sm">
-              <Link href="/workouts/new">
-                <Plus /> New
-              </Link>
-            </Button>
-          </Magnetic>
+          <Button asChild variant="secondary" size="sm">
+            <Link href="/workouts/new">
+              <Plus /> New
+            </Link>
+          </Button>
         </div>
       </div>
 
@@ -54,11 +51,9 @@ export default async function WorkoutsPage() {
           title="No workouts yet"
           description="Create your first workout, or start from a template."
           action={
-            <Magnetic>
-              <Button asChild>
-                <Link href="/workouts/new">Create a workout</Link>
-              </Button>
-            </Magnetic>
+            <Button asChild>
+              <Link href="/workouts/new">Create a workout</Link>
+            </Button>
           }
         />
       ) : (

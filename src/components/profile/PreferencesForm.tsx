@@ -1,31 +1,21 @@
 "use client";
 
 import { useState } from "react";
-import { useTheme } from "@/components/providers/ThemeProvider";
+import { useTheme, type AccentColor } from "@/components/providers/ThemeProvider";
 import type { WeightUnit } from "@prisma/client";
 import { Switch } from "@/components/ui/switch";
 import { Label } from "@/components/ui/label";
-import { cn } from "@/lib/utils";
+import { SegmentedControl } from "@/components/ui/segmented-control";
 
-function Pill({ active, onClick, children }: { active: boolean; onClick: () => void; children: React.ReactNode }) {
-  return (
-    <button
-      onClick={onClick}
-      aria-pressed={active}
-      className={cn(
-        "rounded-lg border px-3 py-1.5 text-sm capitalize transition-all active:scale-95",
-        active
-          ? "border-primary bg-primary text-primary-foreground shadow-sm shadow-primary/20"
-          : "border-input text-foreground/80 hover:border-primary/40 hover:bg-accent hover:text-accent-foreground"
-      )}
-    >
-      {children}
-    </button>
-  );
-}
+// Swatches preview the light-mode step of each app colour (see globals.css).
+const ACCENT_OPTIONS: { value: AccentColor; label: string; swatch: string }[] = [
+  { value: "teal", label: "Teal", swatch: "#0b7a6c" },
+  { value: "blue", label: "Blue", swatch: "#2463eb" },
+  { value: "orange", label: "Orange", swatch: "#c2410c" },
+];
 
 export function PreferencesForm({ initialUnit }: { initialUnit: WeightUnit }) {
-  const { theme, setTheme, gymMode, setGymMode } = useTheme();
+  const { theme, setTheme, accent, setAccent, gymMode, setGymMode } = useTheme();
   const [unit, setUnit] = useState(initialUnit);
   const [saving, setSaving] = useState(false);
 
@@ -42,32 +32,45 @@ export function PreferencesForm({ initialUnit }: { initialUnit: WeightUnit }) {
 
   return (
     <div className="flex flex-col gap-5">
-      <div>
-        <p className="mb-1.5 text-sm font-medium text-foreground">Theme</p>
-        <div className="flex gap-2">
-          {(["system", "light", "dark"] as const).map((option) => (
-            <Pill key={option} active={theme === option} onClick={() => setTheme(option)}>
-              {option}
-            </Pill>
-          ))}
-        </div>
+      <div className="flex flex-col gap-2">
+        <p className="text-[15px] font-bold text-foreground">App colour</p>
+        <SegmentedControl label="App colour" value={accent} onChange={setAccent} options={ACCENT_OPTIONS} />
       </div>
 
-      <div>
-        <p className="mb-1.5 text-sm font-medium text-foreground">Weight unit</p>
-        <div className="flex gap-2">
-          {(["KG", "LB"] as const).map((option) => (
-            <Pill key={option} active={unit === option} onClick={() => updateUnit(option)}>
-              {option}
-            </Pill>
-          ))}
-        </div>
-        {saving && <p className="mt-1 text-xs text-muted-foreground">Saving...</p>}
+      <div className="flex flex-col gap-2">
+        <p className="text-[15px] font-bold text-foreground">Theme</p>
+        <SegmentedControl
+          label="Theme"
+          value={theme}
+          onChange={setTheme}
+          options={[
+            { value: "system", label: "Automatic" },
+            { value: "light", label: "Light" },
+            { value: "dark", label: "Dark" },
+          ]}
+        />
       </div>
 
-      <div className="flex items-center justify-between gap-3 rounded-lg border border-border bg-muted/40 px-3.5 py-3">
-        <Label htmlFor="gym-mode-toggle" className="text-sm font-normal text-foreground">
-          Gym Mode (high-contrast, large controls)
+      <div className="flex flex-col gap-2">
+        <p className="text-[15px] font-bold text-foreground">Weight units</p>
+        <SegmentedControl
+          label="Weight units"
+          value={unit}
+          onChange={updateUnit}
+          options={[
+            { value: "KG", label: "Kilograms (kg)" },
+            { value: "LB", label: "Pounds (lb)" },
+          ]}
+        />
+        <p className="text-sm text-muted-foreground" aria-live="polite">
+          {saving ? "Saving…" : "Used everywhere, including your history."}
+        </p>
+      </div>
+
+      <div className="flex items-center justify-between gap-4 rounded-lg bg-muted px-4 py-3">
+        <Label htmlFor="gym-mode-toggle" className="flex flex-col items-start gap-0.5 text-foreground">
+          <span className="font-bold">Gym Mode during workouts</span>
+          <span className="text-sm font-medium text-muted-foreground">Dark screen and bigger buttons while you train.</span>
         </Label>
         <Switch id="gym-mode-toggle" checked={gymMode} onCheckedChange={setGymMode} />
       </div>

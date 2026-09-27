@@ -8,16 +8,12 @@ import { MUSCLE_LABELS } from "@/lib/exercises/taxonomy";
 // three.js/@react-three bundle, and this component is NOT lazy-loaded like the 3D viewer is
 // (MuscleMap/BodyDiagram render server-side by default). muscleColors.ts is the actual shared
 // source; MuscleViewer3D.tsx merely re-exports the same constants from it for its own callers.
-import { PRIMARY_HEX, SECONDARY_HEX } from "@/lib/exercises/muscleColors";
+import { PRIMARY_COLOR, SECONDARY_COLOR, SILHOUETTE_COLOR, UNWORKED_COLOR } from "@/lib/exercises/muscleColors";
 import { VIEW_BOX_FRONT, VIEW_BOX_BACK, OUTLINE_FRONT, OUTLINE_BACK } from "./anatomeBodyData";
 import { diagramRegions, highlightFor } from "./anatomeMapping";
 
-// Muted, dark schematic palette - distinct from the light BODY_HEX/--muted tokens used
-// elsewhere, so this reads as a clean anatomical diagram rather than trying to blend into the
-// light card surface around it (the dark backdrop below gives it its own visual frame, the
-// same way the 3D viewer gets its own dark studio backdrop).
-const UNWORKED_HEX = "#3a3d42";
-const SILHOUETTE_HEX = "#2a2d32";
+// Unworked muscles and the body outline use neutral theme tokens, so the diagram sits on
+// light or dark cards without its own dark frame.
 
 interface BodyDiagramProps {
   view: BodyView;
@@ -55,11 +51,11 @@ export function BodyDiagram({ view, primaryMuscle, secondaryMuscles }: BodyDiagr
       role="img"
       aria-label={`${isFront ? "Front" : "Back"} view of body highlighting targeted muscles`}
     >
-      <path d={outline} fill={SILHOUETTE_HEX} stroke={SILHOUETTE_HEX} />
+      <path d={outline} style={{ fill: SILHOUETTE_COLOR, stroke: SILHOUETTE_COLOR }} />
 
       {regions.map((region) => {
         const highlight = highlightFor(region.muscle, primaryMuscle, secondaryMuscles);
-        const fill = highlight ? (highlight === "primary" ? PRIMARY_HEX : SECONDARY_HEX) : UNWORKED_HEX;
+        const fill = highlight ? (highlight === "primary" ? PRIMARY_COLOR : SECONDARY_COLOR) : UNWORKED_COLOR;
         const interactive = Boolean(highlight);
         const label = highlight && region.muscle ? MUSCLE_LABELS[region.muscle] : undefined;
 
@@ -91,14 +87,14 @@ export function BodyDiagram({ view, primaryMuscle, secondaryMuscles }: BodyDiagr
             }
           >
             {region.parts.map((part, i) => {
-              if (!part.clip) return <path key={i} d={part.d} fill={fill} />;
+              if (!part.clip) return <path key={i} d={part.d} style={{ fill }} />;
               const clipId = `${clipPrefix}-${region.key.replace(/[^a-zA-Z0-9_-]/g, "-")}-${i}`;
               return (
                 <g key={i}>
                   <clipPath id={clipId}>
                     <rect {...part.clip} />
                   </clipPath>
-                  <path d={part.d} fill={fill} clipPath={`url(#${clipId})`} />
+                  <path d={part.d} style={{ fill }} clipPath={`url(#${clipId})`} />
                 </g>
               );
             })}
