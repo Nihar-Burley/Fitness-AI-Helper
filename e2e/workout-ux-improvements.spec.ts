@@ -23,30 +23,30 @@ test.describe("Workout UX improvements", () => {
     expect(applied.status()).toBe(201);
 
     await page.goto("/workouts/new");
-    await page.getByLabel("Workout name").fill("Full Body");
-    await page.getByRole("button", { name: "Create workout" }).click();
+    await page.getByLabel("Name", { exact: true }).fill("Full Body");
+    await page.getByRole("button", { name: "Create and add exercises" }).click();
     await expect(page).toHaveURL(/\/workouts\/[a-z0-9]+$/);
-    await expect(page.getByText("Custom", { exact: true })).toBeVisible();
+    await expect(page.getByText("Your own", { exact: true })).toBeVisible();
 
-    const dialog = page.getByRole("dialog", { name: "Add Exercise" });
-    await page.getByRole("button", { name: "Add Exercise" }).click();
-    const search = dialog.getByPlaceholder("Search exercises...");
+    const dialog = page.getByRole("dialog", { name: "Add exercises" });
+    await page.getByRole("button", { name: "Add exercise", exact: true }).click();
+    const search = dialog.getByPlaceholder("Search exercises");
     await search.fill("Pull-Up");
     await page.waitForTimeout(500);
-    await dialog.getByRole("button", { name: "Add", exact: true }).first().click();
+    await dialog.getByRole("button", { name: /^Add / }).first().click();
     await search.fill("Plank");
     await page.waitForTimeout(500);
-    await dialog.getByRole("button", { name: "Add", exact: true }).first().click();
-    await dialog.getByRole("button", { name: "Close" }).last().click();
+    await dialog.getByRole("button", { name: /^Add / }).first().click();
+    await dialog.getByRole("button", { name: /^Done/ }).click();
 
     await page.goto("/workouts");
-    const list = page.getByRole("list").filter({ hasText: "Beginner Full Body" });
-    await expect(list.getByText("Template · Beginner Full Body")).toBeVisible();
-    await expect(list.getByText("Custom", { exact: true })).toHaveCount(1);
+    const list = page.getByRole("list", { name: "Your workouts" });
+    await expect(list.getByText("From Beginner Full Body")).toBeVisible();
+    await expect(list.getByText("Your own", { exact: true })).toHaveCount(1);
 
     // Pull-ups ask for reps only; added weight is opt-in.
-    const customCard = list.locator('[data-slot="card"]').filter({ hasText: "Custom" });
-    await customCard.getByRole("button", { name: "Start" }).click();
+    const customCard = list.locator("article").filter({ hasText: "Your own" });
+    await customCard.getByRole("button", { name: "Start Full Body" }).click();
     await expect(page).toHaveURL(/\/workout\/session\//);
     await expect(page.getByRole("heading", { name: /^Pull-Up$/i })).toBeVisible();
     await expect(page.getByRole("spinbutton", { name: "Reps" })).toBeVisible();
@@ -78,10 +78,11 @@ test.describe("Workout UX improvements", () => {
     await expect(page).toHaveURL(/\/workout\/session\//);
   });
 
-  test("the 2D muscle view doesn't repeat the main/also-works legend", async ({ page }) => {
+  test("the muscle tile shows one legend, and switches to 3D and back", async ({ page }) => {
     await page.goto("/exercises/barbell-bench-press");
-    await page.getByRole("tab", { name: "2D" }).click();
-    await expect(page.getByText("Main muscle", { exact: true })).toHaveCount(1);
-    await expect(page.getByText("Main muscle:", { exact: true })).toHaveCount(0);
+    await expect(page.getByText("Chest (main)", { exact: true })).toHaveCount(1);
+    await page.getByRole("button", { name: "View in 3D" }).click();
+    await page.getByRole("button", { name: "Back to 2D" }).click();
+    await expect(page.getByText("Chest (main)", { exact: true })).toHaveCount(1);
   });
 });

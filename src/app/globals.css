@@ -71,6 +71,11 @@
   --chart-muted: #c9ced6;
   --chart-grid: #e6e9ed;
 
+  /* Backdrop baked into the RepDB exercise illustrations; frames use it so the art fills them
+     edge to edge in both themes. */
+  --media: #d6f1fc;
+  --media-foreground: #0b3b5c;
+
   --shadow-card: 0 1px 2px rgb(21 23 28 / 0.06);
   --shadow-pop: 0 16px 40px -16px rgb(21 23 28 / 0.3);
 }
@@ -184,13 +189,15 @@
   --color-chart-4: var(--chart-4);
   --color-chart-5: var(--chart-5);
   --color-chart-muted: var(--chart-muted);
+  --color-media: var(--media);
+  --color-media-foreground: var(--media-foreground);
 
-  /* Controls 14px, cards 18px, sheets 24px, chips fully round. */
+  /* Design B: controls 14px, cards 22px, hero panels and sheets 26px, chips fully round. */
   --radius-sm: 10px;
   --radius-md: 12px;
   --radius-lg: var(--radius);
-  --radius-xl: 18px;
-  --radius-2xl: 24px;
+  --radius-xl: 22px;
+  --radius-2xl: 26px;
 
   --shadow-card: var(--shadow-card);
   --shadow-pop: var(--shadow-pop);
@@ -221,8 +228,12 @@ html.dark {
   color-scheme: dark;
 }
 
-* {
-  border-color: var(--border);
+/* In the base layer so border-colour utilities (border-primary, border-transparent…) can override it;
+ * unlayered, this rule beat every utility. */
+@layer base {
+  * {
+    border-color: var(--border);
+  }
 }
 
 body {
@@ -234,13 +245,13 @@ body {
   -webkit-font-smoothing: antialiased;
 }
 
-/* Headings and figures use Outfit; text stays sentence case (no all-caps anywhere). */
+/* Headings and figures use Sora; text stays sentence case (no all-caps anywhere). */
 h1,
 h2,
 h3,
 .font-heading {
   font-family: var(--font-app-heading), var(--font-app-body), ui-sans-serif, system-ui, sans-serif;
-  letter-spacing: -0.01em;
+  letter-spacing: -0.02em;
 }
 
 *:focus-visible {
@@ -290,4 +301,9 @@ h3,
 }
 .flash-soft {
   animation: flash-soft 0.9s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* Focused screens (e.g. the workout builder's edit mode on phone) hide the dock until Done. */
+html[data-dock-hidden] [data-dock] {
+  display: none;
 }

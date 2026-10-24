@@ -12,21 +12,21 @@ test.describe("Tracking types", () => {
     await expect(page).toHaveURL("/workouts");
 
     await page.goto("/workouts/new");
-    await page.getByLabel("Workout name").fill("E2E Core Day");
-    await page.getByRole("button", { name: "Create workout" }).click();
+    await page.getByLabel("Name", { exact: true }).fill("E2E Core Day");
+    await page.getByRole("button", { name: "Create and add exercises" }).click();
     await expect(page).toHaveURL(/\/workouts\/[a-z0-9]+$/);
 
-    const dialog = page.getByRole("dialog", { name: "Add Exercise" });
-    await page.getByRole("button", { name: "Add Exercise" }).click();
-    await dialog.getByPlaceholder("Search exercises...").fill("Plank");
+    const dialog = page.getByRole("dialog", { name: "Add exercises" });
+    await page.getByRole("button", { name: "Add exercise", exact: true }).click();
+    await dialog.getByPlaceholder("Search exercises").fill("Plank");
     await page.waitForTimeout(500);
-    await dialog.getByRole("button", { name: "Add", exact: true }).first().click();
-    await dialog.getByRole("button", { name: "Close" }).last().click();
+    await dialog.getByRole("button", { name: /^Add / }).first().click();
+    await dialog.getByRole("button", { name: /^Done/ }).click();
 
     // The builder shows the target in seconds, not reps.
-    await expect(page.getByText(/3 × 30-45s/)).toBeVisible();
+    await expect(page.getByText(/30–45 sec/)).toBeVisible();
 
-    await page.getByRole("button", { name: "Start Workout" }).click();
+    await page.getByRole("button", { name: "Start workout" }).click();
     await expect(page).toHaveURL(/\/workout\/session\//);
     await expect(page.getByRole("heading", { name: /^Plank$/i })).toBeVisible();
 

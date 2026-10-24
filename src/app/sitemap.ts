@@ -1,6 +1,9 @@
 import type { MetadataRoute } from "next";
 import { prisma } from "@/lib/prisma";
 
+// Render per request so the sitemap reflects the live catalog (and the build needs no database).
+export const dynamic = "force-dynamic";
+
 function baseUrl() {
   return process.env.NEXTAUTH_URL ?? "http://localhost:3000";
 }

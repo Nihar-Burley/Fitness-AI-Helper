@@ -1,3 +1,11 @@
+# One command to run everything, always with the latest code:
+#
+#   docker compose up
+#
+# The app service uses `pull_policy: build`, so its image is rebuilt from the current
+# working tree on every `up` (Docker's layer cache keeps unchanged steps fast).
+# Open http://localhost:4200 once the log shows "Starting app".
+
 services:
   postgres:
     image: postgres:16-alpine
@@ -16,6 +24,36 @@ services:
       interval: 5s
       timeout: 5s
       retries: 10
+
+  app:
+    build:
+      context: .
+      args:
+        NEXT_PUBLIC_SPLINE_EXERCISE_SCENE_URL: ${NEXT_PUBLIC_SPLINE_EXERCISE_SCENE_URL:-}
+    image: fitness-gym-companion:latest
+    pull_policy: build
+    container_name: fgc-app
+    restart: unless-stopped
+    depends_on:
+      postgres:
+        condition: service_healthy
+    ports:
+      # Host port; override with APP_PORT=xxxx (and NEXTAUTH_URL to match) if 4200 is busy.
+      - "${APP_PORT:-4200}:4200"
+    # Optional keys (OAuth, SMTP, analytics...) are read from .env when it exists.
+    env_file:
+      - path: .env
+        required: false
+    environment:
+      # Overrides .env's localhost URL: inside Docker the database is the "postgres" service.
+      DATABASE_URL: postgresql://fgc:fgc_dev_password@postgres:5432/fitness_gym_companion?schema=public
+      AUTH_SECRET: ${AUTH_SECRET:-docker-local-dev-secret-change-me-in-real-deployments}
+      AUTH_TRUST_HOST: "true"
+      NEXTAUTH_URL: http://localhost:${APP_PORT:-4200}
+      # Set to "false" to skip startup seeding / the demo account / the RepDB import.
+      SEED_ON_START: ${SEED_ON_START:-true}
+      SEED_DEMO_USER: ${SEED_DEMO_USER:-true}
+      SEED_REPDB: ${SEED_REPDB:-true}
 
 volumes:
   fgc-postgres-data:

@@ -1,67 +1,76 @@
 "use client";
 
-import { useState } from "react";
-import { CalendarDays } from "lucide-react";
+import { useId, useState } from "react";
 import { toast } from "sonner";
 import { cn } from "@/lib/utils";
 
 const WEEKDAYS = [
-  { value: 1, short: "Mon" },
-  { value: 2, short: "Tue" },
-  { value: 3, short: "Wed" },
-  { value: 4, short: "Thu" },
-  { value: 5, short: "Fri" },
-  { value: 6, short: "Sat" },
-  { value: 0, short: "Sun" },
+  { value: 1, short: "Mon", long: "Monday" },
+  { value: 2, short: "Tue", long: "Tuesday" },
+  { value: 3, short: "Wed", long: "Wednesday" },
+  { value: 4, short: "Thu", long: "Thursday" },
+  { value: 5, short: "Fri", long: "Friday" },
+  { value: 6, short: "Sat", long: "Saturday" },
+  { value: 0, short: "Sun", long: "Sunday" },
 ] as const;
 
+/** Repeat days for a workout (Monday first); each tap saves straight away. */
 export function ScheduleWeekdaysPicker({
   workoutId,
   initialWeekdays,
+  onChange,
+  showLabel = true,
 }: {
   workoutId: string;
   initialWeekdays: number[];
+  onChange?: (weekdays: number[]) => void;
+  /** Visible "Repeat on" label; the group is always named for screen readers. */
+  showLabel?: boolean;
 }) {
+  const labelId = useId();
   const [selected, setSelected] = useState<number[]>(initialWeekdays);
   const [saving, setSaving] = useState(false);
 
   const toggleDay = async (day: number) => {
+    const previous = selected;
     const next = selected.includes(day) ? selected.filter((d) => d !== day) : [...selected, day];
     setSelected(next);
+    onChange?.(next);
     setSaving(true);
     const response = await fetch(`/api/workouts/${workoutId}`, {
       method: "PATCH",
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify({ scheduledWeekdays: next }),
-    });
+    }).catch(() => null);
     setSaving(false);
-    if (!response.ok) {
-      setSelected(selected);
-      toast.error("Could not update schedule");
+    if (!response?.ok) {
+      setSelected(previous);
+      onChange?.(previous);
+      toast.error("Could not update the repeat days");
     }
   };
 
   return (
-    <div className="flex flex-col gap-1.5">
-      <p className="flex items-center gap-1.5 px-1 text-xs font-medium text-muted-foreground">
-        <CalendarDays className="size-3.5" aria-hidden />
+    <div className="grid gap-1.5">
+      <p id={labelId} className={cn("text-[13.5px] font-bold", !showLabel && "sr-only")}>
         Repeat on
       </p>
-      <div className="flex flex-wrap gap-1.5" role="group" aria-label="Repeat this workout on">
+      <div role="group" aria-labelledby={labelId} className="flex gap-1.5">
         {WEEKDAYS.map((day) => {
           const active = selected.includes(day.value);
           return (
             <button
               key={day.value}
               type="button"
-              onClick={() => toggleDay(day.value)}
+              onClick={() => void toggleDay(day.value)}
               disabled={saving}
               aria-pressed={active}
+              aria-label={day.long}
               className={cn(
-                "min-h-9 min-w-9 rounded-full border px-3 text-xs font-semibold transition-colors",
+                "h-9 min-w-0 flex-1 rounded-full border text-[12.5px] font-bold transition-colors",
                 active
-                  ? "border-primary bg-primary text-primary-foreground"
-                  : "border-border bg-transparent text-muted-foreground hover:border-primary/50 hover:text-foreground"
+                  ? "border-transparent bg-primary text-primary-foreground"
+                  : "bg-card text-muted-foreground hover:border-muted-foreground hover:text-foreground"
               )}
             >
               {day.short}

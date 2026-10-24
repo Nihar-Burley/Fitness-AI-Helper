@@ -1,129 +1,60 @@
 import { notFound } from "next/navigation";
 import type { Metadata } from "next";
 import Link from "next/link";
-import {
-  ChevronLeft,
-  PlayCircle,
-  TrendingUp,
-  Wind,
-  AlertTriangle,
-  ShieldAlert,
-  Dumbbell,
-  Sparkles,
-  ListChecks,
-  Move,
-  Zap,
-  type LucideIcon,
-} from "lucide-react";
+import { ChevronLeft, ShieldAlert, Wind } from "lucide-react";
 import { auth } from "@/lib/auth";
 import { getExerciseBySlug, getAlgorithmicSubstitutes } from "@/lib/exercises/queries";
+import { getExerciseNumbers } from "@/lib/progress/exerciseNumbers";
 import { MuscleMap } from "@/components/muscle-map/MuscleMap";
-import { Badge } from "@/components/ui/badge";
-import { Card, CardContent } from "@/components/ui/card";
-import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { AddToWorkoutDialog } from "@/components/exercise/AddToWorkoutDialog";
 import { SubstitutesList } from "@/components/exercise/SubstitutesList";
 import { RecentlyViewedTracker } from "@/components/exercise/RecentlyViewedTracker";
 import { MuscleIllustration } from "@/components/exercise/MuscleIllustration";
-import { ExerciseHeroImage } from "@/components/exercise/ExerciseHeroImage";
-import { ExerciseMovementDiagram } from "@/components/exercise/ExerciseMovementDiagram";
 import { TargetMuscles } from "@/components/exercise/TargetMuscles";
+import { ExerciseNumbersStrip } from "@/components/exercise/detail/ExerciseNumbersStrip";
+import { ScrollIntoViewOnLoad } from "@/components/exercise/detail/ScrollIntoViewOnLoad";
 import {
-  MUSCLE_LABELS,
-  EQUIPMENT_LABELS,
-  DIFFICULTY_LABELS,
-  DIFFICULTY_BADGE_VARIANT,
-  MOVEMENT_PATTERN_LABELS,
-  SPLIT_LABELS,
-} from "@/lib/exercises/taxonomy";
-import { TRACKING_TYPE_LABELS } from "@/lib/exercises/trackingType";
-import { CATEGORY_LABELS } from "@/lib/exercises/taxonomy";
+  StepCarousel,
+  StepDots,
+  StepGuideProvider,
+  StepPicture,
+  StepTimeline,
+  type GuideMedia,
+  type GuideStep,
+} from "@/components/exercise/detail/StepGuide";
+import { CATEGORY_SHORT_LABELS, DIFFICULTY_LABELS, EQUIPMENT_LABELS, SPLIT_LABELS } from "@/lib/exercises/taxonomy";
 
-
-function SectionHeading({ icon: Icon, children }: { icon: LucideIcon; children: React.ReactNode }) {
-  return (
-    <h2 className="mb-3 flex items-center gap-2 text-[17px] font-semibold text-foreground">
-      <Icon className="size-4.5 text-primary" aria-hidden />
-      {children}
-    </h2>
-  );
-}
-
-/** Meta label, used for every field label on the page so the hierarchy between
- * "what this is" and "the value" is consistent from the hero down to the sidebar. */
-function MetaLabel({ children }: { children: React.ReactNode }) {
-  return <p className="text-sm font-bold text-muted-foreground">{children}</p>;
-}
-
-function StepList({ steps }: { steps: string[] }) {
-  return (
-    <ol className="flex flex-col gap-3">
-      {steps.map((step, i) => (
-        <li key={i} className="flex items-start gap-3 text-foreground">
-          <span className="mt-0.5 flex size-6.5 shrink-0 items-center justify-center rounded-full bg-primary-soft text-[13px] font-bold text-primary">
-            {i + 1}
-          </span>
-          <span className="leading-relaxed">{step}</span>
-        </li>
-      ))}
-    </ol>
-  );
-}
-
-/** One phase of the how-to as its own card. Giving Setup, Execution and Breathing a visible
- * container each stops them reading as one continuous run of numbered steps - the numbering
- * restarts per phase, so without the separation "step 1" appears three times on one screen
- * with nothing explaining why. `count` surfaces how long a phase is before you start reading. */
-function HowToCard({
-  icon: Icon,
-  title,
-  count,
-  children,
-}: {
-  icon: LucideIcon;
-  title: string;
-  count?: number;
-  children: React.ReactNode;
-}) {
-  return (
-    <Card className="gap-0 py-0">
-      <CardContent className="flex flex-col gap-4 p-5">
-        <div className="flex items-center gap-2.5">
-          <span className="flex size-9 shrink-0 items-center justify-center rounded-md bg-primary-soft">
-            <Icon className="size-4 text-primary" aria-hidden />
-          </span>
-          <h2 className="flex-1 text-[17px] font-semibold text-foreground">{title}</h2>
-          {typeof count === "number" && count > 0 && (
-            <span className="text-sm font-bold text-muted-foreground">
-              {count} {count === 1 ? "step" : "steps"}
-            </span>
-          )}
-        </div>
-        {children}
-      </CardContent>
-    </Card>
-  );
-}
-
-// Segmented tabs, full width (see ui/tabs).
-const TABS_LIST_CLASS = "w-full";
-const TAB_TRIGGER_CLASS = "";
-
-export async function generateMetadata({
-  params,
-}: {
-  params: Promise<{ slug: string }>;
-}): Promise<Metadata> {
+export async function generateMetadata({ params }: { params: Promise<{ slug: string }> }): Promise<Metadata> {
   const { slug } = await params;
   const exercise = await getExerciseBySlug(slug);
   if (!exercise) return { title: "Exercise not found" };
-
-  return {
-    title: exercise.name,
-    description: exercise.quickCue || exercise.description.slice(0, 155),
-  };
+  return { title: exercise.name, description: exercise.quickCue || exercise.description.slice(0, 155) };
 }
 
+function Chip({ children, soft }: { children: React.ReactNode; soft?: boolean }) {
+  return (
+    <span
+      className={
+        soft
+          ? "inline-flex h-7 items-center rounded-full bg-primary-soft px-3 text-[12.5px] font-bold text-primary"
+          : "inline-flex h-7 items-center rounded-full border bg-card px-3 text-[12.5px] font-bold"
+      }
+    >
+      {children}
+    </span>
+  );
+}
+
+function sentenceList(values: string[]) {
+  const text = values.join(", ");
+  return text.charAt(0).toUpperCase() + text.slice(1).toLowerCase();
+}
+
+/**
+ * Exercise detail, redesign round 3: Design B "Step by step" with design A's "your numbers" strip.
+ * Phone and desktop share one set of elements: on phone the two columns dissolve
+ * (`display: contents`) and each block takes its place in the single column through `order`.
+ */
 export default async function ExerciseDetailPage({
   params,
   searchParams,
@@ -138,324 +69,190 @@ export default async function ExerciseDetailPage({
   if (!exercise) notFound();
 
   const session = await auth();
+  const userId = session?.user?.id;
 
   const curatedSubstitutes = exercise.substitutesFrom.map((s) => s.toExercise);
-  const substitutes =
-    curatedSubstitutes.length > 0 ? curatedSubstitutes : await getAlgorithmicSubstitutes(exercise.id);
+  const [substitutes, numbers] = await Promise.all([
+    curatedSubstitutes.length > 0 ? curatedSubstitutes : getAlgorithmicSubstitutes(exercise.id),
+    userId ? getExerciseNumbers(userId, exercise.id, exercise.trackingType) : null,
+  ]);
 
   const replaceContext = replaceIn && at ? { workoutId: replaceIn, workoutExerciseId: at } : undefined;
+  // Arriving to swap an exercise (from the workout builder or Gym Mode) jumps straight to the
+  // alternatives; only the builder's link carries the context that makes Replace work.
+  const wantsAlternatives = (tab === "alternatives" || Boolean(replaceContext)) && substitutes.length > 0;
+
   const videoMedia = exercise.media.find((m) => m.kind === "LOOP_VIDEO" || m.kind === "GIF");
   const imageMedia = exercise.media.find((m) => m.kind === "IMAGE");
   const illustration = exercise.media.find((m) => m.kind === "MUSCLE_ILLUSTRATION");
-  const hasAlternatives = substitutes.length > 0;
-  // Arriving here to swap out an exercise mid-workout means Alternatives is the only thing that
-  // matters right now - defaulting to it skips past Overview/How To instead of burying the one
-  // thing the user came here for at the bottom of a tab they'd have to switch to anyway.
-  // `tab=alternatives` (from Gym Mode's "Substitute" link, which has no replace-in-template
-  // context to offer) requests the same default without implying a working Replace action -
-  // `replaceContext` below is what actually renders that button.
-  const wantsAlternativesTab = tab === "alternatives" || Boolean(replaceContext);
-  const defaultTab = wantsAlternativesTab && hasAlternatives ? "alternatives" : "overview";
+  const media: GuideMedia = videoMedia
+    ? { kind: "video", url: videoMedia.url, posterUrl: videoMedia.posterUrl }
+    : imageMedia
+      ? { kind: "image", peakUrl: imageMedia.url, startUrl: imageMedia.secondaryUrl }
+      : { kind: "none" };
+  const hasPoses = media.kind === "image" && Boolean(media.startUrl);
 
-  const quickStats: { label: string; value: string }[] = [
-    {
-      label: "Category",
-      value: exercise.category === "STRENGTH" ? SPLIT_LABELS[exercise.splitCategory] : CATEGORY_LABELS[exercise.category],
-    },
-    { label: "Equipment", value: exercise.equipment.map((e) => EQUIPMENT_LABELS[e]).join(", ") },
-    { label: "Difficulty", value: DIFFICULTY_LABELS[exercise.difficulty] },
-    { label: "Movement", value: MOVEMENT_PATTERN_LABELS[exercise.movementPattern] },
-    { label: "Tracked by", value: TRACKING_TYPE_LABELS[exercise.trackingType] },
-    { label: "Primary muscle", value: MUSCLE_LABELS[exercise.primaryMuscle] },
-    ...(exercise.secondaryMuscles.length > 0
-      ? [{ label: "Secondary muscles", value: exercise.secondaryMuscles.map((m) => MUSCLE_LABELS[m]).join(", ") }]
-      : []),
+  const steps: GuideStep[] = [
+    ...exercise.setupSteps.map((text) => ({ text, phase: "setup" as const })),
+    ...exercise.executionSteps.map((text) => ({ text, phase: "execution" as const })),
   ];
 
+  const sectionLabel =
+    exercise.category === "STRENGTH" ? SPLIT_LABELS[exercise.splitCategory] : CATEGORY_SHORT_LABELS[exercise.category];
+  const hasWhy = Boolean(exercise.bestFor || exercise.whyUseIt.length > 0 || exercise.programmingContext);
+
+  const muscleTile = (
+    <section aria-label="Muscles worked" className="rounded-[22px] border bg-card p-4">
+      {illustration && (
+        <div className="mb-3">
+          <MuscleIllustration url={illustration.url} exerciseName={exercise.name} />
+        </div>
+      )}
+      <TargetMuscles
+        primaryMuscle={exercise.primaryMuscle}
+        secondaryMuscles={exercise.secondaryMuscles}
+        modelUrl="/models/anatomy-transformed.glb"
+        twoD={<MuscleMap primaryMuscle={exercise.primaryMuscle} secondaryMuscles={exercise.secondaryMuscles} compact framed={false} />}
+      />
+    </section>
+  );
+
   return (
-    <div className="mx-auto max-w-5xl pb-28 md:pb-10">
+    <StepGuideProvider steps={steps}>
       <RecentlyViewedTracker slug={exercise.slug} name={exercise.name} />
+      {wantsAlternatives && <ScrollIntoViewOnLoad id="alternatives" />}
 
-      <Link
-        href="/exercises"
-        className="mb-4 inline-flex items-center gap-1 text-sm text-muted-foreground transition-colors hover:text-foreground"
-      >
-        <ChevronLeft className="size-4" aria-hidden />
-        Back to Exercises
-      </Link>
+      <div className="mx-auto flex max-w-[1220px] flex-col gap-3.5 lg:grid lg:grid-cols-[500px_minmax(0,1fr)] lg:items-start lg:gap-x-9 lg:gap-y-4">
+        {/* Header: back, name, + on phone; chips, name, Add to workout on desktop */}
+        <header className="order-1 flex items-center gap-2.5 lg:col-start-2 lg:row-start-1 lg:items-start lg:gap-4">
+          <Link
+            href="/exercises"
+            aria-label="Back to exercises"
+            className="flex size-11 shrink-0 items-center justify-center rounded-[14px] border bg-card lg:hidden"
+          >
+            <ChevronLeft className="size-5" aria-hidden />
+          </Link>
+          <div className="min-w-0 flex-1">
+            <div className="mb-2 hidden flex-wrap gap-1.5 lg:flex">
+              <Chip soft>{sectionLabel}</Chip>
+              <Chip>{DIFFICULTY_LABELS[exercise.difficulty]}</Chip>
+              {exercise.equipment.length > 0 && <Chip>{sentenceList(exercise.equipment.map((e) => EQUIPMENT_LABELS[e]))}</Chip>}
+            </div>
+            <h1 className="text-[19px] font-bold leading-tight lg:text-[34px]">{exercise.name}</h1>
+          </div>
+          {!replaceContext && (
+            <>
+              <AddToWorkoutDialog exerciseId={exercise.id} exerciseName={exercise.name} variant="icon" className="lg:hidden" />
+              <AddToWorkoutDialog exerciseId={exercise.id} exerciseName={exercise.name} className="hidden lg:inline-flex" />
+            </>
+          )}
+        </header>
 
-      {/* Media in a soft frame, then the name and key facts below it in normal text. */}
-      <section className="mb-5 overflow-hidden rounded-2xl bg-primary-soft">
-        <div className="h-60 w-full sm:h-72">
-          {videoMedia ? (
-            <video
-              src={videoMedia.url}
-              poster={videoMedia.posterUrl ?? undefined}
-              autoPlay
-              loop
-              muted
-              playsInline
-              className="size-full object-cover"
-            />
-          ) : imageMedia ? (
-            <ExerciseHeroImage
-              peakUrl={imageMedia.url}
-              startUrl={imageMedia.secondaryUrl}
-              alt={`${exercise.name} — exercise demonstration`}
-            />
-          ) : (
-            <div className="flex size-full flex-col items-center justify-center gap-2 text-primary">
-              <PlayCircle className="size-10" aria-hidden />
-              <p className="text-sm font-semibold">Video coming soon</p>
+        {/* Left column on desktop (pinned): picture and muscles */}
+        <div className="contents lg:sticky lg:top-24 lg:col-start-1 lg:row-span-2 lg:row-start-1 lg:flex lg:flex-col lg:gap-3.5">
+          <StepPicture media={media} name={exercise.name} className="order-2 h-[230px] rounded-[22px] lg:h-[380px] lg:rounded-[26px]" />
+          <StepDots className="order-3 lg:hidden" />
+          <div className="order-4 lg:hidden">
+            <StepCarousel />
+          </div>
+          <div className="order-[11] lg:order-last">{muscleTile}</div>
+        </div>
+
+        {/* Right column on desktop: tip, your numbers, steps, breathing, mistakes, safety, why, alternatives */}
+        <div className="contents lg:col-start-2 lg:row-start-2 lg:flex lg:flex-col lg:gap-4">
+          <p className="order-5 rounded-2xl bg-primary-soft px-3.5 py-3 text-[14.5px]">
+            <span className="font-bold text-primary">Tip </span>
+            {exercise.quickCue}
+          </p>
+
+          {userId && (
+            <div className="order-6">
+              <ExerciseNumbersStrip numbers={numbers} progressHref={`/progress/exercise/${exercise.slug}`} />
             </div>
           )}
-        </div>
-      </section>
 
-      <div className="mb-5 flex flex-col gap-3">
-        <div className="flex flex-wrap items-center gap-1.5">
-          <Badge>{SPLIT_LABELS[exercise.splitCategory]}</Badge>
-          <Badge variant={DIFFICULTY_BADGE_VARIANT[exercise.difficulty]}>{DIFFICULTY_LABELS[exercise.difficulty]}</Badge>
-        </div>
-        <h1 className="text-[30px] font-bold leading-tight text-foreground sm:text-4xl">{exercise.name}</h1>
-        {session?.user && (
-          <Link
-            href={`/progress/exercise/${exercise.slug}`}
-            className="flex w-fit items-center gap-1.5 rounded-md px-2 py-1 -ml-2 text-[15px] font-bold text-primary hover:bg-primary-soft"
-          >
-            <TrendingUp className="size-4" aria-hidden />
-            See my progress
-          </Link>
-        )}
-      </div>
+          {steps.length > 0 && (
+            <section aria-label="How to do it" className="order-7">
+              <StepTimeline hasPoses={hasPoses} />
+            </section>
+          )}
 
-      <div className="mb-6 flex items-start gap-2.5 rounded-xl bg-primary-soft px-4 py-3.5">
-        <Zap className="mt-0.5 size-5 shrink-0 text-primary" aria-hidden />
-        <p className="text-foreground">
-          <span className="font-bold">Tip: </span>
-          {exercise.quickCue}
-        </p>
-      </div>
+          {exercise.breathing && (
+            <p className="order-8 flex gap-2.5 rounded-2xl bg-secondary px-3.5 py-3 text-sm">
+              <Wind className="mt-0.5 size-4 shrink-0 text-primary" aria-hidden />
+              <span>
+                <b>Breathing:</b> {exercise.breathing}
+              </span>
+            </p>
+          )}
 
-      <div className="lg:grid lg:grid-cols-[1fr_320px] lg:items-start lg:gap-8">
-        <div>
-          <Tabs defaultValue={defaultTab}>
-            <TabsList className={TABS_LIST_CLASS}>
-              <TabsTrigger value="overview" className={TAB_TRIGGER_CLASS}>
-                Overview
-              </TabsTrigger>
-              <TabsTrigger value="howto" className={TAB_TRIGGER_CLASS}>
-                How To
-              </TabsTrigger>
-              {hasAlternatives && (
-                <TabsTrigger value="alternatives" className={TAB_TRIGGER_CLASS}>
-                  Alternatives
-                </TabsTrigger>
-              )}
-            </TabsList>
-
-            <TabsContent value="overview" className="flex flex-col gap-8 pt-6">
-              <section className="grid gap-8 sm:grid-cols-2">
-                <div className="flex flex-col gap-3">
-                  {/* 3D and 2D are one component with a view toggle - the 2D diagrams stay
-                      server-rendered and are passed in as a slot. */}
-                  <TargetMuscles
-                    primaryMuscle={exercise.primaryMuscle}
-                    secondaryMuscles={exercise.secondaryMuscles}
-                    modelUrl="/models/anatomy-transformed.glb"
-                    twoD={
-                      <>
-                        {illustration && (
-                          <div className="w-full px-4">
-                            <MuscleIllustration url={illustration.url} exerciseName={exercise.name} />
-                          </div>
-                        )}
-                        <MuscleMap
-                          primaryMuscle={exercise.primaryMuscle}
-                          secondaryMuscles={exercise.secondaryMuscles}
-                        />
-                      </>
-                    }
-                  />
-                </div>
-
-                <div className="flex flex-col gap-3">
-                  <MetaLabel>
-                    <span className="inline-flex items-center gap-1.5">
-                      <Move className="size-3.5" aria-hidden />
-                      Movement
+          {exercise.commonMistakes.length > 0 && (
+            <section aria-labelledby="mistakes-title" className="order-9 flex flex-col gap-2.5">
+              <h2 id="mistakes-title" className="mt-1 text-lg font-semibold">
+                Common mistakes
+              </h2>
+              <ul className="flex flex-col gap-2.5">
+                {exercise.commonMistakes.map((mistake, i) => (
+                  <li key={i} className="flex gap-2.5 text-sm leading-snug">
+                    <span className="flex size-6 shrink-0 items-center justify-center rounded-lg bg-destructive-soft text-[13px] font-extrabold text-destructive" aria-hidden>
+                      !
                     </span>
-                  </MetaLabel>
-                  <ExerciseMovementDiagram movementPattern={exercise.movementPattern} equipment={exercise.equipment} />
-                </div>
-              </section>
+                    <span className="pt-0.5">{mistake}</span>
+                  </li>
+                ))}
+              </ul>
+            </section>
+          )}
 
-              {(exercise.whyThisExercise || exercise.bestFor || exercise.whyUseIt.length > 0) && (
-                <section>
-                  <SectionHeading icon={Sparkles}>Why this exercise?</SectionHeading>
-                  <div className="flex flex-col gap-4 text-sm">
-                    {exercise.bestFor && (
-                      <div>
-                        <MetaLabel>Best for</MetaLabel>
-                        <p className="mt-1 font-medium text-foreground">{exercise.bestFor}</p>
-                      </div>
-                    )}
-                    {exercise.whyUseIt.length > 0 && (
-                      <div>
-                        <MetaLabel>What you get</MetaLabel>
-                        <ul className="mt-1.5 flex flex-col gap-1.5">
-                          {exercise.whyUseIt.map((point) => (
-                            <li key={point} className="flex items-start gap-2.5 text-foreground/90">
-                              <span className="mt-1.5 size-1.5 shrink-0 rounded-full bg-primary" aria-hidden />
-                              <span className="leading-relaxed">{point}</span>
-                            </li>
-                          ))}
-                        </ul>
-                      </div>
-                    )}
-                    {(exercise.programmingContext || substitutes[0]) && (
-                      <div className="grid gap-4 border-t border-border/50 pt-4 sm:grid-cols-2">
-                        {exercise.programmingContext && (
-                          <div>
-                            <MetaLabel>When to use it</MetaLabel>
-                            <p className="mt-1 text-foreground">{exercise.programmingContext}</p>
-                          </div>
-                        )}
-                        {substitutes[0] && (
-                          <div>
-                            <MetaLabel>Suggested alternative</MetaLabel>
-                            <Link
-                              href={`/exercises/${substitutes[0].slug}`}
-                              className="mt-1 inline-block font-medium text-primary hover:underline"
-                            >
-                              {substitutes[0].name}
-                            </Link>
-                          </div>
-                        )}
-                      </div>
-                    )}
-                  </div>
-                </section>
+          {exercise.safetyNotes.length > 0 && (
+            <div className="order-10 flex gap-2.5 rounded-2xl bg-warning-soft px-3.5 py-3 text-sm font-semibold text-warning-foreground" role="note">
+              <ShieldAlert className="mt-0.5 size-4 shrink-0" aria-hidden />
+              <ul className="flex flex-col gap-1.5">
+                {exercise.safetyNotes.map((note, i) => (
+                  <li key={i}>{note}</li>
+                ))}
+              </ul>
+            </div>
+          )}
+
+          {hasWhy && (
+            <section aria-labelledby="why-title" className="order-[12] flex flex-col gap-2.5">
+              <h2 id="why-title" className="mt-1 text-lg font-semibold">
+                Why this exercise
+              </h2>
+              {exercise.bestFor && (
+                <p className="text-sm">
+                  <b>Best for:</b> {exercise.bestFor}
+                </p>
               )}
-
-              <section className="grid gap-6 border-t border-border/50 pt-6 sm:grid-cols-2">
-                <div>
-                  <MetaLabel>Equipment</MetaLabel>
-                  <div className="mt-2 flex flex-wrap gap-1.5">
-                    {exercise.equipment.map((e) => (
-                      <Badge key={e} variant="secondary">
-                        {EQUIPMENT_LABELS[e]}
-                      </Badge>
-                    ))}
-                  </div>
-                </div>
-
-                {exercise.secondaryMuscles.length > 0 && (
-                  <div>
-                    <MetaLabel>Secondary muscles</MetaLabel>
-                    <div className="mt-2 flex flex-wrap gap-1.5">
-                      {exercise.secondaryMuscles.map((m) => (
-                        <Badge key={m} variant="secondary">
-                          {MUSCLE_LABELS[m]}
-                        </Badge>
-                      ))}
-                    </div>
-                  </div>
-                )}
-              </section>
-            </TabsContent>
-
-            <TabsContent value="howto" className="flex flex-col gap-4 pt-6">
-              <HowToCard icon={ListChecks} title="Setup" count={exercise.setupSteps.length}>
-                <StepList steps={exercise.setupSteps} />
-              </HowToCard>
-
-              <HowToCard icon={Dumbbell} title="Execution" count={exercise.executionSteps.length}>
-                <StepList steps={exercise.executionSteps} />
-              </HowToCard>
-
-              <HowToCard icon={Wind} title="Breathing">
-                <p className="text-sm leading-relaxed text-foreground/90">{exercise.breathing}</p>
-              </HowToCard>
-
-              <HowToCard icon={AlertTriangle} title="Common mistakes">
-                <ul className="flex flex-col gap-2.5">
-                  {exercise.commonMistakes.map((mistake, i) => (
-                    <li key={i} className="flex items-start gap-3 text-foreground">
-                      <span className="mt-1.5 size-1.5 shrink-0 rounded-full bg-destructive/70" aria-hidden />
-                      <span className="leading-relaxed">{mistake}</span>
+              {exercise.whyUseIt.length > 0 && (
+                <ul className="flex flex-col gap-1.5">
+                  {exercise.whyUseIt.map((point) => (
+                    <li key={point} className="flex items-start gap-2.5 text-sm">
+                      <span className="mt-1.5 size-1.5 shrink-0 rounded-full bg-primary" aria-hidden />
+                      {point}
                     </li>
                   ))}
                 </ul>
-              </HowToCard>
-
-              {exercise.safetyNotes.length > 0 && (
-                <Card className="gap-0 border-warning/30 bg-warning/10 py-0">
-                  <CardContent className="flex flex-col gap-4 p-5">
-                    <div className="flex items-center gap-2.5">
-                      <span className="flex size-8 shrink-0 items-center justify-center rounded-lg bg-warning/20">
-                        <ShieldAlert className="size-4 text-warning-foreground" aria-hidden />
-                      </span>
-                      <h2 className="text-[17px] font-semibold text-warning-foreground">Stay safe</h2>
-                    </div>
-                    <ul className="flex flex-col gap-2.5">
-                      {exercise.safetyNotes.map((note, i) => (
-                        <li key={i} className="flex items-start gap-3 text-sm text-warning-foreground/90">
-                          <span className="mt-1.5 size-1.5 shrink-0 rounded-full bg-warning-foreground/60" aria-hidden />
-                          <span className="leading-relaxed">{note}</span>
-                        </li>
-                      ))}
-                    </ul>
-                  </CardContent>
-                </Card>
               )}
-            </TabsContent>
-
-            {hasAlternatives && (
-              <TabsContent value="alternatives" className="pt-6">
-                <SectionHeading icon={Dumbbell}>
-                  {wantsAlternativesTab ? "Can't use this equipment?" : "Alternatives"}
-                </SectionHeading>
-                <SubstitutesList candidates={substitutes} replaceContext={replaceContext} />
-              </TabsContent>
-            )}
-          </Tabs>
-        </div>
-
-        <aside className="hidden lg:sticky lg:top-24 lg:block">
-          <div className="rounded-xl bg-card p-4">
-            <MetaLabel>Quick stats</MetaLabel>
-            <dl className="mt-3 flex flex-col">
-              {quickStats.map((stat) => (
-                <div
-                  key={stat.label}
-                  className="flex items-baseline justify-between gap-3 border-b border-border/40 py-2.5 text-sm last:border-b-0 last:pb-0"
-                >
-                  <dt className="shrink-0 text-muted-foreground">{stat.label}</dt>
-                  <dd className="text-right font-medium text-foreground">{stat.value}</dd>
-                </div>
-              ))}
-            </dl>
-          </div>
-
-          {!replaceContext && (
-            <div className="mt-4">
-              <AddToWorkoutDialog exerciseId={exercise.id} exerciseName={exercise.name} />
-              <p className="mt-2 text-center text-xs text-muted-foreground">
-                Adds this exercise to any workout you choose
-              </p>
-            </div>
+              {exercise.programmingContext && (
+                <p className="text-sm text-muted-foreground">
+                  <b className="text-foreground">When to use it:</b> {exercise.programmingContext}
+                </p>
+              )}
+            </section>
           )}
-        </aside>
-      </div>
 
-      {!replaceContext && (
-        <div className="fixed inset-x-0 bottom-16 z-30 border-t border-border bg-background/95 p-3 backdrop-blur-lg md:static md:mt-8 md:border-0 md:bg-transparent md:p-0 md:backdrop-blur-none lg:hidden">
-          <div className="mx-auto max-w-5xl">
-            <AddToWorkoutDialog exerciseId={exercise.id} exerciseName={exercise.name} />
-          </div>
+          {substitutes.length > 0 && (
+            <section id="alternatives" aria-labelledby="alternatives-title" className="order-[13] flex scroll-mt-24 flex-col gap-2.5">
+              <h2 id="alternatives-title" className="mt-1 text-lg font-semibold">
+                {wantsAlternatives ? "Can't use this equipment?" : "Alternatives"}
+              </h2>
+              <SubstitutesList candidates={substitutes} replaceContext={replaceContext} />
+            </section>
+          )}
         </div>
-      )}
-    </div>
+      </div>
+    </StepGuideProvider>
   );
 }

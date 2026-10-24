@@ -10,10 +10,14 @@ const PUBLIC_EXCEPTIONS = ["/workouts/templates"];
 // Sign-in/sign-up forms are pointless once signed in - send the user to their workouts instead.
 const GUEST_ONLY_PATHS = ["/login", "/register"];
 
+// React uses eval() in development only (to rebuild server-side call stacks); production never does,
+// so the production policy stays strict.
+const DEV_EVAL = process.env.NODE_ENV === "development" ? " 'unsafe-eval'" : "";
+
 function buildCsp(nonce: string) {
   return [
     `default-src 'self'`,
-    `script-src 'self' 'nonce-${nonce}' 'strict-dynamic' 'wasm-unsafe-eval'`,
+    `script-src 'self' 'nonce-${nonce}' 'strict-dynamic' 'wasm-unsafe-eval'${DEV_EVAL}`,
     `style-src 'self' 'unsafe-inline'`,
     `img-src 'self' data: blob: https:`,
     `font-src 'self' data:`,

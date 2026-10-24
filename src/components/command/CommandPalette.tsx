@@ -37,6 +37,13 @@ const NAV_COMMANDS = [
   { label: "Profile", href: "/profile", icon: User },
 ];
 
+const OPEN_EVENT = "fgc:open-command-palette";
+
+/** Opens the command palette from anywhere (search buttons in the shell and on Home). */
+export function openCommandPalette() {
+  window.dispatchEvent(new Event(OPEN_EVENT));
+}
+
 export function CommandPalette() {
   const router = useRouter();
   const [open, setOpen] = useState(false);
@@ -51,8 +58,13 @@ export function CommandPalette() {
         setOpen((v) => !v);
       }
     };
+    const openHandler = () => setOpen(true);
     document.addEventListener("keydown", handler);
-    return () => document.removeEventListener("keydown", handler);
+    window.addEventListener(OPEN_EVENT, openHandler);
+    return () => {
+      document.removeEventListener("keydown", handler);
+      window.removeEventListener(OPEN_EVENT, openHandler);
+    };
   }, []);
 
   useEffect(() => {

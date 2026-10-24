@@ -1,7 +1,6 @@
 import type { Equipment, Prisma } from "@prisma/client";
 import { prisma } from "@/lib/prisma";
 import { buildExerciseWhere, rankByRelevance, type ExerciseFilters, type ExerciseSort } from "./search";
-import { ALL_MUSCLE_GROUPS, ALL_EQUIPMENT, ALL_SPLITS } from "./taxonomy";
 
 const CARD_SELECT = {
   id: true,
@@ -29,16 +28,26 @@ const SORT_ORDER_BY: Record<ExerciseSort, Prisma.ExerciseOrderByWithRelationInpu
   "difficulty-desc": [{ difficulty: "desc" }, { name: "asc" }],
 };
 
-export async function getExercises(filters: ExerciseFilters, ownedEquipment?: Equipment[]) {
+/**
+ * One page of catalog cards. With `throughPage`, returns every card from the first page up to and
+ * including `filters.page` - the catalog's "Load more" keeps `?page=N` in the URL, so a reload or
+ * Back shows the same list.
+ */
+export async function getExercises(
+  filters: ExerciseFilters,
+  ownedEquipment?: Equipment[],
+  { throughPage = false }: { throughPage?: boolean } = {}
+) {
   const where = buildExerciseWhere(filters, ownedEquipment);
+  const start = throughPage ? 0 : (filters.page - 1) * filters.pageSize;
+  const take = throughPage ? filters.page * filters.pageSize : filters.pageSize;
 
   if (filters.relevance && filters.q) {
     // Relevance can't be expressed as a Prisma orderBy, so rank the (catalog-sized) hit list by
     // name in memory, then load full cards for just the requested page.
     const hits = await prisma.exercise.findMany({ where, select: { id: true, name: true } });
-    const start = (filters.page - 1) * filters.pageSize;
     const pageIds = rankByRelevance(hits, filters.q)
-      .slice(start, start + filters.pageSize)
+      .slice(start, start + take)
       .map((hit) => hit.id);
     const cards = await prisma.exercise.findMany({ where: { id: { in: pageIds } }, select: CARD_SELECT });
     const byId = new Map(cards.map((card) => [card.id, card]));
@@ -51,8 +60,8 @@ export async function getExercises(filters: ExerciseFilters, ownedEquipment?: Eq
       where,
       select: CARD_SELECT,
       orderBy: SORT_ORDER_BY[filters.sort],
-      skip: (filters.page - 1) * filters.pageSize,
-      take: filters.pageSize,
+      skip: start,
+      take,
     }),
     prisma.exercise.count({ where }),
   ]);
@@ -70,24 +79,6 @@ export async function getExerciseBySlug(slug: string) {
       },
     },
   });
-}
-
-export interface LandingStats {
-  exerciseCount: number;
-  muscleGroupCount: number;
-  equipmentTypeCount: number;
-  splitCategoryCount: number;
-}
-
-/** Real, live catalog numbers for the marketing landing page - never hardcoded. */
-export async function getLandingStats(): Promise<LandingStats> {
-  const exerciseCount = await prisma.exercise.count({ where: { status: "PUBLISHED" } });
-  return {
-    exerciseCount,
-    muscleGroupCount: ALL_MUSCLE_GROUPS.length,
-    equipmentTypeCount: ALL_EQUIPMENT.length,
-    splitCategoryCount: ALL_SPLITS.length,
-  };
 }
 
 export async function getAlgorithmicSubstitutes(exerciseId: string, limit = 3) {

@@ -1,6 +1,6 @@
 import type { Metadata, Viewport } from "next";
 import { headers } from "next/headers";
-import { Manrope, Outfit } from "next/font/google";
+import { Figtree, Sora } from "next/font/google";
 import "./globals.css";
 import { ThemeScript } from "@/components/providers/ThemeScript";
 import { ThemeProvider } from "@/components/providers/ThemeProvider";
@@ -12,17 +12,17 @@ import { TooltipProvider } from "@/components/ui/tooltip";
 import { CommandPalette } from "@/components/command/CommandPalette";
 import { MotionProvider } from "@/components/providers/MotionProvider";
 
-// "Soft & friendly" type pairing (see redesign/02-direction.md): Outfit for headings and figures,
-// Manrope for body text, buttons and labels. Both self-hosted by next/font (no layout shift).
-const fontHeading = Outfit({
+// Design B "Coach" type pairing (redesign round 1): Sora for headings and figures, Figtree for
+// body text, buttons and labels. Both SIL OFL, self-hosted by next/font (no layout shift).
+const fontHeading = Sora({
   variable: "--font-app-heading",
   subsets: ["latin"],
   weight: ["500", "600", "700"],
 });
-const fontBody = Manrope({
+const fontBody = Figtree({
   variable: "--font-app-body",
   subsets: ["latin"],
-  weight: ["400", "500", "600", "700"],
+  weight: ["400", "500", "600", "700", "800"],
 });
 
 export const metadata: Metadata = {

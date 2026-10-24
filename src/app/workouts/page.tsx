@@ -1,79 +1,64 @@
 import Link from "next/link";
 import type { Metadata } from "next";
-import { CalendarDays, ClipboardList, Plus } from "lucide-react";
-import { prisma } from "@/lib/prisma";
+import { ClipboardList, Plus } from "lucide-react";
 import { auth } from "@/lib/auth";
 import { Button } from "@/components/ui/button";
 import { EmptyState } from "@/components/ui/empty-state";
-import { estimateWorkoutMinutes } from "@/lib/workouts/estimate";
-import { WorkoutListItem } from "@/components/workout/WorkoutListItem";
-import { workoutOrigin } from "@/lib/workouts/templates";
+import { WorkoutsHeader } from "@/components/workout/WorkoutsHeader";
+import { WorkoutCard } from "@/components/workout/WorkoutCard";
+import { getWorkoutCards } from "@/lib/workouts/list";
 
 export const metadata: Metadata = {
-  title: "My Workouts",
+  title: "Workouts",
   robots: { index: false, follow: false },
 };
 
+function subtitle(total: number, fromPlans: number) {
+  const count = `${total} ${total === 1 ? "workout" : "workouts"}`;
+  if (total === 0 || fromPlans === 0) return count;
+  return (
+    <>
+      {count}
+      <span className="hidden sm:inline">
+        {" "}
+        · {total - fromPlans} your own, {fromPlans} from plans
+      </span>
+    </>
+  );
+}
+
 export default async function WorkoutsPage() {
   const session = await auth();
-  const userId = session!.user.id;
-
-  const workouts = await prisma.workout.findMany({
-    where: { userId, archivedAt: null },
-    orderBy: { updatedAt: "desc" },
-    include: { exercises: { select: { targetSets: true, restSeconds: true } } },
-  });
+  const workouts = await getWorkoutCards(session!.user.id);
+  const fromPlans = workouts.filter((w) => w.origin.kind === "template").length;
 
   return (
-    <div className="mx-auto max-w-3xl">
-      <div className="mb-5 flex flex-wrap items-center justify-between gap-3">
-        <h1 className="text-2xl font-bold tracking-tight text-foreground sm:text-3xl">My Workouts</h1>
-        <div className="flex flex-wrap gap-2">
-          <Button asChild variant="outline" size="sm">
-            <Link href="/workouts/calendar">
-              <CalendarDays /> Calendar
-            </Link>
-          </Button>
-          <Button asChild variant="outline" size="sm">
-            <Link href="/workouts/templates">Templates</Link>
-          </Button>
-          <Button asChild variant="secondary" size="sm">
-            <Link href="/workouts/new">
-              <Plus /> New
-            </Link>
-          </Button>
-        </div>
-      </div>
+    <div className="mx-auto flex max-w-6xl flex-col gap-[18px]">
+      <WorkoutsHeader title="Workouts" subtitle={subtitle(workouts.length, fromPlans)} active="workouts" />
 
       {workouts.length === 0 ? (
         <EmptyState
           icon={ClipboardList}
           title="No workouts yet"
-          description="Create your first workout, or start from a template."
+          description="Build your own workout, or add a ready-made plan and change anything in it."
           action={
-            <Button asChild>
-              <Link href="/workouts/new">Create a workout</Link>
-            </Button>
+            <>
+              <Button asChild>
+                <Link href="/workouts/new">
+                  <Plus /> Build a workout
+                </Link>
+              </Button>
+              <Button asChild variant="secondary">
+                <Link href="/workouts/templates">Add a ready-made plan</Link>
+              </Button>
+            </>
           }
         />
       ) : (
-        <ul className="flex flex-col gap-3">
-          {workouts.map((workout, i) => (
-            <li
-              key={workout.id}
-              className="animate-in fade-in-0 slide-in-from-bottom-1 fill-mode-backwards"
-              style={{ animationDelay: `${Math.min(i, 10) * 40}ms`, animationDuration: "300ms" }}
-            >
-              <WorkoutListItem
-                workout={{
-                  id: workout.id,
-                  name: workout.name,
-                  dayLabel: workout.dayLabel,
-                  exerciseCount: workout.exercises.length,
-                  estimatedMinutes: estimateWorkoutMinutes(workout.exercises),
-                  origin: workoutOrigin(workout.sourceTemplateId),
-                }}
-              />
+        <ul className="grid gap-3.5 sm:grid-cols-2 lg:grid-cols-3 lg:gap-4" aria-label="Your workouts">
+          {workouts.map((workout) => (
+            <li key={workout.id}>
+              <WorkoutCard workout={workout} />
             </li>
           ))}
         </ul>

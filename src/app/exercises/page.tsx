@@ -2,16 +2,17 @@ import { Suspense } from "react";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { Search as SearchIcon } from "lucide-react";
+import type { Equipment } from "@prisma/client";
 import { auth } from "@/lib/auth";
 import { prisma } from "@/lib/prisma";
 import { parseExerciseFilters } from "@/lib/exercises/search";
 import { getExercises } from "@/lib/exercises/queries";
-import { paginationItems } from "@/lib/utils/pagination";
+import { getExerciseFacets } from "@/lib/exercises/facets";
 import { ExerciseCard } from "@/components/exercise/ExerciseCard";
 import { ExerciseCatalogControls } from "@/components/exercise/ExerciseCatalogControls";
 import { EmptyState } from "@/components/ui/empty-state";
 import { Button } from "@/components/ui/button";
-import type { Equipment } from "@prisma/client";
+import CatalogLoading from "./loading";
 
 function toSearchParams(sp: Record<string, string | string[] | undefined>): URLSearchParams {
   const out = new URLSearchParams();
@@ -40,63 +41,64 @@ async function CatalogResults({ searchParams }: { searchParams: Record<string, s
     ownedEquipment = user?.availableEquipment;
   }
 
-  const { items, total, pageSize, page } = await getExercises(filters, ownedEquipment);
-  const totalPages = Math.max(1, Math.ceil(total / pageSize));
+  // "Load more" keeps ?page=N in the URL and shows everything up to that page, so reload and Back
+  // return the same list.
+  const [{ items, total, pageSize, page }, facets, libraryTotal] = await Promise.all([
+    getExercises(filters, ownedEquipment, { throughPage: true }),
+    getExerciseFacets(filters, ownedEquipment),
+    prisma.exercise.count({ where: { status: "PUBLISHED" } }),
+  ]);
+  const hasMore = page * pageSize < total;
+  const nextParams = new URLSearchParams(parsed);
+  nextParams.set("page", String(page + 1));
+  const firstNewIndex = (page - 1) * pageSize;
 
   return (
-    <ExerciseCatalogControls resultCount={total} showEquipmentOwnedToggle={isAuthenticated}>
+    <ExerciseCatalogControls resultCount={total} libraryTotal={libraryTotal} showEquipmentOwnedToggle={isAuthenticated} facets={facets}>
       {items.length === 0 ? (
         <EmptyState
           icon={SearchIcon}
-          title="No exercises match your filters"
-          description="Try removing a filter or searching a broader term like a muscle group or piece of equipment."
+          title="No exercises match"
+          description="Try removing a filter, or search a broader word like a muscle (“chest”) or equipment (“dumbbell”)."
+          action={
+            <Button asChild variant="secondary">
+              <Link href="/exercises">Clear search and filters</Link>
+            </Button>
+          }
         />
       ) : (
         <>
           <div
             className={
               view === "list"
-                ? "flex flex-col gap-2.5"
-                : "grid grid-cols-2 gap-3 sm:grid-cols-3 lg:[grid-template-columns:repeat(var(--exercise-cols,3),minmax(0,1fr))]"
+                ? "grid gap-2.5 lg:grid-cols-2"
+                : "grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-4 lg:gap-4 xl:grid-cols-5"
             }
           >
             {items.map((exercise, i) => (
               <div
                 key={exercise.id}
                 className="animate-in fade-in-0 zoom-in-95 fill-mode-backwards"
-                style={{ animationDelay: `${Math.min(i, 12) * 30}ms`, animationDuration: "260ms" }}
+                // Only the newly loaded batch animates in.
+                style={{ animationDelay: `${Math.max(0, Math.min(i - firstNewIndex, 12)) * 30}ms`, animationDuration: "260ms" }}
               >
                 <ExerciseCard exercise={exercise} view={view} />
               </div>
             ))}
           </div>
 
-          {totalPages > 1 && (
-            <nav aria-label="Pagination" className="mt-8 flex flex-wrap items-center justify-center gap-2">
-              {paginationItems(page, totalPages).map((p) => {
-                if (typeof p !== "number") {
-                  return (
-                    <span key={p} className="w-6 text-center text-muted-foreground" aria-hidden>
-                      &hellip;
-                    </span>
-                  );
-                }
-                const sp = new URLSearchParams(parsed);
-                sp.set("page", String(p));
-                return (
-                  <Button key={p} asChild variant={p === page ? "default" : "outline"} size="icon-sm">
-                    <Link
-                      href={`/exercises?${sp.toString()}`}
-                      aria-label={`Page ${p}`}
-                      aria-current={p === page ? "page" : undefined}
-                    >
-                      {p}
-                    </Link>
-                  </Button>
-                );
-              })}
-            </nav>
-          )}
+          <div className="mt-8 flex flex-col items-center gap-3">
+            <p className="text-sm tabular-nums text-muted-foreground">
+              Showing {items.length} of {total}
+            </p>
+            {hasMore && (
+              <Button asChild variant="secondary" className="w-full sm:w-auto sm:min-w-60">
+                <Link href={`/exercises?${nextParams.toString()}`} scroll={false}>
+                  Load {Math.min(pageSize, total - items.length)} more
+                </Link>
+              </Button>
+            )}
+          </div>
         </>
       )}
     </ExerciseCatalogControls>
@@ -116,10 +118,8 @@ export default async function ExercisesPage({
   const resolvedParams = await searchParams;
 
   return (
-    <div>
-      <Suspense fallback={<div className="h-64 animate-pulse rounded-xl bg-muted" />}>
-        <CatalogResults searchParams={resolvedParams} />
-      </Suspense>
-    </div>
+    <Suspense fallback={<CatalogLoading />}>
+      <CatalogResults searchParams={resolvedParams} />
+    </Suspense>
   );
 }

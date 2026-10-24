@@ -11,18 +11,18 @@ test("a set logged while offline is queued, synced on reconnect, and never lost"
   await expect(page).toHaveURL("/workouts");
 
   await page.goto("/workouts/new");
-  await page.getByLabel("Workout name").fill("Offline Test Workout");
-  await page.getByRole("button", { name: "Create workout" }).click();
+  await page.getByLabel("Name", { exact: true }).fill("Offline Test Workout");
+  await page.getByRole("button", { name: "Create and add exercises" }).click();
   await expect(page).toHaveURL(/\/workouts\/[a-z0-9]+$/);
 
-  await page.getByRole("button", { name: "Add Exercise" }).click();
-  const dialog = page.getByRole("dialog", { name: "Add Exercise" });
-  await dialog.getByPlaceholder("Search exercises...").fill("Barbell Curl");
+  await page.getByRole("button", { name: "Add exercise", exact: true }).click();
+  const dialog = page.getByRole("dialog", { name: "Add exercises" });
+  await dialog.getByPlaceholder("Search exercises").fill("Barbell Curl");
   await page.waitForTimeout(400);
-  await dialog.getByRole("button", { name: "Add", exact: true }).first().click();
-  await dialog.getByRole("button", { name: "Close" }).last().click();
+  await dialog.getByRole("button", { name: /^Add / }).first().click();
+  await dialog.getByRole("button", { name: /^Done/ }).click();
 
-  await page.getByRole("button", { name: "Start Workout" }).click();
+  await page.getByRole("button", { name: "Start workout" }).click();
   await expect(page).toHaveURL(/\/workout\/session\//);
 
   // Go offline and log a set - it must be accepted locally, not lost.

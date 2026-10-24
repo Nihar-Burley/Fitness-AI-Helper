@@ -24,21 +24,23 @@ test.describe("Mobility and cardio sections", () => {
     await expect(page).toHaveURL("/workouts");
 
     await page.goto("/workouts/new");
-    await page.getByLabel("Workout name").fill("E2E Cardio Day");
-    await page.getByRole("button", { name: "Create workout" }).click();
+    await page.getByLabel("Name", { exact: true }).fill("E2E Cardio Day");
+    await page.getByRole("button", { name: "Create and add exercises" }).click();
     await expect(page).toHaveURL(/\/workouts\/[a-z0-9]+$/);
 
-    const dialog = page.getByRole("dialog", { name: "Add Exercise" });
-    await page.getByRole("button", { name: "Add Exercise" }).click();
-    await dialog.getByPlaceholder("Search exercises...").fill("Treadmill Run");
+    const dialog = page.getByRole("dialog", { name: "Add exercises" });
+    await page.getByRole("button", { name: "Add exercise", exact: true }).click();
+    await dialog.getByPlaceholder("Search exercises").fill("Treadmill Run");
     await page.waitForTimeout(500);
-    await dialog.getByRole("button", { name: "Add", exact: true }).first().click();
-    await dialog.getByRole("button", { name: "Close" }).last().click();
+    await dialog.getByRole("button", { name: /^Add / }).first().click();
+    await dialog.getByRole("button", { name: /^Done/ }).click();
 
     // Cardio starts as one 20-30 minute block with no rest.
-    await expect(page.getByText(/1 × 20-30 min · Rest 0s/)).toBeVisible();
+    await expect(page.getByText(/20–30 min/)).toBeVisible();
+    await expect(page.getByLabel("Sets", { exact: true })).toHaveValue("1");
+    await expect(page.getByLabel("Rest, sec", { exact: true })).toHaveValue("0");
 
-    await page.getByRole("button", { name: "Start Workout" }).click();
+    await page.getByRole("button", { name: "Start workout" }).click();
     await expect(page).toHaveURL(/\/workout\/session\//);
 
     await expect(page.getByRole("spinbutton", { name: "Distance (km)" })).toBeVisible();

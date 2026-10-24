@@ -1,30 +1,32 @@
 import type { Metadata } from "next";
-import { WORKOUT_TEMPLATES } from "@/lib/workouts/templates";
-import { TemplateCard } from "@/components/workout/TemplateCard";
+import { auth } from "@/lib/auth";
+import { WorkoutsHeader } from "@/components/workout/WorkoutsHeader";
+import { PlanList } from "@/components/workout/PlanList";
+import { getPlanSummaries } from "@/lib/workouts/plans";
 
 export const metadata: Metadata = {
-  title: "Workout Templates",
+  title: "Plans",
   robots: { index: false, follow: false },
 };
 
-export default function WorkoutTemplatesPage() {
+export default async function WorkoutPlansPage() {
+  const session = await auth();
+  const plans = getPlanSummaries();
+  const signedIn = Boolean(session?.user);
+
   return (
-    <div className="mx-auto max-w-3xl">
-      <h1 className="mb-1 text-2xl font-bold tracking-tight text-foreground sm:text-3xl">Workout Templates</h1>
-      <p className="mb-5 text-sm text-muted-foreground">
-        Start from a proven structure, then add, remove, or reorder exercises freely.
-      </p>
-      <div className="flex flex-col gap-3">
-        {WORKOUT_TEMPLATES.map((t, i) => (
-          <div
-            key={t.id}
-            className="animate-in fade-in-0 slide-in-from-bottom-1 fill-mode-backwards"
-            style={{ animationDelay: `${i * 40}ms`, animationDuration: "300ms" }}
-          >
-            <TemplateCard template={t} />
-          </div>
-        ))}
-      </div>
+    <div className="mx-auto flex max-w-6xl flex-col gap-[18px]">
+      <WorkoutsHeader
+        title={signedIn ? "Workouts" : "Plans"}
+        subtitle={
+          <>
+            {plans.length} ready-made plans<span className="hidden sm:inline">. Add one, then change anything in it.</span>
+          </>
+        }
+        active={signedIn ? "plans" : null}
+      />
+      <p className="-mt-0.5 text-[13px] text-muted-foreground sm:hidden">Add a plan, then change anything in it.</p>
+      <PlanList plans={plans} />
     </div>
   );
 }

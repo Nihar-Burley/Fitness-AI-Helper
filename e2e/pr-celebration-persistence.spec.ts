@@ -12,19 +12,19 @@ test.describe("PR celebration persistence", () => {
     await expect(page).toHaveURL("/workouts");
 
     await page.goto("/workouts/new");
-    await page.getByLabel("Workout name").fill("E2E PR Day");
-    await page.getByRole("button", { name: "Create workout" }).click();
+    await page.getByLabel("Name", { exact: true }).fill("E2E PR Day");
+    await page.getByRole("button", { name: "Create and add exercises" }).click();
     await expect(page).toHaveURL(/\/workouts\/[a-z0-9]+$/);
 
-    const dialog = page.getByRole("dialog", { name: "Add Exercise" });
-    await page.getByRole("button", { name: "Add Exercise" }).click();
-    const search = dialog.getByPlaceholder("Search exercises...");
+    const dialog = page.getByRole("dialog", { name: "Add exercises" });
+    await page.getByRole("button", { name: "Add exercise", exact: true }).click();
+    const search = dialog.getByPlaceholder("Search exercises");
     await search.fill("Barbell Bench Press");
     await page.waitForTimeout(400);
-    await dialog.getByRole("button", { name: "Add", exact: true }).first().click();
-    await dialog.getByRole("button", { name: "Close" }).last().click();
+    await dialog.getByRole("button", { name: /^Add / }).first().click();
+    await dialog.getByRole("button", { name: /^Done/ }).click();
 
-    await page.getByRole("button", { name: "Start Workout" }).click();
+    await page.getByRole("button", { name: "Start workout" }).click();
     await expect(page).toHaveURL(/\/workout\/session\//);
     const sessionUrl = page.url();
 

@@ -15,22 +15,30 @@ export function ExerciseHeroImage({
   peakUrl,
   startUrl,
   alt,
+  priority = true,
+  sizes = "(min-width: 1024px) 768px, 100vw",
+  className,
 }: {
   peakUrl: string;
   startUrl?: string | null;
   alt: string;
+  /** Preload the image; true for the exercise page hero, false for pictures further down a page. */
+  priority?: boolean;
+  sizes?: string;
+  /** Frame background; defaults to the muted surface. */
+  className?: string;
 }) {
   const [pose, setPose] = useState<Pose>("peak");
   const activeUrl = pose === "start" && startUrl ? startUrl : peakUrl;
 
   return (
-    <div className="relative size-full bg-muted">
+    <div className={cn("relative size-full bg-muted", className)}>
       <Image
         src={activeUrl}
         alt={alt}
         fill
-        sizes="(min-width: 1024px) 768px, 100vw"
-        priority
+        sizes={sizes}
+        priority={priority}
         // RepDB stills are square (512x512); the hero box is a wide landscape rectangle, so
         // `cover` would zoom in and crop the head/feet - `contain` always shows the full figure,
         // letterboxed against the muted surface behind it instead.
@@ -57,7 +65,8 @@ export function ExerciseHeroImage({
               onClick={() => setPose(value)}
               className={cn(
                 "rounded-md px-2.5 py-1 text-xs font-medium transition-colors",
-                pose === value ? "bg-white text-foreground shadow-sm" : "text-white/80 hover:text-white"
+                // Fixed colours: the pill always sits on a dark scrim over the picture, in both themes.
+                pose === value ? "bg-white text-neutral-900 shadow-sm" : "text-white/80 hover:text-white"
               )}
             >
               {label}

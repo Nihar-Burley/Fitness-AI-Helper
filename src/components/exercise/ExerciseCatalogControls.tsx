@@ -1,41 +1,42 @@
 "use client";
 
 import * as React from "react";
-import { useCallback, useEffect, useRef, useState, useTransition } from "react";
-import { useRouter, useSearchParams, usePathname } from "next/navigation";
+import { useEffect, useRef, useState, useSyncExternalStore, useTransition } from "react";
+import { usePathname, useRouter, useSearchParams } from "next/navigation";
+import { ArrowUpDown, ChevronDown, LayoutGrid, List, Loader2, SlidersHorizontal, X } from "lucide-react";
+import type { Difficulty, Equipment, ExerciseCategory, MovementPattern, MuscleGroup, SplitCategory } from "@prisma/client";
+
 import {
-  ArrowUpDown,
-  BarChart3,
-  ChevronRight,
-  Dumbbell,
-  LayoutGrid,
-  List,
-  PanelLeftClose,
-  SlidersHorizontal,
-  Target,
-  X,
-  type LucideIcon,
-} from "lucide-react";
-import { FilterFields, FilterPill, toggleValue, EMPTY_FILTER_STATE, type FilterState } from "./FilterFields";
-import {
-  MUSCLE_LABELS,
+  ALL_DIFFICULTIES,
+  ALL_EQUIPMENT,
+  ALL_MOVEMENT_PATTERNS,
+  ALL_MUSCLE_GROUPS,
+  CATEGORY_SHORT_LABELS,
+  DIFFICULTY_LABELS,
   EQUIPMENT_LABELS,
   MOVEMENT_PATTERN_LABELS,
-  DIFFICULTY_LABELS,
+  MUSCLE_LABELS,
+  QUICK_MUSCLE_CATEGORIES,
   SPLIT_LABELS,
-  ALL_MUSCLE_GROUPS,
-  ALL_EQUIPMENT,
-  ALL_DIFFICULTIES,
 } from "@/lib/exercises/taxonomy";
-import type { Difficulty, Equipment, ExerciseCategory, MovementPattern, MuscleGroup, SplitCategory } from "@prisma/client";
-import { ALL_CATEGORIES, CATEGORY_SHORT_LABELS } from "@/lib/exercises/taxonomy";
-import { SORT_OPTIONS, type ExerciseSort } from "@/lib/exercises/search";
+import type { ExerciseSort } from "@/lib/exercises/search";
+import type { FacetCounts } from "@/lib/exercises/facets";
+import {
+  EMPTY_FILTER_STATE,
+  activeFilterCount,
+  paramsFromState,
+  sortFromParams,
+  stateFromParams,
+  toggleValue,
+  viewFromParams,
+  type FilterState,
+  type ViewMode,
+} from "@/lib/exercises/filterState";
 import { SearchBar } from "@/components/ui/search-bar";
 import { Button } from "@/components/ui/button";
-import { Badge } from "@/components/ui/badge";
-import { Sheet, SheetContent, SheetHeader, SheetTitle, SheetFooter } from "@/components/ui/sheet";
-import { ScrollArea } from "@/components/ui/scroll-area";
+import { Switch } from "@/components/ui/switch";
 import { Popover, PopoverContent, PopoverTrigger } from "@/components/ui/popover";
+import { Drawer, DrawerContent, DrawerDescription, DrawerHeader, DrawerTitle } from "@/components/ui/drawer";
 import {
   DropdownMenu,
   DropdownMenuContent,
@@ -43,138 +44,157 @@ import {
   DropdownMenuRadioItem,
   DropdownMenuTrigger,
 } from "@/components/ui/dropdown-menu";
+import { FacetOptionList, FacetSegments, type FacetOption } from "./FacetOptions";
 import { cn } from "@/lib/utils";
 
 const SORT_LABELS: Record<ExerciseSort, string> = {
-  "name-asc": "Name (A–Z)",
-  "name-desc": "Name (Z–A)",
-  "difficulty-asc": "Difficulty (Easy → Hard)",
-  "difficulty-desc": "Difficulty (Hard → Easy)",
+  "name-asc": "A to Z",
+  "name-desc": "Z to A",
+  "difficulty-asc": "Easiest first",
+  "difficulty-desc": "Hardest first",
 };
 
-type ViewMode = "grid" | "list";
+const TYPE_OPTIONS: (ExerciseCategory | undefined)[] = [undefined, "STRENGTH", "MOBILITY", "CARDIO"];
+const SPLITS: SplitCategory[] = ["PUSH", "PULL", "LEGS"];
 
-function stateFromParams(sp: URLSearchParams): FilterState {
-  return {
-    muscle: sp.getAll("muscle") as MuscleGroup[],
-    equipment: sp.getAll("equipment") as Equipment[],
-    split: (sp.get("split") as SplitCategory | null) ?? undefined,
-    category: (ALL_CATEGORIES as string[]).includes(sp.get("category") ?? "")
-      ? (sp.get("category") as ExerciseCategory)
-      : undefined,
-    pattern: sp.getAll("pattern") as MovementPattern[],
-    difficulty: sp.getAll("difficulty") as Difficulty[],
-    equipmentOwnedOnly: sp.get("owned") === "1",
-  };
+function options<T extends string>(values: readonly T[], labels: Record<T, string>, counts: Partial<Record<T, number>>): FacetOption<T>[] {
+  return values.map((value) => ({ value, label: labels[value], count: counts[value] ?? 0 }));
 }
 
-function sortFromParams(sp: URLSearchParams): ExerciseSort {
-  const raw = sp.get("sort");
-  return (SORT_OPTIONS as readonly string[]).includes(raw ?? "") ? (raw as ExerciseSort) : "name-asc";
+function groupActive(state: FilterState, muscles: readonly MuscleGroup[]) {
+  return muscles.every((m) => state.muscle.includes(m));
 }
 
-function viewFromParams(sp: URLSearchParams): ViewMode {
-  return sp.get("view") === "list" ? "list" : "grid";
+function summary(values: readonly string[], labels: Record<string, string>) {
+  if (values.length === 0) return undefined;
+  return values.length === 1 ? labels[values[0]] : `${values.length} selected`;
 }
 
-function paramsFromState(q: string, state: FilterState, sort: ExerciseSort, view: ViewMode): URLSearchParams {
-  const sp = new URLSearchParams();
-  if (q) sp.set("q", q);
-  state.muscle.forEach((m) => sp.append("muscle", m));
-  state.equipment.forEach((e) => sp.append("equipment", e));
-  if (state.split) sp.set("split", state.split);
-  if (state.category) sp.set("category", state.category);
-  state.pattern.forEach((p) => sp.append("pattern", p));
-  state.difficulty.forEach((d) => sp.append("difficulty", d));
-  if (state.equipmentOwnedOnly) sp.set("owned", "1");
-  if (sort !== "name-asc") sp.set("sort", sort);
-  if (view !== "grid") sp.set("view", view);
-  return sp;
-}
-
-const RailButton = React.forwardRef<
-  HTMLButtonElement,
-  React.ComponentProps<"button"> & { icon: LucideIcon; label: string; active?: boolean; badge?: number }
->(function RailButton({ icon: Icon, label, active, badge, className, ...props }, ref) {
-  return (
-    <button
-      ref={ref}
-      type="button"
-      title={label}
-      aria-label={label}
-      className={cn(
-        "relative flex size-10 items-center justify-center rounded-lg border transition-colors",
-        active
-          ? "border-primary/40 bg-primary/10 text-primary hover:bg-primary/15"
-          : "border-transparent bg-muted text-muted-foreground hover:bg-accent hover:text-accent-foreground",
-        className
-      )}
-      {...props}
-    >
-      <Icon className="size-4" aria-hidden />
-      {!!badge && badge > 0 && (
-        <span className="absolute -top-1.5 -right-1.5 flex size-4.5 items-center justify-center rounded-full bg-primary text-[10px] font-semibold text-primary-foreground">
-          {badge}
-        </span>
-      )}
-    </button>
+// Desktop-only wording (longer placeholder); the server and phones get the short one.
+const DESKTOP_QUERY = "(min-width: 1024px)";
+function useIsDesktop() {
+  return useSyncExternalStore(
+    (onChange) => {
+      const mq = window.matchMedia(DESKTOP_QUERY);
+      mq.addEventListener("change", onChange);
+      return () => mq.removeEventListener("change", onChange);
+    },
+    () => window.matchMedia(DESKTOP_QUERY).matches,
+    () => false
   );
-});
+}
 
-// Owns the filter/search/sort/view state and lays out the page around it: a persistent filters
-// sidebar on the left (desktop) with the search bar, active-filter chips, and `children` (the
-// results grid) filling the remaining width - collapsing to a compact icon rail (quick popovers
-// for the most-used facets, plus sort and view) on desktop, or a search bar + "Filters" button
-// that opens a bottom sheet on narrower screens, where there's no room for a permanent sidebar.
+const pillBase = "flex h-[38px] shrink-0 items-center gap-1.5 rounded-full border px-3.5 text-sm font-bold transition-colors";
+
+/** Desktop filter-bar menu: a pill that opens a one-column list with Clear and "Show N". */
+function FilterMenu({
+  label,
+  selectedLabel,
+  active,
+  resultCount,
+  isPending,
+  onClear,
+  wide,
+  children,
+}: {
+  label: string;
+  selectedLabel?: string;
+  active: boolean;
+  resultCount: number;
+  isPending: boolean;
+  onClear: () => void;
+  wide?: boolean;
+  children: React.ReactNode;
+}) {
+  const [open, setOpen] = useState(false);
+  return (
+    <Popover open={open} onOpenChange={setOpen}>
+      <PopoverTrigger asChild>
+        <button
+          type="button"
+          className={cn(
+            pillBase,
+            "data-[state=open]:border-foreground",
+            active ? "border-transparent bg-primary-soft text-primary" : "bg-card hover:border-muted-foreground"
+          )}
+        >
+          {selectedLabel ? `${label}: ${selectedLabel}` : label}
+          <ChevronDown className="size-3.5" aria-hidden />
+        </button>
+      </PopoverTrigger>
+      <PopoverContent align="start" className={cn("flex max-h-[min(460px,70vh)] flex-col rounded-[18px] p-2.5", wide ? "w-[300px]" : "w-[270px]")}>
+        <div className="min-h-0 overflow-y-auto">{children}</div>
+        <div className="mt-1.5 flex gap-2 border-t pt-2.5">
+          <Button variant="secondary" size="sm" className="h-10 flex-1" onClick={onClear} disabled={!active}>
+            Clear
+          </Button>
+          <Button size="sm" className="h-10 flex-[1.4]" onClick={() => setOpen(false)} disabled={isPending}>
+            {isPending ? <Loader2 className="animate-spin" aria-label="Updating" /> : `Show ${resultCount}`}
+          </Button>
+        </div>
+      </PopoverContent>
+    </Popover>
+  );
+}
+
+/**
+ * Catalog search and filters, redesign round 2 (Design A layout). The URL is the source of truth:
+ * each change pushes new search params and the server re-renders the results and facet counts.
+ * Desktop: title, search, sort and layout, then a filter bar of menus with the result count at
+ * its end. Phone: title with the library size, search, then Filters and muscle chips.
+ */
 export function ExerciseCatalogControls({
   resultCount,
+  libraryTotal,
   showEquipmentOwnedToggle,
+  facets,
   children,
 }: {
   resultCount: number;
+  libraryTotal: number;
   showEquipmentOwnedToggle: boolean;
+  facets: FacetCounts;
   children: React.ReactNode;
 }) {
   const router = useRouter();
   const pathname = usePathname();
   const searchParams = useSearchParams();
-  const [, startTransition] = useTransition();
+  const [isPending, startTransition] = useTransition();
+  const isDesktop = useIsDesktop();
 
-  const [query, setQuery] = useState(searchParams.get("q") ?? "");
-  const [filters, setFilters] = useState<FilterState>(() => stateFromParams(searchParams));
-  const [sort, setSort] = useState<ExerciseSort>(() => sortFromParams(searchParams));
-  const [view, setView] = useState<ViewMode>(() => viewFromParams(searchParams));
-  const [drawerOpen, setDrawerOpen] = useState(false);
-  const [collapsed, setCollapsed] = useState(false);
+  const urlKey = searchParams.toString();
+  const sort = sortFromParams(searchParams);
+  const view = viewFromParams(searchParams);
+
+  // Search text and filters are mirrored locally so taps and typing apply instantly (and quick
+  // successive taps build on each other); they resync whenever the URL changes, e.g. on Back.
+  const [query, setQuery] = useState(() => searchParams.get("q") ?? "");
+  const [filters, setLocalFilters] = useState<FilterState>(() => stateFromParams(searchParams));
+  const [syncedKey, setSyncedKey] = useState(urlKey);
+  if (urlKey !== syncedKey) {
+    setSyncedKey(urlKey);
+    setQuery(searchParams.get("q") ?? "");
+    setLocalFilters(stateFromParams(searchParams));
+  }
+  const [sheetOpen, setSheetOpen] = useState(false);
   const debounceRef = useRef<ReturnType<typeof setTimeout> | null>(null);
   const searchRef = useRef<HTMLInputElement | null>(null);
 
-  const pushUrl = useCallback(
-    (nextQuery: string, nextFilters: FilterState, nextSort: ExerciseSort, nextView: ViewMode) => {
-      const sp = paramsFromState(nextQuery, nextFilters, nextSort, nextView);
-      startTransition(() => {
-        router.push(`${pathname}?${sp.toString()}`);
-      });
-    },
-    [pathname, router]
-  );
+  const push = (nextQuery: string, next: FilterState, nextSort: ExerciseSort = sort, nextView: ViewMode = view) => {
+    const qs = paramsFromState(nextQuery, next, nextSort, nextView).toString();
+    startTransition(() => router.push(qs ? `${pathname}?${qs}` : pathname, { scroll: false }));
+  };
+  const setFilters = (next: FilterState) => {
+    setLocalFilters(next);
+    push(query, next);
+  };
 
-  useEffect(() => {
-    setQuery(searchParams.get("q") ?? "");
-    setFilters(stateFromParams(searchParams));
-    setSort(sortFromParams(searchParams));
-    setView(viewFromParams(searchParams));
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [searchParams.toString()]);
-
-  // "/" focuses the search field from anywhere on the page, unless the user is already typing
-  // somewhere else - a common quick-search convention, surfaced via the search bar's own hint.
+  // "/" focuses search from anywhere on the page unless the user is already typing.
   useEffect(() => {
     const handler = (e: KeyboardEvent) => {
       if (e.key !== "/" || e.metaKey || e.ctrlKey || e.altKey) return;
       const target = e.target as HTMLElement | null;
-      const tag = target?.tagName;
-      if (tag === "INPUT" || tag === "TEXTAREA" || target?.isContentEditable) return;
+      if (target?.tagName === "INPUT" || target?.tagName === "TEXTAREA" || target?.isContentEditable) return;
       e.preventDefault();
       searchRef.current?.focus();
     };
@@ -182,87 +202,76 @@ export function ExerciseCatalogControls({
     return () => document.removeEventListener("keydown", handler);
   }, []);
 
-  const handleSearchChange = (value: string) => {
+  const onSearch = (value: string) => {
     setQuery(value);
     if (debounceRef.current) clearTimeout(debounceRef.current);
-    debounceRef.current = setTimeout(() => pushUrl(value, filters, sort, view), 350);
+    debounceRef.current = setTimeout(() => push(value, filters), 350);
   };
 
-  const handleFilterChange = (next: FilterState) => {
-    setFilters(next);
-    pushUrl(query, next, sort, view);
+  const toggleGroup = (muscles: readonly MuscleGroup[]) => {
+    const on = groupActive(filters, muscles);
+    setFilters({
+      ...filters,
+      muscle: on ? filters.muscle.filter((m) => !muscles.includes(m)) : [...new Set([...filters.muscle, ...muscles])],
+    });
   };
 
-  const handleSortChange = (next: ExerciseSort) => {
-    setSort(next);
-    pushUrl(query, filters, next, view);
-  };
+  const muscleOptions = options(ALL_MUSCLE_GROUPS, MUSCLE_LABELS, facets.muscle);
+  // Most common equipment first, as in the design; muscles keep their anatomical order.
+  const equipmentOptions = options(ALL_EQUIPMENT, EQUIPMENT_LABELS, facets.equipment).sort((a, b) => b.count - a.count);
+  const levelOptions = options(ALL_DIFFICULTIES, DIFFICULTY_LABELS, facets.difficulty);
+  const patternOptions = options(ALL_MOVEMENT_PATTERNS, MOVEMENT_PATTERN_LABELS, facets.pattern);
+  const splitOptions = options(SPLITS, SPLIT_LABELS, facets.split);
+  const showSplit = filters.category !== "MOBILITY" && filters.category !== "CARDIO";
 
-  const handleViewChange = (next: ViewMode) => {
-    setView(next);
-    pushUrl(query, filters, sort, next);
-  };
+  const sheetCount = activeFilterCount(filters);
+  const resultLabel = `${resultCount} ${resultCount === 1 ? "exercise" : "exercises"}`;
+  // "47 chest exercises" when exactly one muscle group chip is the only filter, as in the design.
+  const onlyGroup =
+    sheetCount === filters.muscle.length
+      ? QUICK_MUSCLE_CATEGORIES.find((g) => g.muscles.length === filters.muscle.length && groupActive(filters, g.muscles))
+      : undefined;
+  const phoneResultLabel = onlyGroup
+    ? `${resultCount} ${onlyGroup.label.toLowerCase()} ${resultCount === 1 ? "exercise" : "exercises"}`
+    : resultLabel;
 
-  const clearAll = () => {
-    setQuery("");
-    setFilters(EMPTY_FILTER_STATE);
-    pushUrl("", EMPTY_FILTER_STATE, sort, view);
-  };
+  const ownedSwitch = (size: "sm" | "default") =>
+    showEquipmentOwnedToggle && (
+      <label className="flex min-h-11 shrink-0 cursor-pointer items-center gap-2.5 text-sm font-semibold">
+        <Switch
+          checked={filters.equipmentOwnedOnly}
+          onCheckedChange={(checked) => setFilters({ ...filters, equipmentOwnedOnly: checked })}
+          aria-label="Only exercises I can do with my equipment"
+          className={size === "sm" ? "h-6 w-10 [&>span]:size-[18px] [&>span[data-state=checked]]:translate-x-[18px]" : undefined}
+        />
+        Only my equipment
+      </label>
+    );
 
-  const chips: { key: string; label: string; onRemove: () => void }[] = [
-    ...filters.muscle.map((m) => ({
-      key: `muscle-${m}`,
-      label: MUSCLE_LABELS[m],
-      onRemove: () => handleFilterChange({ ...filters, muscle: filters.muscle.filter((v) => v !== m) }),
-    })),
-    ...filters.equipment.map((e) => ({
-      key: `equipment-${e}`,
-      label: EQUIPMENT_LABELS[e],
-      onRemove: () => handleFilterChange({ ...filters, equipment: filters.equipment.filter((v) => v !== e) }),
-    })),
-    ...(filters.split
-      ? [
-          {
-            key: "split",
-            label: SPLIT_LABELS[filters.split],
-            onRemove: () => handleFilterChange({ ...filters, split: undefined }),
-          },
-        ]
-      : []),
-    ...filters.pattern.map((p) => ({
-      key: `pattern-${p}`,
-      label: MOVEMENT_PATTERN_LABELS[p],
-      onRemove: () => handleFilterChange({ ...filters, pattern: filters.pattern.filter((v) => v !== p) }),
-    })),
-    ...filters.difficulty.map((d) => ({
-      key: `difficulty-${d}`,
-      label: DIFFICULTY_LABELS[d],
-      onRemove: () => handleFilterChange({ ...filters, difficulty: filters.difficulty.filter((v) => v !== d) }),
-    })),
-    ...(filters.equipmentOwnedOnly
-      ? [
-          {
-            key: "owned",
-            label: "My equipment only",
-            onRemove: () => handleFilterChange({ ...filters, equipmentOwnedOnly: false }),
-          },
-        ]
-      : []),
-  ];
-
-  const activeCount = chips.length;
-  const ViewIcon = view === "grid" ? LayoutGrid : List;
-
-  const sortMenu = (
+  const sortMenu = (variant: "button" | "text") => (
     <DropdownMenu>
       <DropdownMenuTrigger asChild>
-        <RailButton icon={ArrowUpDown} label="Sort" active={sort !== "name-asc"} />
+        {variant === "button" ? (
+          <Button variant="outline" size="sm" className="h-11" aria-label={`Sort: ${SORT_LABELS[sort]}`}>
+            <ArrowUpDown aria-hidden />
+            {SORT_LABELS[sort]}
+          </Button>
+        ) : (
+          <button
+            type="button"
+            aria-label={`Sort: ${SORT_LABELS[sort]}`}
+            className="flex min-h-11 items-center gap-1 rounded-lg px-1 text-[13px] font-semibold text-muted-foreground hover:text-foreground"
+          >
+            {SORT_LABELS[sort]}
+            <ChevronDown className="size-3.5" aria-hidden />
+          </button>
+        )}
       </DropdownMenuTrigger>
-      <DropdownMenuContent side="right" align="start" className="w-56">
-        <DropdownMenuRadioGroup value={sort} onValueChange={(v) => handleSortChange(v as ExerciseSort)}>
-          {SORT_OPTIONS.map((opt) => (
-            <DropdownMenuRadioItem key={opt} value={opt}>
-              {SORT_LABELS[opt]}
+      <DropdownMenuContent align="end" className="w-48">
+        <DropdownMenuRadioGroup value={sort} onValueChange={(v) => push(query, filters, v as ExerciseSort)}>
+          {(Object.keys(SORT_LABELS) as ExerciseSort[]).map((s) => (
+            <DropdownMenuRadioItem key={s} value={s}>
+              {SORT_LABELS[s]}
             </DropdownMenuRadioItem>
           ))}
         </DropdownMenuRadioGroup>
@@ -270,288 +279,232 @@ export function ExerciseCatalogControls({
     </DropdownMenu>
   );
 
+  const segmented = (
+    items: { key: string; label: React.ReactNode; active: boolean; onClick: () => void; ariaLabel?: string }[],
+    groupLabel: string,
+    className?: string
+  ) => (
+    <div role="group" aria-label={groupLabel} className={cn("flex gap-0.5 rounded-[14px] bg-secondary p-[3px]", className)}>
+      {items.map((item) => (
+        <button
+          key={item.key}
+          type="button"
+          aria-pressed={item.active}
+          aria-label={item.ariaLabel}
+          onClick={item.onClick}
+          className={cn(
+            "flex min-h-[38px] flex-1 items-center justify-center rounded-[11px] px-3.5 text-[13.5px] font-bold transition-colors",
+            item.active ? "bg-card text-foreground shadow-[0_1px_3px_rgb(0_0_0/0.08)]" : "text-muted-foreground hover:text-foreground"
+          )}
+        >
+          {item.label}
+        </button>
+      ))}
+    </div>
+  );
+
+  const typeItems = (onPick: (type: ExerciseCategory | undefined) => void) =>
+    TYPE_OPTIONS.map((type) => ({
+      key: type ?? "ALL",
+      label: type ? CATEGORY_SHORT_LABELS[type] : "All",
+      active: filters.category === type,
+      onClick: () => onPick(type),
+    }));
+  const pickType = (type: ExerciseCategory | undefined) =>
+    setFilters({ ...filters, category: type, split: type && type !== "STRENGTH" ? undefined : filters.split });
+
+  const viewItems = (["grid", "list"] as const).map((v) => {
+    const Icon = v === "grid" ? LayoutGrid : List;
+    return {
+      key: v,
+      label: <Icon className="size-4" aria-hidden />,
+      ariaLabel: v === "grid" ? "Picture grid" : "List",
+      active: view === v,
+      onClick: () => push(query, filters, sort, v),
+    };
+  });
+
   return (
-    <div>
-      <div className="mb-5 flex flex-col gap-3">
-        <div className="flex justify-center gap-2">
-          <SearchBar
-            ref={searchRef}
-            size="lg"
-            className="h-16"
-            role="searchbox"
-            aria-label="Search exercises"
-            placeholder="Search exercises... (e.g. upper chest, dumbbell shoulder)"
-            value={query}
-            onChange={(e) => handleSearchChange(e.target.value)}
-            onClear={() => handleSearchChange("")}
-            leadingVariant="accent"
-            shortcutHint="/"
-            containerClassName="flex-1 lg:max-w-[55%]"
-          />
-          <Button
-            variant="outline"
-            size="lg"
-            className="relative lg:hidden"
-            onClick={() => setDrawerOpen(true)}
-          >
+    <div className="flex flex-col gap-3.5">
+      {/* Title (+ library size on phone), search, sort and layout (desktop) */}
+      <div className="flex flex-col gap-3 lg:flex-row lg:items-center lg:gap-3.5">
+        <div className="flex items-baseline justify-between gap-3">
+          <h1 className="text-2xl font-bold lg:text-[28px]">Exercises</h1>
+          <span className="text-[13px] tabular-nums text-muted-foreground lg:hidden">{libraryTotal} in the library</span>
+        </div>
+        <SearchBar
+          ref={searchRef}
+          size="lg"
+          value={query}
+          onChange={(e) => onSearch(e.target.value)}
+          onClear={() => onSearch("")}
+          aria-label="Search exercises"
+          placeholder={isDesktop ? `Search ${libraryTotal} exercises, e.g. “upper chest” or “dumbbell shoulder”` : "Search “upper chest”"}
+          shortcutHint={isDesktop ? "/" : undefined}
+          containerClassName="lg:ml-3 lg:max-w-[560px] lg:flex-1"
+          className="h-[52px] rounded-[18px] border-border bg-card hover:bg-card"
+        />
+        <div className="hidden items-center gap-2 lg:ml-auto lg:flex">
+          {sortMenu("button")}
+          {segmented(viewItems, "Layout")}
+        </div>
+      </div>
+
+      {/* Filter bar (desktop) / chip row (phone), then the one result count */}
+      <div className="flex flex-wrap items-center gap-x-2 gap-y-3">
+        <div className="-mx-4 flex w-full gap-2 overflow-x-auto px-4 pb-0.5 [scrollbar-width:none] lg:hidden [&::-webkit-scrollbar]:hidden">
+          <button type="button" onClick={() => setSheetOpen(true)} aria-haspopup="dialog" className={cn(pillBase, "bg-card")}>
             <SlidersHorizontal className="size-4" aria-hidden />
             Filters
-            {activeCount > 0 && (
-              <span className="absolute -top-1.5 -right-1.5 flex size-5 items-center justify-center rounded-full bg-primary text-[11px] font-semibold text-primary-foreground">
-                {activeCount}
+            {sheetCount > 0 && (
+              <span className="flex size-5 items-center justify-center rounded-full bg-primary text-[11px] text-primary-foreground tabular-nums">
+                {sheetCount}
               </span>
             )}
-          </Button>
-        </div>
-
-        <div role="group" aria-label="Exercise type" className="flex gap-1.5 overflow-x-auto pb-0.5">
-          {([undefined, ...ALL_CATEGORIES] as (ExerciseCategory | undefined)[]).map((category) => {
-            const selected = filters.category === category;
+          </button>
+          {QUICK_MUSCLE_CATEGORIES.map((group) => {
+            const on = groupActive(filters, group.muscles);
             return (
               <button
-                key={category ?? "all"}
+                key={group.label}
                 type="button"
-                aria-pressed={selected}
-                onClick={() => handleFilterChange({ ...filters, category })}
-                className={cn(
-                  "shrink-0 rounded-full border px-3.5 py-1.5 text-sm font-medium transition-colors",
-                  selected
-                    ? "border-primary bg-primary text-primary-foreground"
-                    : "border-border bg-card text-muted-foreground hover:text-foreground"
-                )}
+                aria-pressed={on}
+                onClick={() => toggleGroup(group.muscles)}
+                className={cn(pillBase, on ? "border-transparent bg-primary text-primary-foreground" : "bg-card")}
               >
-                {category ? CATEGORY_SHORT_LABELS[category] : "All"}
+                {group.label}
+                {on && <X className="size-3.5" aria-hidden />}
               </button>
             );
           })}
         </div>
 
-        <div
-          className={cn(
-            "flex flex-wrap items-center gap-2",
-            activeCount > 0 && "rounded-lg border border-border/60 bg-muted/25 px-3 py-2"
-          )}
-        >
-          <p className="text-sm text-muted-foreground" aria-live="polite">
-            {resultCount} {resultCount === 1 ? "exercise" : "exercises"}
-          </p>
-          {chips.map((chip) => (
-            <Badge
-              key={chip.key}
-              variant="secondary"
-              asChild
-              className="cursor-pointer transition-colors hover:bg-destructive/10 hover:text-destructive"
-            >
-              <button type="button" onClick={chip.onRemove}>
-                {chip.label}
-                <X className="size-3" aria-hidden />
-              </button>
-            </Badge>
-          ))}
-          <div className="ml-auto flex items-center gap-1">
-            {activeCount > 0 && (
-              <button
-                type="button"
-                onClick={clearAll}
-                className="mr-1 text-xs font-medium text-primary underline-offset-2 hover:underline"
-              >
-                Clear all
-              </button>
+        <div className="hidden flex-wrap items-center gap-2 lg:flex">
+          {segmented(typeItems(pickType), "Exercise type")}
+          <FilterMenu
+            label="Muscle"
+            selectedLabel={summary(filters.split ? [...filters.muscle, filters.split] : filters.muscle, { ...MUSCLE_LABELS, ...SPLIT_LABELS })}
+            active={filters.muscle.length > 0 || !!filters.split}
+            resultCount={resultCount}
+            isPending={isPending}
+            onClear={() => setFilters({ ...filters, muscle: [], split: undefined })}
+            wide
+          >
+            {showSplit && (
+              <div className="mb-1.5">
+                <FacetSegments label="Push, pull or legs" options={splitOptions} value={filters.split} onChange={(split) => setFilters({ ...filters, split })} />
+              </div>
             )}
-            <DropdownMenu>
-              <DropdownMenuTrigger asChild>
-                <Button
-                  variant="ghost"
-                  size="icon-sm"
-                  aria-label="Sort"
-                  title="Sort"
-                  className={cn(sort !== "name-asc" && "text-primary")}
-                >
-                  <ArrowUpDown className="size-4" aria-hidden />
-                </Button>
-              </DropdownMenuTrigger>
-              <DropdownMenuContent align="end" className="w-56">
-                <DropdownMenuRadioGroup value={sort} onValueChange={(v) => handleSortChange(v as ExerciseSort)}>
-                  {SORT_OPTIONS.map((opt) => (
-                    <DropdownMenuRadioItem key={opt} value={opt}>
-                      {SORT_LABELS[opt]}
-                    </DropdownMenuRadioItem>
-                  ))}
-                </DropdownMenuRadioGroup>
-              </DropdownMenuContent>
-            </DropdownMenu>
-            <Button
-              variant="ghost"
-              size="icon-sm"
-              aria-label={view === "grid" ? "Switch to list view" : "Switch to grid view"}
-              title={view === "grid" ? "Switch to list view" : "Switch to grid view"}
-              className={cn(view === "list" && "text-primary")}
-              onClick={() => handleViewChange(view === "grid" ? "list" : "grid")}
-            >
-              <ViewIcon className="size-4" aria-hidden />
-            </Button>
-          </div>
+            <FacetOptionList label="Muscle" options={muscleOptions} selected={filters.muscle} onToggle={(m: MuscleGroup) => setFilters({ ...filters, muscle: toggleValue(filters.muscle, m) })} />
+          </FilterMenu>
+          <FilterMenu
+            label="Equipment"
+            selectedLabel={summary(filters.equipment, EQUIPMENT_LABELS)}
+            active={filters.equipment.length > 0}
+            resultCount={resultCount}
+            isPending={isPending}
+            onClear={() => setFilters({ ...filters, equipment: [] })}
+          >
+            <FacetOptionList label="Equipment" options={equipmentOptions} selected={filters.equipment} onToggle={(e: Equipment) => setFilters({ ...filters, equipment: toggleValue(filters.equipment, e) })} />
+          </FilterMenu>
+          <FilterMenu
+            label="Level"
+            selectedLabel={summary(filters.difficulty, DIFFICULTY_LABELS)}
+            active={filters.difficulty.length > 0}
+            resultCount={resultCount}
+            isPending={isPending}
+            onClear={() => setFilters({ ...filters, difficulty: [] })}
+          >
+            <FacetOptionList label="Level" options={levelOptions} selected={filters.difficulty} onToggle={(d: Difficulty) => setFilters({ ...filters, difficulty: toggleValue(filters.difficulty, d) })} />
+          </FilterMenu>
+          <FilterMenu
+            label="Movement"
+            selectedLabel={summary(filters.pattern, MOVEMENT_PATTERN_LABELS)}
+            active={filters.pattern.length > 0}
+            resultCount={resultCount}
+            isPending={isPending}
+            onClear={() => setFilters({ ...filters, pattern: [] })}
+            wide
+          >
+            <FacetOptionList label="Movement" options={patternOptions} selected={filters.pattern} onToggle={(p: MovementPattern) => setFilters({ ...filters, pattern: toggleValue(filters.pattern, p) })} />
+          </FilterMenu>
+          <div className="ml-2">{ownedSwitch("sm")}</div>
         </div>
+
+        <p className="flex flex-1 items-center gap-2 text-sm font-bold tabular-nums lg:ml-auto lg:flex-none lg:text-muted-foreground" aria-live="polite">
+          {phoneResultLabel === resultLabel ? (
+            resultLabel
+          ) : (
+            <>
+              <span className="lg:hidden">{phoneResultLabel}</span>
+              <span className="hidden lg:inline">{resultLabel}</span>
+            </>
+          )}
+          {isPending && <Loader2 className="size-4 animate-spin text-muted-foreground" aria-label="Updating" />}
+        </p>
+        <div className="lg:hidden">{sortMenu("text")}</div>
       </div>
 
-      <div
-        className={cn(
-          "lg:grid lg:items-start lg:gap-8",
-          collapsed ? "lg:grid-cols-[56px_1fr]" : "lg:grid-cols-[20%_1fr]"
-        )}
-      >
-        {/* Left filters sidebar - desktop only, a bottom sheet (below) covers narrower screens.
-            Collapsible: a compact icon rail keeps the most-used facets (muscle, equipment,
-            difficulty) one click away as popovers without permanently eating into the grid's
-            width, plus quick expand/sort/view controls. */}
-        <aside className="hidden lg:sticky lg:top-24 lg:block">
-        {collapsed ? (
-          <div className="flex flex-col items-center gap-1.5 rounded-xl border border-border bg-card p-2">
-            <RailButton
-              icon={ChevronRight}
-              label="Expand filters"
-              active
-              badge={activeCount}
-              onClick={() => setCollapsed(false)}
-            />
-
-            <div className="my-0.5 h-px w-6 bg-border" aria-hidden />
-
-            <RailButton
-              icon={ViewIcon}
-              label={view === "grid" ? "Switch to list view" : "Switch to grid view"}
-              onClick={() => handleViewChange(view === "grid" ? "list" : "grid")}
-            />
-
-            <Popover>
-              <PopoverTrigger asChild>
-                <RailButton icon={Target} label="Muscle" active={filters.muscle.length > 0} badge={filters.muscle.length} />
-              </PopoverTrigger>
-              <PopoverContent side="right" align="start" className="w-72">
-                <p className="mb-2.5 text-sm font-semibold text-foreground">Muscle</p>
-                <div className="flex max-h-72 flex-wrap gap-2 overflow-y-auto">
-                  {ALL_MUSCLE_GROUPS.map((m) => (
-                    <FilterPill
-                      key={m}
-                      active={filters.muscle.includes(m)}
-                      onClick={() => handleFilterChange({ ...filters, muscle: toggleValue(filters.muscle, m) })}
-                    >
-                      {MUSCLE_LABELS[m]}
-                    </FilterPill>
-                  ))}
-                </div>
-              </PopoverContent>
-            </Popover>
-
-            <Popover>
-              <PopoverTrigger asChild>
-                <RailButton
-                  icon={Dumbbell}
-                  label="Equipment"
-                  active={filters.equipment.length > 0}
-                  badge={filters.equipment.length}
-                />
-              </PopoverTrigger>
-              <PopoverContent side="right" align="start" className="w-72">
-                <p className="mb-2.5 text-sm font-semibold text-foreground">Equipment</p>
-                <div className="flex flex-wrap gap-2">
-                  {ALL_EQUIPMENT.map((e) => (
-                    <FilterPill
-                      key={e}
-                      active={filters.equipment.includes(e)}
-                      onClick={() => handleFilterChange({ ...filters, equipment: toggleValue(filters.equipment, e) })}
-                    >
-                      {EQUIPMENT_LABELS[e]}
-                    </FilterPill>
-                  ))}
-                </div>
-              </PopoverContent>
-            </Popover>
-
-            {sortMenu}
-
-            <Popover>
-              <PopoverTrigger asChild>
-                <RailButton
-                  icon={BarChart3}
-                  label="Difficulty"
-                  active={filters.difficulty.length > 0}
-                  badge={filters.difficulty.length}
-                />
-              </PopoverTrigger>
-              <PopoverContent side="right" align="start" className="w-56">
-                <p className="mb-2.5 text-sm font-semibold text-foreground">Difficulty</p>
-                <div className="flex flex-wrap gap-2">
-                  {ALL_DIFFICULTIES.map((d) => (
-                    <FilterPill
-                      key={d}
-                      active={filters.difficulty.includes(d)}
-                      onClick={() => handleFilterChange({ ...filters, difficulty: toggleValue(filters.difficulty, d) })}
-                    >
-                      {DIFFICULTY_LABELS[d]}
-                    </FilterPill>
-                  ))}
-                </div>
-              </PopoverContent>
-            </Popover>
-          </div>
-        ) : (
-          <div className="rounded-xl border border-border bg-card p-4">
-            <div className="mb-3 flex items-center justify-between">
-              <h2 className="flex items-center gap-1.5 text-sm font-semibold text-foreground">
-                <SlidersHorizontal className="size-4 text-primary" aria-hidden />
-                Filters
-              </h2>
-              <button
-                type="button"
-                onClick={() => setCollapsed(true)}
-                aria-label="Collapse filters"
-                className="text-muted-foreground transition-colors hover:text-foreground"
-              >
-                <PanelLeftClose className="size-4" aria-hidden />
-              </button>
-            </div>
-            <FilterFields
-              state={filters}
-              onChange={handleFilterChange}
-              showEquipmentOwnedToggle={showEquipmentOwnedToggle}
-            />
-          </div>
-        )}
-      </aside>
-
-        <div style={{ "--exercise-cols": collapsed ? 4 : 3 } as React.CSSProperties}>{children}</div>
+      <div aria-busy={isPending} className={cn("transition-opacity", isPending && "opacity-60")}>
+        {children}
       </div>
 
-      {/* Mobile/tablet drawer - covers everything below the lg: sidebar breakpoint */}
-      <Sheet open={drawerOpen} onOpenChange={setDrawerOpen}>
-        <SheetContent side="bottom" className="lg:hidden">
-          <SheetHeader className="flex-row items-center justify-between">
-            <SheetTitle>Filters</SheetTitle>
-            {activeCount > 0 && (
-              <button
-                type="button"
-                onClick={clearAll}
-                className="text-xs font-medium text-primary underline-offset-2 hover:underline"
-              >
+      {/* Phone filter sheet: every option with its count */}
+      <Drawer open={sheetOpen} onOpenChange={setSheetOpen}>
+        <DrawerContent>
+          <DrawerHeader className="flex-row items-center justify-between">
+            <DrawerTitle>Filters</DrawerTitle>
+            <DrawerDescription className="sr-only">Narrow the exercise list. Each option shows how many exercises it gives.</DrawerDescription>
+            {(sheetCount > 0 || filters.category) && (
+              <button type="button" onClick={() => setFilters(EMPTY_FILTER_STATE)} className="min-h-11 px-1 text-sm font-bold text-primary">
                 Clear all
               </button>
             )}
-          </SheetHeader>
-          <ScrollArea className="max-h-[60vh] px-5">
-            <FilterFields
-              state={filters}
-              onChange={handleFilterChange}
-              showEquipmentOwnedToggle={showEquipmentOwnedToggle}
-            />
-          </ScrollArea>
-          <SheetFooter>
-            <Button size="lg" className="w-full" onClick={() => setDrawerOpen(false)}>
-              Show {resultCount} results
+          </DrawerHeader>
+          <div className="flex min-h-0 flex-col gap-5 overflow-y-auto px-4 pb-3">
+            <section className="flex flex-col gap-2">
+              <h3 className="px-1 text-sm font-bold text-muted-foreground">Type</h3>
+              {segmented(typeItems(pickType), "Type")}
+            </section>
+            {showSplit && (
+              <section className="flex flex-col gap-2">
+                <h3 className="px-1 text-sm font-bold text-muted-foreground">Push, pull or legs</h3>
+                <FacetSegments label="Push, pull or legs" options={splitOptions} value={filters.split} onChange={(split) => setFilters({ ...filters, split })} />
+              </section>
+            )}
+            <section className="flex flex-col gap-1">
+              <h3 className="px-1 text-sm font-bold text-muted-foreground">Muscle</h3>
+              <FacetOptionList label="Muscle" columns={2} options={muscleOptions} selected={filters.muscle} onToggle={(m: MuscleGroup) => setFilters({ ...filters, muscle: toggleValue(filters.muscle, m) })} />
+            </section>
+            <section className="flex flex-col gap-1">
+              <h3 className="px-1 text-sm font-bold text-muted-foreground">Equipment</h3>
+              {showEquipmentOwnedToggle && <div className="px-1">{ownedSwitch("default")}</div>}
+              <FacetOptionList label="Equipment" columns={2} options={equipmentOptions} selected={filters.equipment} onToggle={(e: Equipment) => setFilters({ ...filters, equipment: toggleValue(filters.equipment, e) })} />
+            </section>
+            <section className="flex flex-col gap-1">
+              <h3 className="px-1 text-sm font-bold text-muted-foreground">Level</h3>
+              <FacetOptionList label="Level" options={levelOptions} selected={filters.difficulty} onToggle={(d: Difficulty) => setFilters({ ...filters, difficulty: toggleValue(filters.difficulty, d) })} />
+            </section>
+            <section className="flex flex-col gap-1">
+              <h3 className="px-1 text-sm font-bold text-muted-foreground">Movement</h3>
+              <FacetOptionList label="Movement" columns={2} options={patternOptions} selected={filters.pattern} onToggle={(p: MovementPattern) => setFilters({ ...filters, pattern: toggleValue(filters.pattern, p) })} />
+            </section>
+            <section className="flex flex-col gap-2">
+              <h3 className="px-1 text-sm font-bold text-muted-foreground">Show as</h3>
+              {segmented(
+                viewItems.map((item) => ({ ...item, label: item.key === "grid" ? "Pictures" : "List", ariaLabel: undefined })),
+                "Show as"
+              )}
+            </section>
+          </div>
+          <div className="border-t px-4 pt-3">
+            <Button className="w-full" onClick={() => setSheetOpen(false)} disabled={isPending}>
+              {isPending ? <Loader2 className="animate-spin" aria-hidden /> : null}
+              {isPending ? "Updating…" : `Show ${resultLabel}`}
             </Button>
-          </SheetFooter>
-        </SheetContent>
-      </Sheet>
+          </div>
+        </DrawerContent>
+      </Drawer>
     </div>
   );
 }

@@ -7,6 +7,7 @@ import { Plus, Check } from "lucide-react";
 import { toast } from "sonner";
 
 import { Button } from "@/components/ui/button";
+import { cn } from "@/lib/utils";
 import { Spinner } from "@/components/ui/spinner";
 import { Input } from "@/components/ui/input";
 import { Dialog, DialogContent, DialogHeader, DialogTitle } from "@/components/ui/dialog";
@@ -18,7 +19,18 @@ interface WorkoutSummary {
   exercises: { id: string }[];
 }
 
-export function AddToWorkoutDialog({ exerciseId, exerciseName }: { exerciseId: string; exerciseName: string }) {
+export function AddToWorkoutDialog({
+  exerciseId,
+  exerciseName,
+  variant = "button",
+  className,
+}: {
+  exerciseId: string;
+  exerciseName: string;
+  /** "button": full "Add to workout" button. "icon": compact square + button for tight headers. */
+  variant?: "button" | "icon";
+  className?: string;
+}) {
   const { status } = useSession();
   const router = useRouter();
   const [open, setOpen] = useState(false);
@@ -81,12 +93,21 @@ export function AddToWorkoutDialog({ exerciseId, exerciseName }: { exerciseId: s
 
   return (
     <>
-      <div className="w-full">
-        <Button size="lg" className="w-full" onClick={handleOpen}>
+      {variant === "icon" ? (
+        <button
+          type="button"
+          onClick={handleOpen}
+          aria-label="Add to workout"
+          className={cn("flex size-11 shrink-0 items-center justify-center rounded-[14px] bg-primary text-primary-foreground", className)}
+        >
+          <Plus className="size-5" aria-hidden />
+        </button>
+      ) : (
+        <Button className={cn("h-[50px] px-5", className)} onClick={handleOpen}>
           <Plus aria-hidden />
-          Add to Workout
+          Add to workout
         </Button>
-      </div>
+      )}
 
       <Dialog open={open} onOpenChange={setOpen}>
         <DialogContent aria-describedby={undefined}>

@@ -19,6 +19,8 @@ export async function getPreviousPerformance(
   const lastSessionExercise = await prisma.sessionExercise.findFirst({
     where: {
       exerciseId,
+      // An exercise skipped in a session (no sets logged) isn't a performance to compare against.
+      setLogs: { some: {} },
       session: {
         userId,
         status: "COMPLETED",

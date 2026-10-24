@@ -18,8 +18,7 @@ test.describe("Guest exercise discovery", () => {
     await expect(page.getByRole("heading", { name: "Barbell Bench Press" })).toBeVisible();
     await expect(page.getByText(/Retract.*Lower to chest.*Drive up/)).toBeVisible();
 
-    // "Setup" lives under the "How To" tab, not shown by default (Overview is the default tab).
-    await page.getByRole("tab", { name: "How To" }).click();
+    // The how-to steps are on the page itself (no tabs).
     await expect(page.getByRole("heading", { name: "Setup" })).toBeVisible();
   });
 

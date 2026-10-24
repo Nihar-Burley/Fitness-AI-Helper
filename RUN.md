@@ -3,6 +3,27 @@
 Step-by-step instructions to get the app running on your machine. For architecture and
 feature docs, see `README.md`.
 
+## Quick start with Docker (one command)
+
+Runs PostgreSQL **and** the app in containers, always built from your current code:
+
+```bash
+docker compose up        # add -d to run in the background
+```
+
+Open **http://localhost:4200**. On every `up`, the app image is rebuilt from the working tree
+(`pull_policy: build`), then the container applies migrations, runs the idempotent seeds
+(catalog, demo account, RepDB import) and starts the production server. No `.env` is
+required; if one exists, its optional keys (OAuth, SMTP, ...) are passed through, and
+`DATABASE_URL` is overridden to point at the `postgres` service.
+
+- Port 4200 busy (e.g. `npm run dev` is running)? `APP_PORT=4300 docker compose up`
+- Skip startup seeding: `SEED_ON_START=false`; skip only the demo account or RepDB import:
+  `SEED_DEMO_USER=false` / `SEED_REPDB=false`
+- Stop: `docker compose down` (add `-v` to wipe the database)
+
+The steps below are for running the app directly with Node instead.
+
 ## Prerequisites
 
 - Node.js 20+
