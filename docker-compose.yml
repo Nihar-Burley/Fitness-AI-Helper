@@ -28,8 +28,6 @@ services:
   app:
     build:
       context: .
-      args:
-        NEXT_PUBLIC_SPLINE_EXERCISE_SCENE_URL: ${NEXT_PUBLIC_SPLINE_EXERCISE_SCENE_URL:-}
     image: fitness-gym-companion:latest
     pull_policy: build
     container_name: fgc-app

@@ -82,7 +82,7 @@ This demo user is also flagged as an admin, so you can explore `/admin` immediat
 npm run dev
 ```
 
-Visit `http://localhost:3000`.
+Visit `http://localhost:4200`.
 
 ## Environment variables
 
@@ -95,7 +95,6 @@ Visit `http://localhost:3000`.
 | `AUTH_APPLE_ID` / `AUTH_APPLE_SECRET` | No | Reserved for Apple sign-in (not wired up - see Known limitations) |
 | `MEDIA_BASE_URL` | No | Base URL for a CDN/object-store serving exercise demo videos/images. When unset, exercise pages show a graceful "coming soon" placeholder instead of fake media. |
 | `ANALYTICS_WRITE_KEY` | No | Where a real analytics provider (Segment/PostHog/etc.) would be wired in. When unset, product events are only logged server-side (see `src/app/api/analytics/events/route.ts`). |
-| `NEXT_PUBLIC_SPLINE_EXERCISE_SCENE_URL` | No | A published Spline (spline.design) scene's `.splinecode` URL for the exercise detail page's 3D muscle viewer. When unset, that viewer falls back to the built-in three.js mannequin (`MuscleViewer3D.tsx`) - no scene is faked. |
 
 Never commit `.env` - it's git-ignored. `.env.example` is the template.
 
@@ -125,7 +124,7 @@ src/
   lib/
     auth.ts            # Auth.js configuration
     prisma.ts          # Prisma client singleton
-    exercises/          # taxonomy, search/filter, substitutes, instruction templates
+    exercises/          # taxonomy, search/filter, queries (incl. substitutes), tracking types
     workouts/           # ownership checks, duration estimate, starter templates
     progress/           # volume/1RM/PR calculations, progression suggestions
     offline/            # IndexedDB queue + sync manager for offline set logging
@@ -134,7 +133,7 @@ src/
   middleware -> proxy.ts # route protection (guests can browse; private routes require auth)
 prisma/
   schema.prisma         # full data model
-  seed-data/             # the 144 hand-authored exercises, grouped by muscle
+  seed-data/             # the 153 hand-authored exercises, grouped by muscle (+ machine cardio)
   seed.ts
 data/
   repdb-exercise-coaching/ # coaching text for the 282 RepDB-imported exercises, one file per area
@@ -182,9 +181,9 @@ Set logging, session start, and session completion all go through `src/lib/offli
    client-generated id.
 3. Every API route that accepts a `clientId` (workout session start, set logging) dedupes on
    that id, so a retried/queued operation can never create a duplicate record.
-3. A `SyncManager` listens for the `online` event (and polls every 20s as a safety net) and
+4. A `SyncManager` listens for the `online` event (and polls every 10s as a safety net) and
    replays the queue in order.
-4. `SyncStatusBadge` shows Online / Offline / Syncing / Synced / Sync failed (with retry) per the
+5. `SyncStatusBadge` shows Online / Offline / Syncing / Synced / Sync failed (with retry) per the
    PRD's offline UX spec.
 
 ## Known limitations / remaining configuration
@@ -207,10 +206,10 @@ Set logging, session start, and session completion all go through `src/lib/offli
   in behind `ANALYTICS_WRITE_KEY` when you have one.
 - **Muscle visualization** layers three views, each gracefully optional: a data-driven flat SVG
   diagram (front/back body with per-muscle-group regions, always available), an optional per-
-  exercise photorealistic illustration (admin-uploaded), and an interactive 3D mannequin built
-  from primitives with `three.js`/`@react-three/fiber` (`MuscleViewer3D.tsx`, no downloaded
-  asset). A published Spline (spline.design) scene can replace the 3D layer when
-  `NEXT_PUBLIC_SPLINE_EXERCISE_SCENE_URL` is set - none of this is licensed anatomical art, and
+  exercise photorealistic illustration (admin-uploaded), and an interactive 3D anatomy model
+  rendered with `three.js`/`@react-three/fiber` (`MuscleViewer3D.tsx`, a Draco-compressed GLB in
+  `public/models/`, prepared by `tools/blender/prepare_anatomy_model.py`) - none of this is
+  licensed anatomical art, and
   AGENT.md explicitly allows that as an interim media contract; swapping in real anatomical
   art/scenes later doesn't require any changes to the `Exercise` domain model.
 - **Catalog size and sections**: 435 exercises in three sections (`Exercise.category`): 398

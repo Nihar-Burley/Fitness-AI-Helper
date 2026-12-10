@@ -297,7 +297,7 @@ model ExerciseMedia {
 }
 
 // Curated substitution graph. Runtime search also computes algorithmic
-// alternatives when no curated entry exists (see lib/exercises/substitutes.ts).
+// alternatives when no curated entry exists (see getAlgorithmicSubstitutes in lib/exercises/queries.ts).
 model ExerciseSubstitute {
   id              String           @id @default(cuid())
   fromExerciseId  String

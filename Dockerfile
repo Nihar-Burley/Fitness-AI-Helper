@@ -17,10 +17,7 @@ RUN npm ci --no-audit --no-fund --legacy-peer-deps
 
 COPY . .
 
-# NEXT_PUBLIC_* values are inlined into the client bundle at build time.
-ARG NEXT_PUBLIC_SPLINE_EXERCISE_SCENE_URL=""
-ENV NEXT_PUBLIC_SPLINE_EXERCISE_SCENE_URL=$NEXT_PUBLIC_SPLINE_EXERCISE_SCENE_URL \
-    NEXT_TELEMETRY_DISABLED=1
+ENV NEXT_TELEMETRY_DISABLED=1
 
 RUN npx prisma generate && npm run build
 
